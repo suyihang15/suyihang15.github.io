@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="profile" href="http://gmpg.org/xfn/11">
+    <link rel="alternate" type="application/rss+xml" title="苏的小站 RSS 2.0" href="../feed/index.html">
+    <link rel="alternate" type="application/atom+xml" title="苏的小站 Atom 1.0" href="../feed/atom/index.html">
+    <script>(function(){try{var e=document.documentElement,m=localStorage.getItem('themeMode')||'auto';var d=m==='dark'||(m==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);e.classList.add(d?'dark-mode':'light-mode');e.setAttribute('data-theme-mode',m);}catch(err){}})();</script>
+    <title>PT管理系统 - 苏的小站</title>
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="description" content="注：这是用于搭建PT站的源码 项目地址：suyihang15/PT-: 种子管理系统 BT种子管理系统 (Private Tracker) — 完整技术架构解析 一个功能完整的私有 BT (BitTorrent) 种子追踪站点，基于 Flask 3.1 + SQLAlchemy 2.0 + Boot…">
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://suyihang15.com/pt%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="苏的小站">
+    <meta property="og:title" content="PT管理系统">
+    <meta property="og:description" content="注：这是用于搭建PT站的源码 项目地址：suyihang15/PT-: 种子管理系统 BT种子管理系统 (Private Tracker) — 完整技术架构解析 一个功能完整的私有 BT (BitTorrent) 种子追踪站点，基于 Flask 3.1 + SQLAlchemy 2.0 + Boot…">
+    <meta property="og:url" content="https://suyihang15.com/pt%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/">
+        <meta property="og:image" content="/assets/site-icon.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PT管理系统">
+    <meta name="twitter:description" content="注：这是用于搭建PT站的源码 项目地址：suyihang15/PT-: 种子管理系统 BT种子管理系统 (Private Tracker) — 完整技术架构解析 一个功能完整的私有 BT (BitTorrent) 种子追踪站点，基于 Flask 3.1 + SQLAlchemy 2.0 + Boot…">
+    <meta name="twitter:image" content="/assets/site-icon.png">
+            <link rel="icon" href="../assets/site-icon.png">
+    <link rel="apple-touch-icon" href="../assets/site-icon.png">
+            <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"Article","headline":"PT管理系统","description":"注：这是用于搭建PT站的源码 项目地址：suyihang15/PT-: 种子管理系统 BT种子管理系统 (Private Tracker) — 完整技术架构解析 一个功能完整的私有 BT (BitTorrent) 种子追踪站点，基于 Flask 3.1 + SQLAlchemy 2.0 + Boot…","datePublished":"2026-06-27T10:12:37+08:00","dateModified":"2026-06-27T10:12:37+08:00","author":{"@type":"Person","name":"suyihang15"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://suyihang15.com/pt%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/"},"image":"/assets/site-icon.png"}]</script>
+    <link rel="stylesheet" href="../assets/site.css%3Fv=1794652959.css">
+        <link rel="stylesheet" href="../assets/site-redesign.css%3Fv=1796299871.css">
+        <style id="syh-theme-inline-css">:root{--bg-image:url("../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
+    </head>
+<body class="single single-post postid-1271">
+<a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
+<div class="reading-progress-bar"></div>
+<div class="site-wrapper">
+
+    <aside class="site-sidebar" id="site-sidebar" aria-label="站点侧边栏">
+        <div class="sidebar-inner">
+
+            <div class="sidebar-identity">
+                <a href="../index.html" class="sidebar-avatar" rel="home">
+                                        <img src="../wp-content/uploads/2026/04/cropped-cropped-cropped-b_79da42ff80ecdb897448123e1d3a218f.jpg" alt="苏的小站" loading="eager" decoding="async">
+                                    </a>
+
+                <div class="sidebar-brand">
+                    <p class="site-title"><a href="../index.html" rel="home">苏的小站</a></p>
+                                        <p class="sidebar-slogan">成功只有一个——按照自己的方式，去度过人生</p>
+                                    </div>
+
+                                <p class="sidebar-bio">互帮互助，万物互联</p>
+                            </div>
+
+            <nav class="site-nav" id="site-nav" aria-label="主要导航">
+                <button class="mobile-menu-close" aria-label="关闭菜单">×</button>
+                <div class="mobile-nav-search"><form role="search" method="get" class="search-form" action="../index.html"><label><span class="screen-reader-text">搜索：</span><input type="search" class="search-field" placeholder="搜索文章..." value="" name="s" /></label><button type="submit" class="search-submit">搜索</button></form></div>
+                                                    <ul class="menu-items"><li class="menu-item menu-item-type-custom"><a href="../index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">首页</span></a></li><li class="menu-item menu-item-type-page"><a href="../名句小故事/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">名句小故事投稿</span></a></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../category/dev/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">编程开发</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 编程开发"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../category/dev/python教程/index.html">Python 教程</a></li><li class="menu-item menu-item-type-category"><a href="../category/dev/website/index.html">网站建设</a></li></ul></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../category/ops/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">运维与网络</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 运维与网络"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../category/ops/服务器知识/index.html">服务器知识</a></li><li class="menu-item menu-item-type-category"><a href="../category/ops/开源项目/index.html">自建服务</a></li><li class="menu-item menu-item-type-category"><a href="../category/ops/security/index.html">网络安全</a></li></ul></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../category/digital/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">数码硬件</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 数码硬件"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../category/digital/电脑知识/index.html">电脑知识</a></li><li class="menu-item menu-item-type-category"><a href="../category/digital/手机知识/index.html">手机知识</a></li><li class="menu-item menu-item-type-category"><a href="../category/digital/hardware/index.html">硬件与NAS</a></li></ul></li><li class="menu-item menu-item-type-category"><a href="../category/ai/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">AI</span></a></li><li class="menu-item menu-item-type-category"><a href="../category/游戏/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">游戏</span></a></li><li class="menu-item menu-item-type-category"><a href="../category/日记/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">日记</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--archive menu-item--group-start"><a href="../archive/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4" rx="1.2"/><path d="M5 8v10.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V8"/><path d="M10 12h4"/></svg></span><span class="menu-text">归档</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--stats"><a href="../stats/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-7"/><path d="M10 20V5"/><path d="M16 20v-4"/><path d="M22 20H2"/></svg></span><span class="menu-text">统计</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--guestbook"><a href="../guestbook/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 14.5a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V5.5A2.5 2.5 0 0 1 6.5 3h12A2.5 2.5 0 0 1 21 5.5z"/><path d="M8 8.5h8"/><path d="M8 12h5"/></svg></span><span class="menu-text">留言板</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--links"><a href="../友链/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.36 0l2.5-2.5a4.5 4.5 0 0 0-6.36-6.36l-1.2 1.2"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.36 0l-2.5 2.5a4.5 4.5 0 0 0 6.36 6.36l1.2-1.2"/></svg></span><span class="menu-text">友链</span></a></li></ul>                                <div class="mobile-nav-tools"><div class="site-social site-social-mobile"><a class="social-item social-rss" href="../feed/index.html" target="_blank" rel="noopener noreferrer" aria-label="RSS 订阅" title="RSS 订阅"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4z"/><path d="M4 10a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3z"/><circle cx="5" cy="19" r="2"/></svg></a><button type="button" class="social-item social-qq" data-social="qq" data-image="/wp-content/uploads/2026/10/ba722f2a1cdbb62c4be3ea8640b25543.jpg" data-caption="扫码添加 QQ" aria-haspopup="dialog" aria-expanded="false" aria-label="QQ 二维码" title="QQ 二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673"/></svg></button><button type="button" class="social-item social-wechat" data-social="wechat" data-image="/wp-content/uploads/2026/10/6911fad270c8906604a2f95076c648d4.jpg" data-caption="扫码添加微信" aria-haspopup="dialog" aria-expanded="false" aria-label="微信二维码" title="微信二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></button><a class="social-item social-bilibili" href="https://space.bilibili.com/3494358462499809?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" aria-label="B 站主页" title="B 站主页"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg></a><a class="social-item social-github" href="https://github.com/suyihang15" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div></div>
+            </nav>
+
+            <div class="sidebar-stats" aria-label="站点统计">
+                <dl class="sidebar-stats-list">
+                    <div class="sidebar-stat"><dt>文章</dt><dd>176</dd></div>
+                    <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
+                    <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>56</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,308</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>259&thinsp;天</dd></div>
+                </dl>
+            </div>
+
+            <div class="sidebar-tools">
+                <form role="search" method="get" class="search-form" action="../index.html"><label><span class="screen-reader-text">搜索：</span><input type="search" class="search-field" placeholder="搜索文章..." value="" name="s" /></label><button type="submit" class="search-submit">搜索</button></form>                <div class="sidebar-tools-row">
+                    <div class="site-social site-social-desktop"><a class="social-item social-rss" href="../feed/index.html" target="_blank" rel="noopener noreferrer" aria-label="RSS 订阅" title="RSS 订阅"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4z"/><path d="M4 10a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3z"/><circle cx="5" cy="19" r="2"/></svg></a><button type="button" class="social-item social-qq" data-social="qq" data-image="/wp-content/uploads/2026/10/ba722f2a1cdbb62c4be3ea8640b25543.jpg" data-caption="扫码添加 QQ" aria-haspopup="dialog" aria-expanded="false" aria-label="QQ 二维码" title="QQ 二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673"/></svg></button><button type="button" class="social-item social-wechat" data-social="wechat" data-image="/wp-content/uploads/2026/10/6911fad270c8906604a2f95076c648d4.jpg" data-caption="扫码添加微信" aria-haspopup="dialog" aria-expanded="false" aria-label="微信二维码" title="微信二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></button><a class="social-item social-bilibili" href="https://space.bilibili.com/3494358462499809?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" aria-label="B 站主页" title="B 站主页"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg></a><a class="social-item social-github" href="https://github.com/suyihang15" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>                    <button type="button" class="theme-toggle" aria-label="切换深色模式" aria-pressed="false" title="切换深色模式"><svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <div class="site-content">
+
+        <div class="site-mobile-bar">
+            <a href="../index.html" class="mobile-bar-avatar" rel="home">
+                                <img src="../wp-content/uploads/2026/04/cropped-cropped-cropped-b_79da42ff80ecdb897448123e1d3a218f.jpg" alt="苏的小站" decoding="async">
+                            </a>
+            <p class="site-title"><a href="../index.html" rel="home">苏的小站</a></p>
+            <div class="mobile-bar-actions">
+                <button type="button" class="theme-toggle theme-toggle--mobile" aria-label="切换深色模式" aria-pressed="false" title="切换深色模式"><svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>                <button class="mobile-menu-toggle" aria-label="菜单" aria-controls="site-nav" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+    <main class="site-main" id="content">
+    <div class="content-with-sidebar">
+        <div class="content-area">
+            <nav class="breadcrumbs" aria-label="面包屑导航">
+                <a href="../index.html" class="breadcrumb-home">首页</a>
+                <span class="breadcrumb-sep">/</span>
+                <a href="../category/ops/开源项目/index.html">自建服务</a><span class="breadcrumb-sep">/</span>                <span class="breadcrumb-current">PT管理系统</span>
+            </nav>
+            <article id="post-1271" class="post single-post">
+                <header>
+                    <h1 class="entry-title">PT管理系统</h1>
+                    <div class="entry-meta">
+                                                <span class="meta-date">2026年6月27日</span>
+                        <span class="meta-sep">·</span>
+                        <span class="meta-author">suyihang15</span>
+                        <span class="meta-sep">·</span>
+                        <span class="meta-comments">暂无评论</span>
+                                                <span class="meta-sep">·</span>
+                        <span class="meta-views">3 次浏览</span>
+                                                                                            </div>
+                    <div class="entry-meta-extra">
+                        <span>约 20967 字</span>
+                        <span>·</span>
+                        <span>预计阅读 70 分钟</span>
+                                                <span>·</span>
+                        <span class="meta-categories-inline">
+                            <a href="../category/ops/开源项目/index.html">自建服务</a>                        </span>
+                                            </div>
+                </header>
+
+                <div class="font-size-controls">
+                    <button class="font-size-btn font-size-decrease" aria-label="减小字号">A-</button>
+                    <button class="font-size-btn font-size-reset" aria-label="重置字号">A</button>
+                    <button class="font-size-btn font-size-increase" aria-label="增大字号">A+</button>
+                </div>
+                <div class="entry-content"><div class="toc-container" id="toc-container"><div class="toc-header"><span class="toc-title">文章目录</span><button class="toc-toggle" aria-label="展开/收起目录" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button></div><nav class="toc-list"><a href="index.html#heading-0" class="toc-item toc-level-2" style="padding-left:12px">免责声明</a><a href="index.html#heading-1" class="toc-item toc-level-2" style="padding-left:12px">系统架构</a><a href="index.html#heading-2" class="toc-item toc-level-3" style="padding-left:28px">架构设计原则</a><a href="index.html#heading-3" class="toc-item toc-level-2" style="padding-left:12px">核心原理</a><a href="index.html#heading-4" class="toc-item toc-level-3" style="padding-left:28px">1. BitTorrent协议与私有Tracker</a><a href="index.html#heading-5" class="toc-item toc-level-4" style="padding-left:44px">1.1 BitTorrent基础</a><a href="index.html#heading-6" class="toc-item toc-level-4" style="padding-left:44px">1.2 私有Tracker原理</a><a href="index.html#heading-7" class="toc-item toc-level-4" style="padding-left:44px">1.3 分享率机制</a><a href="index.html#heading-8" class="toc-item toc-level-3" style="padding-left:28px">2. 用户等级体系 (UserClass)</a><a href="index.html#heading-9" class="toc-item toc-level-3" style="padding-left:28px">3. H&amp;amp;R (Hit-and-Run) 防逃跑机制</a><a href="index.html#heading-10" class="toc-item toc-level-3" style="padding-left:28px">4. 积分经济系统</a><a href="index.html#heading-11" class="toc-item toc-level-2" style="padding-left:12px">功能特性</a><a href="index.html#heading-12" class="toc-item toc-level-3" style="padding-left:28px">用户端功能</a><a href="index.html#heading-13" class="toc-item toc-level-3" style="padding-left:28px">管理端功能 (64个管理端点)</a><a href="index.html#heading-14" class="toc-item toc-level-2" style="padding-left:12px">技术栈</a><a href="index.html#heading-15" class="toc-item toc-level-2" style="padding-left:12px">快速开始</a><a href="index.html#heading-16" class="toc-item toc-level-3" style="padding-left:28px">环境要求</a><a href="index.html#heading-17" class="toc-item toc-level-3" style="padding-left:28px">安装</a><a href="index.html#heading-18" class="toc-item toc-level-3" style="padding-left:28px">默认账号</a><a href="index.html#heading-19" class="toc-item toc-level-3" style="padding-left:28px">配置</a><a href="index.html#heading-20" class="toc-item toc-level-2" style="padding-left:12px">项目结构</a><a href="index.html#heading-21" class="toc-item toc-level-2" style="padding-left:12px">数据库模型</a><a href="index.html#heading-22" class="toc-item toc-level-3" style="padding-left:28px">核心业务表</a><a href="index.html#heading-23" class="toc-item toc-level-3" style="padding-left:28px">积分系统表</a><a href="index.html#heading-24" class="toc-item toc-level-3" style="padding-left:28px">管理系统表</a><a href="index.html#heading-25" class="toc-item toc-level-3" style="padding-left:28px">社交表</a><a href="index.html#heading-26" class="toc-item toc-level-2" style="padding-left:12px">权限体系</a><a href="index.html#heading-27" class="toc-item toc-level-3" style="padding-left:28px">角色层级</a><a href="index.html#heading-28" class="toc-item toc-level-3" style="padding-left:28px">18项精细管理权限</a><a href="index.html#heading-29" class="toc-item toc-level-3" style="padding-left:28px">权限实现原理</a><a href="index.html#heading-30" class="toc-item toc-level-2" style="padding-left:12px">Tracker协议</a><a href="index.html#heading-31" class="toc-item toc-level-3" style="padding-left:28px">Announce端点</a><a href="index.html#heading-32" class="toc-item toc-level-3" style="padding-left:28px">响应格式 (Bencode)</a><a href="index.html#heading-33" class="toc-item toc-level-3" style="padding-left:28px">Scrape端点</a><a href="index.html#heading-34" class="toc-item toc-level-3" style="padding-left:28px">Peer过期机制</a><a href="index.html#heading-35" class="toc-item toc-level-2" style="padding-left:12px">分享率与H&amp;amp;R</a><a href="index.html#heading-36" class="toc-item toc-level-3" style="padding-left:28px">有效统计计算</a><a href="index.html#heading-37" class="toc-item toc-level-3" style="padding-left:28px">H&amp;amp;R状态机</a><a href="index.html#heading-38" class="toc-item toc-level-2" style="padding-left:12px">用户等级体系</a><a href="index.html#heading-39" class="toc-item toc-level-3" style="padding-left:28px">自动升降级流程</a><a href="index.html#heading-40" class="toc-item toc-level-2" style="padding-left:12px">积分经济系统</a><a href="index.html#heading-41" class="toc-item toc-level-3" style="padding-left:28px">积分发放流程</a><a href="index.html#heading-42" class="toc-item toc-level-3" style="padding-left:28px">商店购买流程</a><a href="index.html#heading-43" class="toc-item toc-level-2" style="padding-left:12px">管理后台</a><a href="index.html#heading-44" class="toc-item toc-level-3" style="padding-left:28px">侧边栏结构</a><a href="index.html#heading-45" class="toc-item toc-level-3" style="padding-left:28px">操作日志审计</a><a href="index.html#heading-46" class="toc-item toc-level-2" style="padding-left:12px">QBittorrent集成</a><a href="index.html#heading-47" class="toc-item toc-level-3" style="padding-left:28px">工作原理</a><a href="index.html#heading-48" class="toc-item toc-level-3" style="padding-left:28px">QB API端点</a><a href="index.html#heading-49" class="toc-item toc-level-2" style="padding-left:12px">IP管理与安全</a><a href="index.html#heading-50" class="toc-item toc-level-3" style="padding-left:28px">IP事件追踪</a><a href="index.html#heading-51" class="toc-item toc-level-3" style="padding-left:28px">多账号检测</a><a href="index.html#heading-52" class="toc-item toc-level-3" style="padding-left:28px">IP封禁</a><a href="index.html#heading-53" class="toc-item toc-level-3" style="padding-left:28px">CIDR匹配原理</a><a href="index.html#heading-54" class="toc-item toc-level-2" style="padding-left:12px">配置说明</a><a href="index.html#heading-55" class="toc-item toc-level-3" style="padding-left:28px">config.py 配置项</a><a href="index.html#heading-56" class="toc-item toc-level-3" style="padding-left:28px">动态配置 (SiteSetting表)</a><a href="index.html#heading-57" class="toc-item toc-level-3" style="padding-left:28px">环境变量 (.env)</a><a href="index.html#heading-58" class="toc-item toc-level-2" style="padding-left:12px">许可证</a><a href="index.html#heading-59" class="toc-item toc-level-2" style="padding-left:12px">效果展示</a></nav></div><!-- wp:paragraph -->
+<p>注：这是用于搭建PT站的源码</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>项目地址：<a href="https://github.com/suyihang15/PT-">suyihang15/PT-: 种子管理系统</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">BT种子管理系统 (Private Tracker) — 完整技术架构解析</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>一个功能完整的私有 BT (BitTorrent) 种子追踪站点，基于 Flask 3.1 + SQLAlchemy 2.0 + Bootstrap 5.3 构建。本文将从系统架构、核心原理、功能特性到配置部署，全面解析该系统的设计与实现。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-0">免责声明</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>本项目仅供学习和技术研究使用，严禁用于任何违法用途。</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>版权声明</strong>：本项目不提供任何版权内容。所有种子文件仅包含元数据（文件名、大小、哈希值），不包含受版权保护的实际文件内容。</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>使用限制</strong>：使用者应遵守所在国家/地区的法律法规。禁止利用本系统传播盗版、侵权或非法内容。</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>责任豁免</strong>：开发者不对使用者利用本系统进行的任何行为承担责任。使用本系统即表示您同意自行承担所有相关法律责任。</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>数据安全</strong>：本系统涉及用户IP地址、上传/下载记录等隐私数据，部署者应妥善保护数据安全，遵守相关隐私法规。</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>无担保声明</strong>：本软件按"原样"提供，不提供任何明示或暗示的担保，包括但不限于适销性、特定用途适用性和非侵权的担保。</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>合规提醒</strong>：<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>不要在未授权的服务器上部署此系统</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>不要使用此系统分享受版权保护的内容</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>如发现侵权内容，应立即删除</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>建议仅在内网或授权环境中运行</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-1">系统架构</h2>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">┌─────────────────────────────────────────────────────────────┐
+│                        用户浏览器                              │
+│                   (Bootstrap 5.3 + Chart.js)                 │
+└──────────┬──────────────────────────────────────┬───────────┘
+           │ HTTP/HTTPS                           │ HTTP/HTTPS
+           ▼                                      ▼
+┌──────────────────────┐              ┌───────────────────────┐
+│   Web 应用层          │              │    Tracker 追踪层      │
+│   (Flask Blueprints) │              │   (Bencode协议)        │
+│                      │              │                       │
+│  • main   首页/浏览   │              │ /announce/&lt;passkey&gt;   │
+│  • auth   认证/注册   │              │ /scrape               │
+│  • torrent 种子管理  │              │                       │
+│  • user   用户中心    │              │  BitTorrent客户端     │
+│  • bonus  积分中心    │              │  (qBittorrent等)      │
+│  • forum  论坛        │              └───────────┬───────────┘
+│  • admin  管理后台    │                          │
+│  • api    JSON API    │                          │
+│  • rss    RSS订阅     │                          │
+└──────────┬───────────┘                          │
+           │                                      │
+           ▼                                      ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    业务服务层 (Services)                       │
+│                                                             │
+│  • tracker_logic      Announce/Scrape核心逻辑                │
+│  • bencode_service    Bencode编解码                          │
+│  • bonus_calculator   积分计算                                │
+│  • hnr_checker        H&amp;R检测                                │
+│  • admin_permission   精细权限验证                            │
+│  • ip_service         IP管理/多账号检测                       │
+│  • ban_service        封禁系统                                │
+│  • promotion_service  自动升降级                              │
+│  • qbittorrent_service QB集成                                 │
+│  • stats_service      流量统计                                │
+└──────────┬──────────────────────────────────────────────────┘
+           │
+           ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   数据持久层 (SQLAlchemy ORM)                  │
+│                                                             │
+│  15+ 数据模型: User, Torrent, Peer, Snatch, Category,        │
+│  BonusShopItem, BanLog, IpLog, UserClass, ...                │
+└──────────┬──────────────────────────────────────────────────┘
+           │
+           ▼
+┌──────────────────────┐  ┌───────────────────────────────────┐
+│   SQLite 数据库       │  │   APScheduler 后台任务调度         │
+│   (WAL模式)           │  │                                   │
+│                      │  │  • Peer过期清理 (每10分钟)          │
+│                      │  │  • 积分发放 (每小时)               │
+│                      │  │  • 每日重置 (凌晨0点)              │
+│                      │  │  • H&amp;R扫描 (每6小时)              │
+│                      │  │  • 自动解封 (每小时)               │
+│                      │  │  • 自动升降级 (每3小时)            │
+│                      │  │  • QB同步 (每30分钟)               │
+│                      │  │  • 做种时间累计 (每10分钟)         │
+└──────────────────────┘  └───────────────────────────────────┘
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-2">架构设计原则</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>分层架构</strong>：Web层 → 服务层 → 数据层，职责清晰分离</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>蓝本模式</strong>：Flask Blueprint实现模块化路由，9个蓝本各司其职</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>装饰器模式</strong>：<code>@role_required</code> / <code>@permission_required</code> 实现声明式权限控制</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>服务层抽象</strong>：核心业务逻辑独立为Service类，可在路由和CLI中复用</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>事件驱动</strong>：Tracker Announce事件驱动Peer状态更新和统计累计</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-3">核心原理</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-4">1. BitTorrent协议与私有Tracker</h3>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading" id="heading-5">1.1 BitTorrent基础</h4>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>BitTorrent是一种点对点(P2P)文件分发协议。核心概念：</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>种子文件(.torrent)</strong>：包含元数据——文件名、大小、分片大小(Piece Length)、分片哈希值列表、Tracker URL</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Info Hash</strong>：种子文件中"info"字典的SHA-1哈希，是种子的唯一标识符(40字符hex)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Peer</strong>：参与下载/上传的客户端节点</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Seeder(做种者)</strong>：拥有完整文件并正在上传的Peer</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Leecher(下载者)</strong>：正在下载文件的Peer</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Tracker</strong>：协调Peer之间通信的中心服务器</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading" id="heading-6">1.2 私有Tracker原理</h4>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">                    ┌──────────┐
+                    │  Tracker │  ← 本项目的核心
+                    └────┬─────┘
+                         │
+        ┌────────────────┼────────────────┐
+        │                │                │
+   ┌────┴────┐     ┌────┴────┐     ┌────┴────┐
+   │ Seeder  │     │ Leecher │     │ Leecher │
+   │ 100%    │     │  45%    │     │  0%     │
+   └─────────┘     └─────────┘     └─────────┘
+        │                │                │
+        └────────────────┴────────────────┘
+                  直接P2P传输
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p><strong>Announce流程</strong>：</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>BT客户端定期(默认30分钟)向Tracker发送HTTP GET请求</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>请求携带 <code>info_hash</code>、<code>peer_id</code>、<code>port</code>、<code>uploaded</code>、<code>downloaded</code>、<code>left</code> 等参数</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Tracker返回可用Peer列表(compact格式)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>客户端之间建立P2P连接进行数据传输</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Tracker记录统计数据(上传/下载量、做种/下载时间)</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>私有标志</strong>：Torrent模型的&nbsp;<code>is_private=True</code>&nbsp;会在种子文件中设置&nbsp;<code>private=1</code>&nbsp;标志，DHT和PEX等去中心化发现机制将被禁用，确保所有Peer发现都通过中心Tracker。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading" id="heading-7">1.3 分享率机制</h4>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">分享率(Ratio) = 上传量 ÷ 下载量
+
+- Ratio ≥ 2.0  → 优秀 (绿色)  — 可下载所有内容
+- Ratio ≥ 1.0  → 良好 (蓝色)  — 可下载所有内容
+- Ratio ≥ 0.5  → 警告 (黄色)  — 部分限制
+- Ratio &lt; 0.4   → 危险 (红色)  — 禁止下载新种子
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>系统记录<strong>两类统计数据</strong>：</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>名义上传/下载</strong>(uploaded/downloaded)：受促销策略影响的实际统计量(免费的种子下载不计入)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>真实上传/下载</strong>(real_uploaded/real_downloaded)：不受促销影响的物理传输量</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p><strong>促销策略</strong>：</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Freeleech(免费)</strong>：下载不计入统计(<code>effective_down = 0</code>)，上传正常计算</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Double Upload(双倍上传)</strong>：上传量按2倍计算(<code>effective_up *= 2</code>)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Half Download(半下载)</strong>：下载量按50%计算(<code>effective_down /= 2</code>)</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-8">2. 用户等级体系 (UserClass)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>系统通过自动化的5级等级体系激励用户贡献：</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">Lv0 普通用户 (User)
+  │  条件: 上传 ≥ 50GB, 分享率 ≥ 1.05, 做种 ≥ 72h, 注册 ≥ 30天, 完成 ≥ 5个种子
+  ▼
+Lv1 高级用户 (PowerUser)
+  │  条件: 上传 ≥ 500GB, 分享率 ≥ 2.0, 做种 ≥ 240h, 注册 ≥ 90天, 发帖 ≥ 10, 完成 ≥ 30
+  ▼
+Lv2 VIP会员 (VIP)
+  │  (仅手动授予)
+  ▼
+Lv3 版主 (Moderator)
+  │  (仅手动授予)
+  ▼
+Lv4 管理员 (Admin)
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p><strong>升级条件(全部满足才升级)</strong>：最低上传量、最低分享率、最低做种时间、最低注册天数、最低发帖数、最低完成数</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>降级条件(任一不满足即降级)</strong>：保持最低分享率低于阈值</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>等级特权差异</strong>：</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>特权</th><th>普通用户</th><th>高级用户</th><th>VIP</th><th>版主</th></tr></thead><tbody><tr><td>下载槽位</td><td>2</td><td>3</td><td>10</td><td>20</td></tr><tr><td>每月邀请</td><td>0</td><td>2</td><td>5</td><td>10</td></tr><tr><td>积分倍率</td><td>1x</td><td>1.5x</td><td>2x</td><td>3x</td></tr><tr><td>私信容量</td><td>100</td><td>200</td><td>500</td><td>1000</td></tr><tr><td>查看Peer</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr><tr><td>免费令牌</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr><tr><td>H&amp;R豁免</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr><tr><td>下载等待</td><td>30s</td><td>15s</td><td>0</td><td>0</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-9">3. H&amp;R (Hit-and-Run) 防逃跑机制</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>H&amp;R是维护Tracker健康度的重要机制。当用户下载完一个种子后，必须做种达到一定条件，否则记为违规。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">检测条件（任一满足即通过）：
+  ├── 做种时间 ≥ 72小时 (HNR_MIN_SEED_HOURS)
+  └── 分享率 ≥ 1.0 (HNR_MIN_RATIO)（在此种子上传/下载比)
+
+豁免期：完成下载后168小时(HNR_GRACE_HOURS)才开始检查
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p><strong>处理流程</strong>：下载完成 → 豁免期(7天) → H&amp;R检查 → 未满足条件 → 创建违规记录 → 用户重新做种到满足条件 → 自动解决问题</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-10">4. 积分经济系统</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">积分获取：
+  做种积分 = Σ(每个做种种子 × 对应积分率)
+
+  积分率按种子大小分级：
+    • 0-1GB:   0.5 积分/小时
+    • 1-10GB:  1.0 积分/小时
+    • 10-50GB: 2.0 积分/小时
+    • 50GB以上: 3.0 积分/小时
+
+积分消费（商店）：
+  • 上传量 +10GB    → 500积分
+  • 上传量 +50GB    → 2000积分
+  • 邀请码 ×1       → 3000积分
+  • VIP 30天        → 10000积分
+  (管理员可在后台管理商品)
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-11">功能特性</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-12">用户端功能</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>用户注册(开放/邀请两种模式)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>种子浏览/搜索/下载</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>种子上传(支持.torrent文件解析)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>个人主页(统计/最近上传/勋章)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>书签/感谢系统</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>私信系统</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>积分中心(积分查看/商店/交易记录)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>邀请系统(生成/管理邀请码)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>论坛(版块/主题/回复)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>RSS订阅</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>个人设置(主题/通知偏好/签名)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>QBittorrent连接配置</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-13">管理端功能 (64个管理端点)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>控制面板</strong>：站点统计概览、最近活动</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>用户管理</strong>：搜索/过滤/编辑/封禁/解封/IP历史/权限配置</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>种子管理</strong>：搜索/编辑/批量设置促销(免费/双倍/半下载/置顶)/禁用/删除</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>等级管理</strong>：UserClass定义(升级/降级条件/特权配置)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>分类/标签管理</strong>：CRUD操作</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>勋章管理</strong>：CRUD + 手动授予</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>积分商店管理</strong>：商品CRUD + 手动积分调整</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>邀请管理</strong>：生成/撤销邀请码</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>举报处理</strong>：处理流程(确认违规/驳回) + 通知举报人</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>H&amp;R管理</strong>：违规查看/手动处理</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>IP管理</strong>：IP封禁(支持CIDR)/白名单/多账号检测/IP日志</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>论坛管理</strong>：版块CRUD</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>新闻/公告管理</strong>：发布/编辑/删除</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>操作日志</strong>：完整的审计日志(严重程度/旧值/新值)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>数据统计</strong>：日/周/月流量图表(Chart.js)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>站点设置</strong>：基础/追踪器/分享率/H&amp;R参数配置</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>QB配置</strong>：全局QB同步设置</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-14">技术栈</h2>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>层级</th><th>技术</th><th>版本</th></tr></thead><tbody><tr><td><strong>Web框架</strong></td><td>Flask</td><td>3.1</td></tr><tr><td><strong>ORM</strong></td><td>SQLAlchemy + Flask-SQLAlchemy</td><td>2.0</td></tr><tr><td><strong>数据库</strong></td><td>SQLite (WAL模式)</td><td>-</td></tr><tr><td><strong>认证</strong></td><td>Flask-Login + Werkzeug</td><td>0.6</td></tr><tr><td><strong>表单/CSRF</strong></td><td>Flask-WTF</td><td>1.2</td></tr><tr><td><strong>缓存</strong></td><td>Flask-Caching</td><td>2.3</td></tr><tr><td><strong>迁移</strong></td><td>Flask-Migrate (Alembic)</td><td>4.0</td></tr><tr><td><strong>调度</strong></td><td>APScheduler</td><td>3.10</td></tr><tr><td><strong>Markdown</strong></td><td>mistune</td><td>3.1</td></tr><tr><td><strong>图片</strong></td><td>Pillow</td><td>11.1</td></tr><tr><td><strong>前端UI</strong></td><td>Bootstrap 5.3 + Bootstrap Icons</td><td>CDN</td></tr><tr><td><strong>图表</strong></td><td>Chart.js</td><td>4.4 CDN</td></tr><tr><td><strong>安全</strong></td><td>bcrypt, bleach</td><td>4.2, 6.2</td></tr><tr><td><strong>Tracker</strong></td><td>自定义Bencode实现</td><td>-</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-15">快速开始</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-16">环境要求</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Python 3.10+</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>pip</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-17">安装</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted"># 1. 克隆项目
+cd BT
+
+# 2. 安装依赖
+pip install -r requirements.txt
+
+# 3. 启动应用(首次运行自动建表和种子数据)
+python run.py
+
+# 4. 访问
+# Web界面: http://127.0.0.1:5000
+# Tracker: http://127.0.0.1:5000/announce/&lt;passkey&gt;
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-18">默认账号</h3>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>角色</th><th>用户名</th><th>密码</th><th>权限</th></tr></thead><tbody><tr><td>系统管理员</td><td>admin</td><td>admin123</td><td>全部(18项)</td></tr><tr><td>版主</td><td>moderator</td><td>mod123</td><td>审核(7项)</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-19">配置</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>主要配置在&nbsp;<code>config.py</code>&nbsp;中：</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted"># Tracker
+ANNOUNCE_INTERVAL = 1800       # 汇报间隔(秒)
+PEER_EXPIRE_SECONDS = 1800     # Peer过期时间
+PEER_LIMIT = 50                # 最大返回Peer数
+
+# H&amp;R
+HNR_MIN_SEED_HOURS = 72        # 最低做种时间
+HNR_MIN_RATIO = 1.0            # 最低分享率
+HNR_GRACE_HOURS = 168          # 豁免期(7天)
+
+# 分享率
+MIN_RATIO_TO_DOWNLOAD = 0.4    # 下载最低分享率要求
+
+# 积分
+DEFAULT_BONUS_PER_HOUR = 1.0   # 基础积分率
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>大部分配置项也可在管理面板 → 站点设置中在线修改。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-20">项目结构</h2>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">BT/
+├── run.py                    # 应用入口
+├── config.py                 # 配置类(开发/生产)
+├── requirements.txt          # Python依赖
+│
+├── app/
+│   ├── __init__.py           # 工厂函数 + 种子数据
+│   ├── extensions.py         # Flask扩展初始化
+│   ├── helpers.py            # 辅助函数/过滤器/装饰器
+│   │
+│   ├── models/               # 数据模型层
+│   │   ├── __init__.py       # 模型汇总导出
+│   │   ├── user.py           # User, Invite, UserMedal
+│   │   ├── torrent.py        # Category, Tag, Torrent, File, Comment, Bookmark, Thank
+│   │   ├── tracker.py        # Peer, Snatch, HnrViolation
+│   │   ├── bonus.py          # SeedBonusRate, SeedBonusLog, BonusShopItem, BonusPurchase
+│   │   ├── system.py         # SiteSetting, News, Report, Log, Medal, Warning, Announcement
+│   │   ├── message.py        # PrivateMessage
+│   │   ├── forum.py          # Forum, ForumTopic, ForumPost
+│   │   ├── admin.py          # BanLog, IpLog, IpBan, IpWhitelist, UserClass, PromotionLog
+│   │   └── qbittorrent.py   # QBittorrentConfig, QBittorrentSyncLog
+│   │
+│   ├── blueprints/           # 路由层(蓝本)
+│   │   ├── main/             # 首页/浏览/搜索/规则/FAQ/新闻
+│   │   ├── auth/             # 登录/注册/邀请注册
+│   │   ├── torrent/          # 种子详情/上传/下载/书签/感谢/评论
+│   │   ├── user/             # 个人主页/设置/私信/书签/邀请
+│   │   ├── bonus/            # 积分中心/商店/交易记录
+│   │   ├── admin/            # 管理后台(15个路由模块, 64个端点)
+│   │   ├── api/              # JSON API(搜索/统计/验证)
+│   │   ├── rss/              # RSS种子订阅
+│   │   ├── forum/            # 论坛(版块/主题/回复)
+│   │   └── tracker/          # BitTorrent Tracker (announce/scrape)
+│   │
+│   ├── services/             # 业务服务层
+│   │   ├── tracker_logic.py          # Announce/Scrape核心逻辑
+│   │   ├── bencode_service.py        # Bencode编解码
+│   │   ├── bonus_calculator.py       # 积分计算
+│   │   ├── hnr_checker.py            # H&amp;R检测
+│   │   ├── admin_permission_service.py  # 精细权限(18种)
+│   │   ├── ip_service.py             # IP管理/多账号检测
+│   │   ├── ban_service.py            # 封禁系统(7种类型)
+│   │   ├── promotion_service.py      # 自动升降级
+│   │   ├── qbittorrent_service.py    # QB集成
+│   │   └── stats_service.py          # 流量统计
+│   │
+│   ├── tasks/                # 后台调度任务
+│   │   └── scheduler.py      # APScheduler配置(8个定时任务)
+│   │
+│   ├── templates/            # Jinja2模板
+│   │   ├── base.html         # 基础布局
+│   │   ├── macros.html       # 宏(分页/种子卡片)
+│   │   ├── admin/            # 管理后台模板(35个)
+│   │   │   └── layout.html   # 管理侧边栏布局
+│   │   ├── auth/             # 认证模板
+│   │   ├── main/             # 首页/浏览/新闻
+│   │   ├── torrent/          # 种子详情/上传
+│   │   ├── user/             # 用户中心
+│   │   ├── bonus/            # 积分中心
+│   │   ├── forum/            # 论坛
+│   │   ├── errors/           # 错误页面
+│   │   └── layout/           # 共享组件(导航栏/页脚/搜索栏)
+│   │
+│   └── static/               # 静态资源
+│       ├── css/style.css
+│       └── js/main.js
+│
+└── storage/                  # 文件存储
+    └── torrents/             # .torrent文件存储
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-21">数据库模型</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-22">核心业务表</h3>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>表名</th><th>模型</th><th>说明</th></tr></thead><tbody><tr><td><code>user</code></td><td>User</td><td>用户核心表(统计/状态/偏好/权限)</td></tr><tr><td><code>torrent</code></td><td>Torrent</td><td>种子表(元数据/促销/媒体信息)</td></tr><tr><td><code>peer</code></td><td>Peer</td><td>活跃连接表(用户-种子-IP-端口)</td></tr><tr><td><code>snatch</code></td><td>Snatch</td><td>下载完成记录(做种/吸血时间追踪)</td></tr><tr><td><code>category</code></td><td>Category</td><td>种子分类(树形结构)</td></tr><tr><td><code>tag</code></td><td>Tag</td><td>种子标签</td></tr><tr><td><code>file</code></td><td>File</td><td>种子内文件列表</td></tr><tr><td><code>comment</code></td><td>Comment</td><td>种子评论</td></tr><tr><td><code>bookmark</code></td><td>Bookmark</td><td>用户收藏</td></tr><tr><td><code>thank</code></td><td>Thank</td><td>用户感谢</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-23">积分系统表</h3>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>表名</th><th>说明</th></tr></thead><tbody><tr><td><code>seed_bonus_rate</code></td><td>做种积分率(按大小分级)</td></tr><tr><td><code>seed_bonus_log</code></td><td>积分变动日志</td></tr><tr><td><code>bonus_shop_item</code></td><td>商店商品</td></tr><tr><td><code>bonus_purchase</code></td><td>购买记录</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-24">管理系统表</h3>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>表名</th><th>说明</th></tr></thead><tbody><tr><td><code>site_setting</code></td><td>站点配置(键值对)</td></tr><tr><td><code>news</code></td><td>新闻文章</td></tr><tr><td><code>report</code></td><td>用户举报</td></tr><tr><td><code>log</code></td><td>管理员操作日志(Audit Trail)</td></tr><tr><td><code>warning</code></td><td>用户警告</td></tr><tr><td><code>announcement</code></td><td>系统公告</td></tr><tr><td><code>medal</code></td><td>勋章定义</td></tr><tr><td><code>user_medal</code></td><td>用户勋章关联</td></tr><tr><td><code>ban_log</code></td><td>封禁审计记录</td></tr><tr><td><code>ip_log</code></td><td>IP活动日志</td></tr><tr><td><code>ip_ban</code></td><td>IP黑名单</td></tr><tr><td><code>ip_whitelist</code></td><td>IP白名单</td></tr><tr><td><code>user_class</code></td><td>用户等级定义</td></tr><tr><td><code>promotion_log</code></td><td>升降级审计</td></tr><tr><td><code>qbittorrent_config</code></td><td>QB连接配置</td></tr><tr><td><code>qbittorrent_sync_log</code></td><td>QB同步日志</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-25">社交表</h3>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>表名</th><th>说明</th></tr></thead><tbody><tr><td><code>private_message</code></td><td>私信</td></tr><tr><td><code>forum</code></td><td>论坛版块</td></tr><tr><td><code>forum_topic</code></td><td>论坛主题</td></tr><tr><td><code>forum_post</code></td><td>论坛回复</td></tr><tr><td><code>invite</code></td><td>邀请码</td></tr><tr><td><code>hnr_violation</code></td><td>H&amp;R违规记录</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-26">权限体系</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-27">角色层级</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">Sysop (系统管理员) Lv5 → 隐式拥有所有权限，不可被降级/封禁
+  │
+Admin (管理员) Lv4 → 通常拥有大部分管理权限
+  │
+Moderator (版主) Lv3 → 默认7项审核权限
+  │
+VIP Lv2 → 用户特权，无管理权限
+  │
+PowerUser (高级用户) Lv1 → 升级用户，无管理权限
+  │
+User (普通用户) Lv0 → 基础用户
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-28">18项精细管理权限</h3>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>权限键</th><th>中文说明</th><th>默认分配</th></tr></thead><tbody><tr><td><code>can_manage_users</code></td><td>用户管理</td><td>Moderator+</td></tr><tr><td><code>can_manage_torrents</code></td><td>种子管理</td><td>Moderator+</td></tr><tr><td><code>can_manage_forums</code></td><td>论坛管理</td><td>Moderator+</td></tr><tr><td><code>can_manage_bonus</code></td><td>积分管理</td><td>Admin+</td></tr><tr><td><code>can_view_logs</code></td><td>日志查看</td><td>Admin+</td></tr><tr><td><code>can_manage_settings</code></td><td>站点设置</td><td>Admin+</td></tr><tr><td><code>can_manage_invites</code></td><td>邀请管理</td><td>Moderator+</td></tr><tr><td><code>can_ban_users</code></td><td>封禁管理</td><td>Admin+</td></tr><tr><td><code>can_view_ip</code></td><td>IP查看</td><td>Moderator+</td></tr><tr><td><code>can_manage_categories</code></td><td>分类管理</td><td>Admin+</td></tr><tr><td><code>can_manage_medals</code></td><td>勋章管理</td><td>Admin+</td></tr><tr><td><code>can_manage_news</code></td><td>公告管理</td><td>Moderator+</td></tr><tr><td><code>can_resolve_reports</code></td><td>举报处理</td><td>Moderator+</td></tr><tr><td><code>can_manage_hnr</code></td><td>H&amp;R管理</td><td>Moderator+</td></tr><tr><td><code>can_batch_operations</code></td><td>批量操作</td><td>Admin+</td></tr><tr><td><code>can_manage_ip_bans</code></td><td>IP封禁</td><td>Admin+</td></tr><tr><td><code>can_promote_users</code></td><td>升降级</td><td>Admin+</td></tr><tr><td><code>can_view_stats</code></td><td>数据统计</td><td>Admin+</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-29">权限实现原理</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">请求 → @login_required → @permission_required('can_xxx')
+                                    │
+                          ┌─────────┴──────────┐
+                          │  user.role ==      │
+                          │  'Sysop'?          │
+                          │  → YES: 直接通过    │
+                          │  → NO: 检查JSON     │
+                          └─────────┬──────────┘
+                                    │
+                          user.admin_permissions (JSON)
+                          {"can_manage_users": true, ...}
+                                    │
+                          ┌─────────┴──────────┐
+                          │  有此权限?          │
+                          │  → YES: 通过       │
+                          │  → NO: 403 Forbidden│
+                          └─────────────────────┘
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-30">Tracker协议</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-31">Announce端点</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">GET /announce/&lt;passkey&gt;?info_hash=xxx&amp;peer_id=xxx&amp;port=xxx&amp;uploaded=0&amp;downloaded=0&amp;left=xxx&amp;compact=1
+
+参数说明:
+  info_hash   - 种子文件中info字典的SHA-1哈希(URL编码, 20字节原始长度)
+  peer_id     - 客户端生成的20字节随机ID
+  port        - 客户端监听端口
+  uploaded    - 本次会话已上传字节数(累计)
+  downloaded  - 本次会话已下载字节数(累计)
+  left        - 剩余需要下载的字节数(0=做种者)
+  event       - 事件类型: started/stopped/completed (可选)
+  compact     - 是否使用compact格式返回Peer列表(1=是)
+  numwant     - 期望返回的Peer数量(默认50, 上限50)
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-32">响应格式 (Bencode)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted"># 标准响应
+{
+    b'interval': 1800,         # 下次汇报间隔(秒)
+    b'min interval': 900,      # 最小汇报间隔(秒)
+    b'tracker id': b'BT-01',   # Tracker标识
+    b'complete': 42,           # 当前做种者数量
+    b'incomplete': 13,         # 当前下载者数量
+    b'peers': b'\x7f\x00...', # Compact IPv4格式(6字节/peer)
+}
+
+# 失败响应
+{
+    b'failure reason': b'info_hash not found'
+}
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-33">Scrape端点</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">GET /scrape?info_hash=xxx&amp;info_hash=yyy
+
+响应:
+{
+    b'files': {
+        b'&lt;info_hash_1&gt;': {
+            b'complete': 42,     # 做种者数
+            b'incomplete': 13,   # 下载者数
+            b'downloaded': 100,  # 历史完成次数
+        }
+    }
+}
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-34">Peer过期机制</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">时间线:
+  t=0     Announce → Peer记录创建/更新
+  t=1     ...数据交换...
+  t=30min Announce → Peer记录更新
+  t=60min 无Announce → Peer被视为过期(PEER_EXPIRE_SECONDS)
+  t=70min Peer清理任务执行 → 删除过期Peer → 更新用户/种子计数
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-35">分享率与H&amp;R</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-36">有效统计计算</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted"># process_announce() 中的核心逻辑
+
+effective_up = uploaded_delta     # 本次增量上传
+effective_down = downloaded_delta  # 本次增量下载
+
+if torrent.is_freeleech:
+    effective_down = 0              # 免费: 下载不计入
+
+if torrent.is_double_upload:
+    effective_up *= 2              # 双倍上传
+
+if torrent.is_half_download:
+    effective_down //= 2           # 半下载
+
+user.uploaded += effective_up      # 名义上传量
+user.downloaded += effective_down  # 名义下载量
+user.real_uploaded += uploaded_delta   # 真实上传量
+user.real_downloaded += downloaded_delta  # 真实下载量
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-37">H&amp;R状态机</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">           下载中
+             │
+             │ event=completed
+             ▼
+        ┌─────────┐
+        │ 已完成   │ → 豁免期(7天)
+        │ Finished │
+        └────┬─────┘
+             │
+    ┌────────┴────────┐
+    │                  │
+    ▼                  ▼
+ ┌──────┐        ┌──────────┐
+ │ 通过  │        │  未通过   │
+ │ ✅    │        │   ❌      │
+ │做种≥72h│       │做种&lt;72h   │
+ │或比例≥1│       │且比例&lt;1   │
+ └──────┘        └────┬─────┘
+                      │
+                      ▼
+                 ┌──────────┐
+                 │ H&amp;R违规  │
+                 │ 已记录    │
+                 └────┬─────┘
+                      │
+            用户重新做种至满足条件
+                      │
+                      ▼
+                 ┌──────────┐
+                 │ 违规解除  │
+                 │ Resolved │
+                 └──────────┘
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-38">用户等级体系</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-39">自动升降级流程</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">调度器(每3小时)
+  │
+  ▼
+遍历所有活跃用户
+  │
+  ├→ check_user_promotion(user)
+  │     │
+  │     ├→ 计算当前统计: 上传量/分享率/做种时间/注册天数/发帖/完成数
+  │     ├→ 找到当前等级以上的UserClass
+  │     ├→ 逐一检查是否满足所有升级条件
+  │     ├→ 满足 → 升级 + PromotionLog + 发送PM通知
+  │     └→ 不满足 → 不变
+  │
+  └→ check_user_demotion(user)
+        │
+        ├→ 查找当前等级对应的UserClass
+        ├→ 检查降级条件(分享率是否低于keep_min_ratio)
+        ├→ 触发降级 → 降级 + demotion_warning_count++ + PM通知
+        └→ 未触发 → 不变
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>管理员在用户编辑页的"升降级"标签页可以手动调整用户等级，记录操作人和理由到&nbsp;<code>PromotionLog</code>。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-40">积分经济系统</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-41">积分发放流程</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">调度器(每小时)
+  │
+  ▼
+查询30分钟内活跃的所有做种Peer
+  │
+  ├→ 对每个Peer:
+  │     ├→ 获取种子大小
+  │     ├→ 匹配SeedBonusRate等级
+  │     ├→ 计算积分 = points_per_hour × multiplier
+  │     ├→ user.seed_bonus += points
+  │     └→ SeedBonusLog记录
+  │
+  └→ 提交事务
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-42">商店购买流程</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">用户选择商品 → 检查: 积分够?库存够?角色满足?限购未达?
+                           │
+                    全部通过 → 扣积分 + 减库存 + 创建购买记录 + 发放效果
+                    任一失败 → 返回错误提示
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-43">管理后台</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-44">侧边栏结构</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">管理面板
+├── 控制面板 (仪表盘)
+├── 用户管理
+│   ├── 用户列表 (搜索/过滤/编辑/封禁/批量操作)
+│   ├── 邀请管理 (生成/撤销/查看)
+│   └── 等级管理 (UserClass定义/CRUD)
+├── 种子管理
+│   ├── 种子列表 (搜索/批量促销/编辑/禁用/删除)
+│   ├── 分类管理 (CRUD)
+│   ├── 标签管理 (CRUD)
+│   └── 勋章管理 (CRUD/授予)
+├── 内容审核
+│   ├── 举报处理 (确认违规/驳回/通知举报人)
+│   └── H&amp;R违规 (查看/手动处理)
+├── 公告与新闻
+│   ├── 新闻管理 (发布/编辑/删除)
+│   └── 系统公告 (发布/编辑/删除)
+├── 论坛管理 (版块CRUD)
+├── 积分与商店
+│   ├── 商店管理 (商品CRUD)
+│   └── 积分调整 (手动调整用户积分)
+├── 安全管理
+│   ├── IP封禁 (添加/删除/支持CIDR)
+│   ├── IP白名单 (用户IP豁免)
+│   └── 多账号检测 (同IP多用户)
+├── 日志与统计
+│   ├── 操作日志 (筛选/查看管理员操作)
+│   ├── IP日志 (查看IP活动记录)
+│   └── 数据统计 (日/周/月流量图表)
+└── 系统设置
+    ├── 站点设置 (基础/Tracker/分享率/H&amp;R/积分)
+    └── QB配置 (全局QB同步)
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-45">操作日志审计</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>每次管理操作都自动记录：</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>操作人</strong>：哪个管理员执行的</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>操作类型</strong>：具体动作(ban_user/edit_torrent/grant_medal等)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>操作目标</strong>：用户/种子/论坛等</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>详情</strong>：操作描述</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>旧值/新值</strong>：用于数据变更审计</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>严重程度</strong>：info/warning/danger/success</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>IP地址</strong>：操作来源</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>时间戳</strong>：操作时间</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-46">QBittorrent集成</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-47">工作原理</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">用户QB实例                        本站服务器
+     │                                │
+     ├─ 用户在设置页配置QB连接        │
+     │  (host, port, username,        │
+     │   password, use_ssl)           │
+     │                                │
+     ├─ 调度器每30分钟发起同步 ──────→│
+     │                                │
+     │  ←── QB API v2 请求 ──────────┤
+     │  GET /api/v2/torrents/info     │
+     │  GET /api/v2/transfer/info     │
+     │                                │
+     │  ─── 返回种子列表+统计 ──────→ │
+     │                                │
+     │                  系统计算增量   │
+     │                  user.uploaded += delta_up
+     │                  user.downloaded += delta_down
+     │                  创建 QBittorrentSyncLog
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-48">QB API端点</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><code>POST /api/v2/auth/login</code> — 登录获取SID</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>GET /api/v2/torrents/info</code> — 获取所有种子信息(哈希/名称/状态/上传量/下载量)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>GET /api/v2/transfer/info</code> — 获取全局传输统计</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><code>POST /api/v2/auth/logout</code> — 登出</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-49">IP管理与安全</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-50">IP事件追踪</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>系统在以下时机记录IP：</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>事件</th><th>触发点</th><th>记录内容</th></tr></thead><tbody><tr><td>登录</td><td><code>auth/routes.py</code></td><td>IP + User-Agent</td></tr><tr><td>Tracker Announce</td><td><code>tracker/routes.py</code></td><td>IP + User-Agent + Port</td></tr><tr><td>注册</td><td><code>auth/routes.py</code></td><td>IP + User-Agent</td></tr><tr><td>API调用</td><td><code>api/routes.py</code></td><td>IP</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-51">多账号检测</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">SELECT ip, COUNT(DISTINCT user_id) as user_count
+FROM ip_log
+WHERE event_type = 'login'
+GROUP BY ip
+HAVING user_count &gt; 1
+ORDER BY user_count DESC
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:paragraph -->
+<p>检测结果在管理面板 → 安全管理 → 多账号检测中展示。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-52">IP封禁</h3>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>支持单个IP：<code>192.168.1.100</code></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>支持CIDR网段：<code>192.168.1.0/24</code></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>支持过期时间：临时封禁(按天)或永久封禁</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>封禁检查在登录和Tracker Announce时进行</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-53">CIDR匹配原理</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">import ipaddress
+
+def is_ip_banned(ip):
+    for ban in active_bans:
+        if '/' in ban.ip_address:
+            network = ipaddress.ip_network(ban.ip_address, strict=False)
+            if ipaddress.ip_address(ip) in network:
+                return True
+        elif ban.ip_address == ip:
+            return True
+    return False
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-54">配置说明</h2>
+<!-- /wp:heading -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-55">config.py 配置项</h3>
+<!-- /wp:heading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table class="has-fixed-layout"><thead><tr><th>配置项</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>SECRET_KEY</code></td><td>环境变量或默认</td><td>Flask密钥</td></tr><tr><td><code>SQLALCHEMY_DATABASE_URI</code></td><td>sqlite:///app.db</td><td>数据库连接</td></tr><tr><td><code>ANNOUNCE_INTERVAL</code></td><td>1800</td><td>Tracker汇报间隔(秒)</td></tr><tr><td><code>ANNOUNCE_MIN_INTERVAL</code></td><td>900</td><td>最小汇报间隔(秒)</td></tr><tr><td><code>PEER_EXPIRE_SECONDS</code></td><td>1800</td><td>Peer过期时间(秒)</td></tr><tr><td><code>PEER_LIMIT</code></td><td>50</td><td>单次最大返回Peer数</td></tr><tr><td><code>HNR_MIN_SEED_HOURS</code></td><td>72</td><td>H&amp;R最低做种时间(小时)</td></tr><tr><td><code>HNR_MIN_RATIO</code></td><td>1.0</td><td>H&amp;R最低分享率</td></tr><tr><td><code>HNR_GRACE_HOURS</code></td><td>168</td><td>H&amp;R豁免期(小时)</td></tr><tr><td><code>MIN_RATIO_TO_DOWNLOAD</code></td><td>0.4</td><td>下载最低分享率要求</td></tr><tr><td><code>DEFAULT_BONUS_PER_HOUR</code></td><td>1.0</td><td>基础做种积分率</td></tr><tr><td><code>PERMANENT_SESSION_LIFETIME</code></td><td>30天</td><td>登录会话时长</td></tr><tr><td><code>MAX_CONTENT_LENGTH</code></td><td>16MB</td><td>最大上传文件大小</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-56">动态配置 (SiteSetting表)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>以下配置可在管理面板中在线修改：</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>站点名称/描述</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>邀请注册开关</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>开放注册开关</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>维护模式</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Tracker参数</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>分享率与H&amp;R参数</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading" id="heading-57">环境变量 (.env)</h3>
+<!-- /wp:heading -->
+
+<!-- wp:preformatted -->
+<pre class="wp-block-preformatted">SECRET_KEY=your-secret-key-here
+FLASK_ENV=development
+DATABASE_URL=sqlite:///app.db
+</pre>
+<!-- /wp:preformatted -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-58">许可证</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>本项目仅供学习和技术研究使用。</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>再次提醒：请遵守您所在地区的法律法规，不要使用本系统进行任何违法活动。</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading" id="heading-59">效果展示</h2>
+<!-- /wp:heading -->
+
+<!-- wp:gallery {"linkTo":"none"} -->
+<figure class="wp-block-gallery has-nested-images columns-default is-cropped"><!-- wp:image {"id":1272,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img data-lightbox="post-image" src="../wp-content/uploads/2026/06/屏幕截图-2026-06-27-093320-1024x543.png" alt="" class="wp-image-1272"/></figure>
+<!-- /wp:image --></figure>
+<!-- /wp:gallery -->
+
+<!-- wp:image {"id":1276,"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img data-lightbox="post-image" src="../wp-content/uploads/2026/06/屏幕截图-2026-06-27-093248-2-1024x539.png" alt="" class="wp-image-1276"/></figure>
+<!-- /wp:image --></div>
+
+                
+                <div class="share-buttons">
+                    <span class="share-label">分享：</span>
+                    <a href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fsuyihang15.com%2Fpt%25E7%25AE%25A1%25E7%2590%2586%25E7%25B3%25BB%25E7%25BB%259F%2F&amp;title=PT%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F" target="_blank" rel="noopener" class="share-btn share-qq" title="分享到QQ">QQ</a>
+                    <a href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fsuyihang15.com%2Fpt%25E7%25AE%25A1%25E7%2590%2586%25E7%25B3%25BB%25E7%25BB%259F%2F&amp;title=PT%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F" target="_blank" rel="noopener" class="share-btn share-weibo" title="分享到微博">微博</a>
+                    <a href="https://t.me/share/url?url=https%3A%2F%2Fsuyihang15.com%2Fpt%25E7%25AE%25A1%25E7%2590%2586%25E7%25B3%25BB%25E7%25BB%259F%2F&text=PT%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F" target="_blank" rel="noopener" class="share-btn share-telegram" title="分享到Telegram">TG</a>
+                    <button class="share-btn share-copy" data-url="https://suyihang15.com/pt%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F/" title="复制链接">链接</button>
+                </div>
+
+                                <div class="related-posts">
+                    <h3 class="related-posts-title">相关文章</h3>
+                    <div class="related-posts-grid">
+                                                <article class="related-post-item">
+                                                        <h4 class="related-post-title"><a href="../搭建私人聊天室matrix/index.html">搭建私人聊天室（matrix）</a></h4>
+                            <time class="related-post-date" datetime="2026-11-30T17:48:00+08:00">2026年11月30日</time>
+                        </article>
+                                                <article class="related-post-item">
+                                                        <h4 class="related-post-title"><a href="../在nas里安装linux版qq和微信/index.html">在nas里安装linux版qq和微信</a></h4>
+                            <time class="related-post-date" datetime="2026-07-02T08:00:00+08:00">2026年7月2日</time>
+                        </article>
+                                                <article class="related-post-item">
+                                                        <h4 class="related-post-title"><a href="../热点分析项目（trendradar）/index.html">热点分析项目（TrendRadar）</a></h4>
+                            <time class="related-post-date" datetime="2026-06-19T09:07:56+08:00">2026年6月19日</time>
+                        </article>
+                                                <article class="related-post-item">
+                                                        <h4 class="related-post-title"><a href="../nas游戏管理（gameyfin）/index.html">nas游戏管理（Gameyfin）</a></h4>
+                            <time class="related-post-date" datetime="2026-06-14T07:10:38+08:00">2026年6月14日</time>
+                        </article>
+                                            </div>
+                </div>
+                
+                <nav class="post-navigation">
+                                        <a href="../风灵月影管理器/index.html" class="post-nav-prev" title="风灵月影管理器">
+                        <span class="post-nav-label">← 上一篇</span>
+                        <span class="post-nav-title">风灵月影管理器</span>
+                    </a>
+                                                            <a href="../关于电脑病毒/index.html" class="post-nav-next" title="关于电脑病毒">
+                        <span class="post-nav-label">下一篇 →</span>
+                        <span class="post-nav-title">关于电脑病毒</span>
+                    </a>
+                                    </nav>
+            </article>
+
+                            <div id="comments" class="comments-area">
+    
+    
+            <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
+    <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
+        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform">
+        <input type="hidden" name="_csrf" value="bc42fcf5168224d74cb1c32c2bb1d06e995181e48c1ef4728ce387689a00c5b8">        <input type="hidden" name="post_id" value="1271">
+        <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
+        <p class="comment-reply-notice" id="comment-reply-notice" hidden>
+            <span>正在回复 <strong id="comment-reply-target"></strong></span>
+            <button type="button" class="comment-reply-cancel" id="comment-reply-cancel">取消回复</button>
+        </p>
+        <p class="comment-form-author">
+            <label for="author">昵称 <span class="required">*</span></label>
+            <input id="author" name="author" type="text" value="" size="30" maxlength="245" autocomplete="name" required>
+        </p>
+        <p class="comment-form-email">
+            <label for="email">邮箱 <span class="required">*</span></label>
+            <input id="email" name="email" type="email" value="" size="30" maxlength="100" autocomplete="email" required>
+        </p>
+        <p class="comment-form-url">
+            <label for="url">网站 <span class="optional">可选</span></label>
+            <input id="url" name="url" type="text" inputmode="url" value="" size="30" maxlength="200" placeholder="https://example.com" autocomplete="url">
+        </p>
+        <p class="comment-form-comment">
+            <label for="comment">评论内容</label>
+            <textarea id="comment" name="comment" cols="45" rows="6" required maxlength="5000"></textarea>
+        </p>
+        <p class="comment-form-honeypot" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;">
+            <label for="comment_hp">请勿填写</label>
+            <input type="text" id="comment_hp" name="comment_hp" tabindex="-1" autocomplete="new-password">
+        </p>
+        <p class="form-submit">
+            <button type="submit" class="submit">提交评论</button>
+        </p>
+    </form>
+    <script>
+    (function () {
+        var form = document.getElementById('commentform');
+        if (!form) return;
+        var parentInput = document.getElementById('comment-parent-id');
+        var textarea = document.getElementById('comment');
+        var title = document.getElementById('reply-title');
+        var notice = document.getElementById('comment-reply-notice');
+        var target = document.getElementById('comment-reply-target');
+        var cancel = document.getElementById('comment-reply-cancel');
+        var defaultTitle = title ? title.textContent : '';
+
+        function setReply(id, author) {
+            if (!parentInput) return;
+            var replying = id && id !== '0';
+            parentInput.value = replying ? id : '0';
+            if (notice) notice.hidden = !replying;
+            if (target) target.textContent = replying ? (author || '') : '';
+            if (title) title.textContent = replying ? '回复 ' + (author || '') + '：' : defaultTitle;
+        }
+
+        document.querySelectorAll('.comment-reply-link').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setReply(btn.getAttribute('data-comment-id'), btn.getAttribute('data-author'));
+                if (textarea) {
+                    // 先聚焦再滚动：手机软键盘弹出会改变可视区域，顺序反了会把表单顶出屏幕
+                    try { textarea.focus({ preventScroll: true }); } catch (e) { textarea.focus(); }
+                }
+                form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        if (cancel) {
+            cancel.addEventListener('click', function () {
+                setReply('0', '');
+                if (textarea) {
+                    try { textarea.focus({ preventScroll: true }); } catch (e) { textarea.focus(); }
+                }
+            });
+        }
+
+        if (title) {
+            title.addEventListener('click', function () {
+                if (parentInput && parentInput.value !== '0') setReply('0', '');
+            });
+        }
+    })();
+    </script>
+    </div>
+                    </div>
+    </div>
+</main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-actions-grid">
+                <div class="footer-actions">
+            <details class="donate-details">
+                <summary>
+                    <span class="donate-summary-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    </span>
+                    <span class="donate-summary-text">打赏支持</span>
+                    <span class="donate-chevron" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                </summary>
+                <div class="donate-box">
+                    <p class="donate-desc">如果你觉得不错，可以打赏作者，谢谢，好人一生平安</p>                    <div class="donate-methods">
+                                                                                <figure class="donate-method">
+                                                                <span class="donate-qr-wrap"><img class="donation-qr" src="../wp-content/uploads/2026/04/73d4848a2772e142157e5deb26b789fe.jpg" alt="微信打赏二维码" loading="lazy" decoding="async" width="150" height="150"></span>
+                                                                <figcaption>
+                                    <span class="donate-badge donate-badge--wechat">微信</span>
+                                    <span class="donate-hint">扫码打赏</span>                                </figcaption>
+                            </figure>
+                                                                                <figure class="donate-method">
+                                                                <span class="donate-qr-wrap"><img class="donation-qr" src="../wp-content/uploads/2026/04/64e9162ef196cdd4ce52c71c827ae72e.jpg" alt="支付宝打赏二维码" loading="lazy" decoding="async" width="150" height="150"></span>
+                                                                <figcaption>
+                                    <span class="donate-badge donate-badge--alipay">支付宝</span>
+                                    <span class="donate-hint">扫码打赏</span>                                </figcaption>
+                            </figure>
+                                            </div>
+                </div>
+            </details>
+        </div>
+        
+                <div class="footer-links-showcase">
+            <h3 class="footer-links-showcase-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                友情链接
+                <span class="footer-links-count">18</span>
+            </h3>
+            <div class="footer-links-groups">
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">组织<span class="footer-links-group-count">8</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" class="footer-link-mini" title="访问 开往">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.travellings.cn/assets/travelling.png" alt="开往" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(25, 60%, 55%), hsl(65, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">开</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">开往</span>
+                        </a>
+                                                                        <a href="https://bloghui.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客汇">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://bloghui.com/assets/brand/mark-128.png" alt="博客汇" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(131, 60%, 55%), hsl(171, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客汇</span>
+                        </a>
+                                                                        <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener" class="footer-link-mini" title="访问 十年之约">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="十年之约" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(314, 60%, 55%), hsl(354, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">十</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">十年之约</span>
+                        </a>
+                                                                        <a href="https://bf.zzxworld.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 BlogFinder">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://bf.zzxworld.com/images/favicon.png" alt="BlogFinder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(292, 60%, 55%), hsl(332, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">B</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">BlogFinder</span>
+                        </a>
+                                                                        <a href="https://www.blogsclub.org/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客俱乐部">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://leenet.xyz/blogsclub.png" alt="博客俱乐部" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(332, 60%, 55%), hsl(12, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客俱乐部</span>
+                        </a>
+                                                                        <a href="https://bo.ke/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客大联盟">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://mmcl.net/usr/uploads/2026/11/1479516325.png" alt="博客大联盟" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(9, 60%, 55%), hsl(49, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客大联盟</span>
+                        </a>
+                                                                        <a href="https://www.bokelianmeng.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客联盟">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.bokelianmeng.com/images/logo.svg" alt="博客联盟" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(77, 60%, 55%), hsl(117, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客联盟</span>
+                        </a>
+                                                                        <a href="https://icp.gov.moe/?keyword=20265731" target="_blank" rel="noopener" class="footer-link-mini" title="访问 萌ICP备20265731号">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://icp.gov.moe/images/gov.svg" alt="萌ICP备20265731号" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(40, 60%, 55%), hsl(80, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">萌</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">萌ICP备20265731号</span>
+                        </a>
+                                            </div>
+                </section>
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">好友<span class="footer-links-group-count">10</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://www.pldduck.com" target="_blank" rel="noopener" class="footer-link-mini" title="访问 跑路的duck">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.pldduck.com/logo.png" alt="跑路的duck" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(61, 60%, 55%), hsl(101, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">跑</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">跑路的duck</span>
+                        </a>
+                                                                        <a href="http://rainzt.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 朝朝听雨">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://rainzt.cn/zzty.gif" alt="朝朝听雨" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(254, 60%, 55%), hsl(294, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">朝</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">朝朝听雨</span>
+                        </a>
+                                                                        <a href="https://flashj.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 闪界">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://cdn.mousebomb.org/BombOnBoard258.gif" alt="闪界" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(281, 60%, 55%), hsl(321, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">闪</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">闪界</span>
+                        </a>
+                                                                        <a href="https://yxgoa.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 云奚小屋">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://img.imgla.net/free/69db4353977d9.jpg" alt="云奚小屋" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(340, 60%, 55%), hsl(20, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">云</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">云奚小屋</span>
+                        </a>
+                                                                        <a href="https://python-abc.xyz/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 python运维开发">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://python-abc.xyz/static/img/logo-large.png" alt="python运维开发" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(232, 60%, 55%), hsl(272, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">p</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">python运维开发</span>
+                        </a>
+                                                                        <a href="https://leenet.xyz" target="_blank" rel="noopener" class="footer-link-mini" title="访问 里世界">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://leenet.xyz/avatar.png" alt="里世界" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(107, 60%, 55%), hsl(147, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">里</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">里世界</span>
+                        </a>
+                                                                        <a href="https://www.io.hk.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 牢废物的博客">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://weavatar.com/avatar/a41cf00f35de0918d7bba5e50e399acb?d=mp" alt="牢废物的博客" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(127, 60%, 55%), hsl(167, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">牢</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">牢废物的博客</span>
+                        </a>
+                                                                        <a href="https://www.linexic.top" target="_blank" rel="noopener" class="footer-link-mini" title="访问 LineXic&#039;s website">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://github.com/LineXic.png" alt="LineXic&#039;s website" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(33, 60%, 55%), hsl(73, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">L</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">LineXic&#039;s website</span>
+                        </a>
+                                                                        <a href="https://www.ikuyu.com" target="_blank" rel="noopener" class="footer-link-mini" title="访问 爱酷语">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://oss.ikuyu.com/site/avatars/biming.png" alt="爱酷语" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(95, 60%, 55%), hsl(135, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">爱</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">爱酷语</span>
+                        </a>
+                                                                        <a href="https://goblincwl.site/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 微光集">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://goblincwl.site/static/Profile_compressed.png" alt="微光集" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(173, 60%, 55%), hsl(213, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">微</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">微光集</span>
+                        </a>
+                                            </div>
+                </section>
+                            </div>
+                        <a href="../友链/index.html" class="footer-links-more">查看全部友链
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+                    </div>
+            </div>
+    
+    <div class="footer-meta">
+        <p>© 2026 <a href="../index.html" rel="home">苏的小站</a> · <a href="https://suyihang15.com/" rel="author">suyihang15</a> · MIT License</p>
+        <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
+            <span class="site-uptime-dot" aria-hidden="true"></span>
+            已稳定运行
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796310394511">
+                <span class="site-uptime-num" data-unit="d">259</span> 天
+                <span class="site-uptime-num" data-unit="h">23</span> 时
+                <span class="site-uptime-num" data-unit="m">06</span> 分
+                <span class="site-uptime-num" data-unit="s">34</span> 秒
+            </span>
+        </p>
+        <p>
+            <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener nofollow">黔ICP备2025059479号-1</a>             ·             <a href="https://beian.mps.gov.cn" target="_blank" rel="noopener nofollow">贵公网安备52062402000238号</a>        </p>
+        <p><a href="../友链/index.html">友链</a></p>                        <p class="site-credit">看板娘：DeepSeek-chan（大肥鱼） · 原画 神宫凉子 · Live2D 建模 霓虹猫_NeonNeko</p>
+            </div>
+    </div>
+</footer>
+</div><!-- /.site-content -->
+</div><!-- /.site-wrapper -->
+<button class="back-to-top" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+<button class="reading-mode-toggle" aria-label="阅读模式" title="阅读模式">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+    </svg>
+</button>
+<aside id="mascot" class="mascot mascot-size-medium" aria-label="看板娘"
+       data-size="medium"
+       data-mobile="0"
+       data-bubble="1"
+       data-greeting="欢迎来到我主人的博客网站～"
+       data-lines="写博客辛苦啦，喝口水吧～
+这个页面是我在守着哦。
+慢慢看，不着急。
+有问题可以留言给我主人。
+今天也要好好生活呀。">
+    <div class="mascot-live" data-live2d-root
+         data-model="/assets/live2d/model/deepseek-chan/%E5%A4%A7%E8%82%A5%E9%B1%BC.model3.json"
+         data-lib="/assets/live2d/lib"
+         data-preview="/assets/live2d/model/deepseek-chan/preview.webp">
+                <img class="mascot-preview" src="../assets/live2d/model/deepseek-chan/preview.webp" alt="" aria-hidden="true" decoding="async" width="512" height="512">
+            </div>
+        <p class="mascot-bubble" role="status" aria-live="polite"></p>
+        <div class="mascot-tools">
+        <button type="button" data-mascot="form" aria-label="切换看板娘形态" title="切换形态">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M7 7h9.6l-2.3-2.3 1.4-1.4L20.4 8l-4.7 4.7-1.4-1.4L16.6 9H7a2 2 0 0 0-2 2v2H3v-2a4 4 0 0 1 4-4zm10 10H7.4l2.3 2.3-1.4 1.4L3.6 16l4.7-4.7 1.4 1.4L8.4 15H17a2 2 0 0 0 2-2v-2h2v2a4 4 0 0 1-4 4z"/>
+            </svg>
+        </button>
+        <button type="button" data-mascot="toggle" aria-label="折叠看板娘">–</button>
+        <button type="button" data-mascot="close" aria-label="关闭看板娘">×</button>
+    </div>
+    <button type="button" class="mascot-handle" data-mascot="toggle" aria-label="展开看板娘">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M3.2 13.4c0-3.6 2.9-6.5 6.5-6.5c2.5 0 4.6 1.4 5.7 3.4l3.1-.1c1.6 0 2.9 1.2 2.9 2.7c0 1.9-1.6 2.9-3.4 2.9h-1.1c-1 2-3.1 3.4-5.5 3.4c-1.6 0-3-.6-4.1-1.6l-2.3 1.1l.6-2.5c-.5-.7-.8-1.6-.8-2.5zm3.2 1.1a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/>
+        </svg>
+    </button>
+    <button type="button" class="mascot-restore" data-mascot="restore" aria-label="恢复看板娘">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M3.2 13.4c0-3.6 2.9-6.5 6.5-6.5c2.5 0 4.6 1.4 5.7 3.4l3.1-.1c1.6 0 2.9 1.2 2.9 2.7c0 1.9-1.6 2.9-3.4 2.9h-1.1c-1 2-3.1 3.4-5.5 3.4c-1.6 0-3-.6-4.1-1.6l-2.3 1.1l.6-2.5c-.5-.7-.8-1.6-.8-2.5zm3.2 1.1a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/>
+        </svg>
+    </button>
+</aside>
+<script src="../assets/mascot.js%3Fv=1794650447" defer></script>
+<script src="../assets/live2d.js%3Fv=1794383083" defer></script>
+<script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":1271};</script>
+<script src="../assets/site.js%3Fv=1795577113"></script>
+</body>
+</html>

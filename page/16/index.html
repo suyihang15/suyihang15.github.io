@@ -1,1686 +1,467 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hans">
 <head>
-  <meta charset="utf-8">
-  
-  
-  <title>Hexo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta property="og:type" content="website">
-<meta property="og:title" content="Hexo">
-<meta property="og:url" content="http://example.com/page/16/index.html">
-<meta property="og:site_name" content="Hexo">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="John Doe">
-<meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-  
-<link rel="stylesheet" href="/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="profile" href="http://gmpg.org/xfn/11">
+    <link rel="alternate" type="application/rss+xml" title="苏的小站 RSS 2.0" href="../../feed/index.html">
+    <link rel="alternate" type="application/atom+xml" title="苏的小站 Atom 1.0" href="../../feed/atom/index.html">
+    <script>(function(){try{var e=document.documentElement,m=localStorage.getItem('themeMode')||'auto';var d=m==='dark'||(m==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);e.classList.add(d?'dark-mode':'light-mode');e.setAttribute('data-theme-mode',m);}catch(err){}})();</script>
+    <title>苏的小站</title>
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="description" content="互帮互助，万物互联">
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://suyihang15.com/page/16/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="苏的小站">
+    <meta property="og:title" content="苏的小站">
+    <meta property="og:description" content="互帮互助，万物互联">
+    <meta property="og:url" content="https://suyihang15.com/page/16/">
+        <meta property="og:image" content="/assets/site-icon.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="苏的小站">
+    <meta name="twitter:description" content="互帮互助，万物互联">
+    <meta name="twitter:image" content="/assets/site-icon.png">
+            <link rel="icon" href="../../assets/site-icon.png">
+    <link rel="apple-touch-icon" href="../../assets/site-icon.png">
+            <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
+    <link rel="stylesheet" href="../../assets/site.css%3Fv=1794652959.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1796299871.css">
+        <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
+    </head>
+<body class="home blog">
+<a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
+<div class="reading-progress-bar"></div>
+<div class="site-wrapper">
 
-  
-    
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+    <aside class="site-sidebar" id="site-sidebar" aria-label="站点侧边栏">
+        <div class="sidebar-inner">
 
-  
-  
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+            <div class="sidebar-identity">
+                <a href="../../index.html" class="sidebar-avatar" rel="home">
+                                        <img src="../../wp-content/uploads/2026/04/cropped-cropped-cropped-b_79da42ff80ecdb897448123e1d3a218f.jpg" alt="苏的小站" loading="eager" decoding="async">
+                                    </a>
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+                <div class="sidebar-brand">
+                    <p class="site-title"><a href="../../index.html" rel="home">苏的小站</a></p>
+                                        <p class="sidebar-slogan">成功只有一个——按照自己的方式，去度过人生</p>
+                                    </div>
 
-<body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="banner"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="/" id="logo">Hexo</a>
-      </h1>
-      
-    </div>
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
-        
-          <a class="main-nav-link" href="/">Home</a>
-        
-          <a class="main-nav-link" href="/archives">Archives</a>
-        
-      </nav>
-      <nav id="sub-nav">
-        
-        
-          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
-        
-        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
-      </div>
-    </div>
-  </div>
-</header>
+                                <p class="sidebar-bio">互帮互助，万物互联</p>
+                            </div>
 
-      <div class="outer">
-        <section id="main">
-  
-    <article id="post-2026/04/2026-04-05-用python做一个密码箱小工具（已在本人github仓库可以看/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/05/2026/04/2026-04-05-%E7%94%A8python%E5%81%9A%E4%B8%80%E4%B8%AA%E5%AF%86%E7%A0%81%E7%AE%B1%E5%B0%8F%E5%B7%A5%E5%85%B7%EF%BC%88%E5%B7%B2%E5%9C%A8%E6%9C%AC%E4%BA%BAgithub%E4%BB%93%E5%BA%93%E5%8F%AF%E4%BB%A5%E7%9C%8B/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-04T16:00:00.000Z" itemprop="datePublished">2026-04-05</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">开源项目</a>
-  </div>
+            <nav class="site-nav" id="site-nav" aria-label="主要导航">
+                <button class="mobile-menu-close" aria-label="关闭菜单">×</button>
+                <div class="mobile-nav-search"><form role="search" method="get" class="search-form" action="../../index.html"><label><span class="screen-reader-text">搜索：</span><input type="search" class="search-field" placeholder="搜索文章..." value="" name="s" /></label><button type="submit" class="search-submit">搜索</button></form></div>
+                                                    <ul class="menu-items"><li class="menu-item menu-item-type-custom"><a href="../../index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">首页</span></a></li><li class="menu-item menu-item-type-page"><a href="../../名句小故事/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">名句小故事投稿</span></a></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../../category/dev/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">编程开发</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 编程开发"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../../category/dev/python教程/index.html">Python 教程</a></li><li class="menu-item menu-item-type-category"><a href="../../category/dev/website/index.html">网站建设</a></li></ul></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../../category/ops/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">运维与网络</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 运维与网络"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../../category/ops/服务器知识/index.html">服务器知识</a></li><li class="menu-item menu-item-type-category"><a href="../../category/ops/开源项目/index.html">自建服务</a></li><li class="menu-item menu-item-type-category"><a href="../../category/ops/security/index.html">网络安全</a></li></ul></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../../category/digital/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">数码硬件</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 数码硬件"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../../category/digital/电脑知识/index.html">电脑知识</a></li><li class="menu-item menu-item-type-category"><a href="../../category/digital/手机知识/index.html">手机知识</a></li><li class="menu-item menu-item-type-category"><a href="../../category/digital/hardware/index.html">硬件与NAS</a></li></ul></li><li class="menu-item menu-item-type-category"><a href="../../category/ai/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">AI</span></a></li><li class="menu-item menu-item-type-category"><a href="../../category/游戏/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">游戏</span></a></li><li class="menu-item menu-item-type-category"><a href="../../category/日记/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">日记</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--archive menu-item--group-start"><a href="../../archive/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4" rx="1.2"/><path d="M5 8v10.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V8"/><path d="M10 12h4"/></svg></span><span class="menu-text">归档</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--stats"><a href="../../stats/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-7"/><path d="M10 20V5"/><path d="M16 20v-4"/><path d="M22 20H2"/></svg></span><span class="menu-text">统计</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--guestbook"><a href="../../guestbook/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 14.5a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V5.5A2.5 2.5 0 0 1 6.5 3h12A2.5 2.5 0 0 1 21 5.5z"/><path d="M8 8.5h8"/><path d="M8 12h5"/></svg></span><span class="menu-text">留言板</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--links"><a href="../../友链/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.36 0l2.5-2.5a4.5 4.5 0 0 0-6.36-6.36l-1.2 1.2"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.36 0l-2.5 2.5a4.5 4.5 0 0 0 6.36 6.36l1.2-1.2"/></svg></span><span class="menu-text">友链</span></a></li></ul>                                <div class="mobile-nav-tools"><div class="site-social site-social-mobile"><a class="social-item social-rss" href="../../feed/index.html" target="_blank" rel="noopener noreferrer" aria-label="RSS 订阅" title="RSS 订阅"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4z"/><path d="M4 10a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3z"/><circle cx="5" cy="19" r="2"/></svg></a><button type="button" class="social-item social-qq" data-social="qq" data-image="/wp-content/uploads/2026/10/ba722f2a1cdbb62c4be3ea8640b25543.jpg" data-caption="扫码添加 QQ" aria-haspopup="dialog" aria-expanded="false" aria-label="QQ 二维码" title="QQ 二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673"/></svg></button><button type="button" class="social-item social-wechat" data-social="wechat" data-image="/wp-content/uploads/2026/10/6911fad270c8906604a2f95076c648d4.jpg" data-caption="扫码添加微信" aria-haspopup="dialog" aria-expanded="false" aria-label="微信二维码" title="微信二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></button><a class="social-item social-bilibili" href="https://space.bilibili.com/3494358462499809?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" aria-label="B 站主页" title="B 站主页"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg></a><a class="social-item social-github" href="https://github.com/suyihang15" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div></div>
+            </nav>
 
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/05/2026/04/2026-04-05-%E7%94%A8python%E5%81%9A%E4%B8%80%E4%B8%AA%E5%AF%86%E7%A0%81%E7%AE%B1%E5%B0%8F%E5%B7%A5%E5%85%B7%EF%BC%88%E5%B7%B2%E5%9C%A8%E6%9C%AC%E4%BA%BAgithub%E4%BB%93%E5%BA%93%E5%8F%AF%E4%BB%A5%E7%9C%8B/index/">用python做一个密码箱小工具（已在本人github仓库可以看看）</a>
-    </h1>
-  
+            <div class="sidebar-stats" aria-label="站点统计">
+                <dl class="sidebar-stats-list">
+                    <div class="sidebar-stat"><dt>文章</dt><dd>176</dd></div>
+                    <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
+                    <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>56</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,308</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>259&thinsp;天</dd></div>
+                </dl>
+            </div>
 
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>注：因为本人经常记不住密码所以用python写了这个工具箱，并用pyinstaller这个第三方库打包成了exe文件。并附上exe下载地址和代码介绍与样式，本人能力有限希望勿喷。</p>
-<p>下载地址：</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/suyihang15/password-manager/releases/download/v1.0.0/default.exe">https://github.com/suyihang15/password-manager/releases/download/v1.0.0/default.exe</a></p>
-<p>项目地址</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/suyihang15/password-manager">suyihang15&#x2F;password-manager: python写的本地密码记录本</a></p>
-<p>项目界面</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-05-154714-1024x717.png"></p>
-<p>启动后就是上面那个样子</p>
-<p>添加保存以后就会在改文件夹里生成</p>
-<p>passwords.json（作用：密码箱）</p>
-<p>secret.key（作用：钥匙）</p>
-<p>不能随便删除，删了数据就没了</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-05-154756-1024x691.png"></p>
-<p>成功以后打开软件就会以这样的方式呈现。</p>
-<p>我个人觉得是很直观的，当然你也可以拿着这些代码随便改，反正都有注释的</p>
-<p>要直接用源码的话，需要你自己配置环境</p>
-<p>1、<a target="_blank" rel="noopener" href="https://www.python.org/downloads/release/python-3110/">python 3.11</a></p>
-<p>2、安装第三方库pip install cryptography（我个人是喜欢pycharm或者vs code的这两个IDE的，当然你要用文本文档也行，反正代码也不多，就是格式容易错）安装第三方库时有可能网络超时，就自己配镜像源吧</p>
-<p>3、如果改好了可以打包了，个人推荐pyinstaller</p>
-<p>（1）安装库pip install pyinstaller和pip install cryptography记得要把这个环境一起打包进去，不然运行不了</p>
-<p>（2）打包pyinstaller -F -w –hidden-import&#x3D;cryptography 文件名字.py</p>
-<p>之后就生成一些文件里面就有exe文件，就可以直接拿来用了</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-05-162359-1024x309.png"></p>
-<p>希望对你有帮助，如果可以希望点一个star。</p>
+            <div class="sidebar-tools">
+                <form role="search" method="get" class="search-form" action="../../index.html"><label><span class="screen-reader-text">搜索：</span><input type="search" class="search-field" placeholder="搜索文章..." value="" name="s" /></label><button type="submit" class="search-submit">搜索</button></form>                <div class="sidebar-tools-row">
+                    <div class="site-social site-social-desktop"><a class="social-item social-rss" href="../../feed/index.html" target="_blank" rel="noopener noreferrer" aria-label="RSS 订阅" title="RSS 订阅"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4z"/><path d="M4 10a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3z"/><circle cx="5" cy="19" r="2"/></svg></a><button type="button" class="social-item social-qq" data-social="qq" data-image="/wp-content/uploads/2026/10/ba722f2a1cdbb62c4be3ea8640b25543.jpg" data-caption="扫码添加 QQ" aria-haspopup="dialog" aria-expanded="false" aria-label="QQ 二维码" title="QQ 二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673"/></svg></button><button type="button" class="social-item social-wechat" data-social="wechat" data-image="/wp-content/uploads/2026/10/6911fad270c8906604a2f95076c648d4.jpg" data-caption="扫码添加微信" aria-haspopup="dialog" aria-expanded="false" aria-label="微信二维码" title="微信二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></button><a class="social-item social-bilibili" href="https://space.bilibili.com/3494358462499809?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" aria-label="B 站主页" title="B 站主页"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg></a><a class="social-item social-github" href="https://github.com/suyihang15" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>                    <button type="button" class="theme-toggle" aria-label="切换深色模式" aria-pressed="false" title="切换深色模式"><svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>                </div>
+            </div>
 
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/05/2026/04/2026-04-05-%E7%94%A8python%E5%81%9A%E4%B8%80%E4%B8%AA%E5%AF%86%E7%A0%81%E7%AE%B1%E5%B0%8F%E5%B7%A5%E5%85%B7%EF%BC%88%E5%B7%B2%E5%9C%A8%E6%9C%AC%E4%BA%BAgithub%E4%BB%93%E5%BA%93%E5%8F%AF%E4%BB%A5%E7%9C%8B/index/" data-id="cuidOpZb56wxkEpy5ikEU6LO0" data-title="用python做一个密码箱小工具（已在本人github仓库可以看看）" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+        </div>
+    </aside>
+
+    <div class="site-content">
+
+        <div class="site-mobile-bar">
+            <a href="../../index.html" class="mobile-bar-avatar" rel="home">
+                                <img src="../../wp-content/uploads/2026/04/cropped-cropped-cropped-b_79da42ff80ecdb897448123e1d3a218f.jpg" alt="苏的小站" decoding="async">
+                            </a>
+            <p class="site-title"><a href="../../index.html" rel="home">苏的小站</a></p>
+            <div class="mobile-bar-actions">
+                <button type="button" class="theme-toggle theme-toggle--mobile" aria-label="切换深色模式" aria-pressed="false" title="切换深色模式"><svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>                <button class="mobile-menu-toggle" aria-label="菜单" aria-controls="site-nav" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+    <main class="site-main" id="content">
+    <div class="content-area-full">
+        <div class="content-area">
+            
+                        <div class="post-list">
+                <article id="post-334" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-05T04:06:59+08:00">2026年4月5日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../什么是docker/index.html">什么是docker</a></h2>
+    <div class="entry-excerpt"><p>很多项目的部署用docker更为方便，那么什么是docker呢 按我自己的理解来说docker就是一个容器 他可以把我们部署需要的环境全部打包好，然后当我们需要这个项目的时候就给他拆开使用。 很多人用做菜来比喻，你可以把…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/2026-04-04-什么是docker/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AFdocker/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-03T16:00:00.000Z" itemprop="datePublished">2026-04-04</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AFdocker/index/">什么是docker</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>很多项目的部署用docker更为方便，那么什么是<a target="_blank" rel="noopener" href="https://www.docker.com/">docker</a>呢</p>
-<p>按我自己的理解来说docker就是一个容器</p>
-<p>他可以把我们部署需要的环境全部打包好，然后当我们需要这个项目的时候就给他拆开使用。</p>
-<p>很多人用做菜来比喻，你可以把他看作预制场，他把调料包（所需环境）全部整理好，拆开简答烹饪（拉取镜像）就可以吃了（使用了）</p>
-<p>因为有的项目部署环境比较复杂，这样做可以大大降低部署的门槛，而且因为其是一个个隔离且独立的环境，所以不必担心环境冲突等因素影响其他的项目冲突。</p>
-<p>但是我个人觉得docker部署完后的项目在处理时还有些残留不太能删的干净，也应该是本人技术不到位。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AFdocker/index/" data-id="cuidmGvbYSntDTWnJs8OQKTMF" data-title="什么是docker" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-329" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-05T00:26:21+08:00">2026年4月5日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../什么是反向代理/index.html">什么是反向代理</a></h2>
+    <div class="entry-excerpt"><p>我们知道，网站一般是通过公网ip加端口号的方式访问的，而且一般我们是用80端口，之后绑定域名解析，就可以通过域名访问了，但是，如果不是用80端口，那么，就要在域名后面加端口访问了。 但是，为什么我们基本我们过用域名加端口…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/2026-04-04-什么是反向代理/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-03T16:00:00.000Z" itemprop="datePublished">2026-04-04</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/index/">什么是反向代理</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>我们知道，网站一般是通过公网ip加端口号的方式访问的，而且一般我们是用80端口，之后绑定域名解析，就可以通过域名访问了，但是，如果不是用80端口，那么，就要在域名后面加端口访问了。</p>
-<p>但是，为什么我们基本我们过用域名加端口的方式访问呢，难道他们都是部署在不同服务器上的吗，同一个服务器可不可以搭建多个网站呢</p>
-<p>先回答上面的问题，可以，这里我们就要用到反向代理了，我们在搭建时一定会用到不同的端口，我们可以用反向代理的方式给他转换为80端口，方便我们使用，以下是一串反向代理的配置文件及作用</p>
-<p>nginx</p>
-<p>server {<br>listen 80; # 监听 HTTP 80 端口<br>server_name example.com; # 你的域名</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">location / &#123;</span><br><span class="line">    proxy_pass http://127.0.0.1:8080; # 转发到本地服务端口</span><br><span class="line"></span><br><span class="line">    # 传递真实 IP 和域名（必须）</span><br><span class="line">    proxy_set_header Host $host;</span><br><span class="line">    proxy_set_header X-Real-IP $remote_addr;</span><br><span class="line">    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;</span><br><span class="line">    proxy_set_header X-Forwarded-Proto $scheme;</span><br><span class="line"></span><br><span class="line">    # 连接超时（Nginx 连后端）</span><br><span class="line">    proxy_connect_timeout 10s;</span><br><span class="line">    # 发送超时（Nginx → 后端）</span><br><span class="line">    proxy_send_timeout 30s;</span><br><span class="line">    # 读取超时（后端 → Nginx）</span><br><span class="line">    proxy_read_timeout 30s;</span><br><span class="line"></span><br><span class="line">    # 不缓存（常用）</span><br><span class="line">    proxy_buffering off;</span><br><span class="line">    proxy_cache off;</span><br><span class="line"></span><br><span class="line">    # 允许大文件上传（常用）</span><br><span class="line">    client_max_body_size 100M;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>}  
- </p>
-<p>每一行作用</p>
-<ul>
-<li><p> proxy_connect_timeout ：连不上后端多久断开</p>
-</li>
-<li><p> proxy_send_timeout ：发数据给后端多久超时</p>
-</li>
-<li><p> proxy_read_timeout ：等后端响应多久超时</p>
-</li>
-<li><p> client_max_body_size ：允许上传大文件</p>
-</li>
-<li><p> proxy_buffering off ：避免卡顿，实时流更稳</p>
-</li>
-</ul>
-<p>这是一些基础配置，希望可以帮你了解。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/index/" data-id="cuid7QHG8w_1y-1IEa3wqppVv" data-title="什么是反向代理" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-327" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-05T00:11:26+08:00">2026年4月5日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../什么是公网ip与端口/index.html">什么是公网IP与端口</a></h2>
+    <div class="entry-excerpt"><p>公网IP是你服务器在互联网上的唯一地址 1、全世界只有一个（所以很多运营商不愿意给公网IP因为他是有限的） 2、别人靠它找到你的服务器（包括远程连接，服务器，打开网页） 3、其分为ipv4和ipv6，他们处于不同频段，v…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/2026-04-04-什么是服务器/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%8D%E5%8A%A1%E5%99%A8/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-03T16:00:00.000Z" itemprop="datePublished">2026-04-04</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%8D%E5%8A%A1%E5%99%A8/index/">什么是服务器</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>按照我个人的理解就是一台永不关机的电脑，如果你自己有一台电脑，可以大部分时间不关机，也可以算作一台服务器</p>
-<p>那么区别在哪里呢</p>
-<p>1、我们知道一台电脑可以干的事情有很多，但是服务器可以干的事情就比较专业了，他们有的专门用于存储，有的专门用于网站的运行，你可以把电脑理解为一个什么都还行的学生，把服务器理解为一个偏科生，他一般就是用于专业干某件事情的大佬。</p>
-<p>2、对于一般来说服务器一般运行的系统为linux系统或者他的发行版，由于其运行起来极低的占用与极强的自定义性，所以大部分服务器都会选择Linux系统</p>
-<p>3、操控方式，一般来说对于服务器的控制一般都是原程控制的，因为一般不会给服务器专门连接一个显示屏，通过ssh连接远程下载命令，可以更加高效的执行操作者的命令。</p>
-<p>按照本人的理解大致就是这些了，如果还有什么见解欢迎在评论区补充。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%8D%E5%8A%A1%E5%99%A8/index/" data-id="cuidY8e-Qo9LuQZ6STlGtcLNP" data-title="什么是服务器" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-312" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-04T23:04:38+08:00">2026年4月4日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../什么是服务器/index.html">什么是服务器</a></h2>
+    <div class="entry-excerpt"><p>按照我个人的理解就是一台永不关机的电脑，如果你自己有一台电脑，可以大部分时间不关机，也可以算作一台服务器 那么区别在哪里呢 1、我们知道一台电脑可以干的事情有很多，但是服务器可以干的事情就比较专业了，他们有的专门用于存储…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/2026-04-04-什么是公网ip与端口/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%85%AC%E7%BD%91ip%E4%B8%8E%E7%AB%AF%E5%8F%A3/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-03T16:00:00.000Z" itemprop="datePublished">2026-04-04</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%85%AC%E7%BD%91ip%E4%B8%8E%E7%AB%AF%E5%8F%A3/index/">什么是公网IP与端口</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>公网IP是你服务器在互联网上的唯一地址</p>
-<p>1、全世界只有一个（所以很多运营商不愿意给公网IP因为他是有限的）</p>
-<p>2、别人靠它找到你的服务器（包括远程连接，服务器，打开网页）</p>
-<p>3、其分为ipv4和ipv6，他们处于不同频段，v4是全球通用的，但是现在不太够了，一般现在能给的是v6，v6是只有支持该频端的电子设备才能访问，现在一般只有买云服务器才给公网ip，当然你搞得到v4的话确实厉害，但是上传多了可能会被pcdn警告，这点要注意，所以一般建议要玩公网ip可以买个云服务器。</p>
-<p>那么通俗点说公网IP好比如你家小区的地址，是一个可以找到你地址的一串数字。</p>
-<p>二、端口是什么？</p>
-<p>端口是服务器上不同服务的门牌号<br>一台服务器可以跑很多东西但是它们不能挤在一个门里所以用不同端口区分。<br>通俗点来说端口就是你家每间房的门牌号</p>
-<p>三、公网IP + 端口 &#x3D; 完整访问地址</p>
-<p>IP:端口 就是你访问任何服务的方式。</p>
-<p>比如：</p>
-<p>网站：ip地址（123.123.123.123）:端口号（80）中间一般打: </p>
-<p>四、常用的端口（一般是默认的）</p>
-<p>1、系统&#x2F;远程&#x2F;网络基础（0–1023 公认端口）</p>
-<ul>
-<li><p>20 FTP 数据端口</p>
-</li>
-<li><p>21 FTP 控制端口</p>
-</li>
-<li><p>22 SSH（安全远程登录）</p>
-</li>
-<li><p>23 Telnet（明文远程，已淘汰）</p>
-</li>
-<li><p>25 SMTP（邮件发送）</p>
-</li>
-<li><p>53 DNS（域名解析）</p>
-</li>
-<li><p>67 DHCP 服务器</p>
-</li>
-<li><p>68 DHCP 客户端</p>
-</li>
-<li><p>80 HTTP（网页默认）</p>
-</li>
-<li><p>110 POP3（邮件接收）</p>
-</li>
-<li><p>123 NTP（时间同步）</p>
-</li>
-<li><p>143 IMAP（邮件接收）</p>
-</li>
-<li><p>161 SNMP（设备监控）</p>
-</li>
-<li><p>162 SNMP Trap</p>
-</li>
-<li><p>443 HTTPS（加密网页）</p>
-</li>
-<li><p>445 SMB（Windows 文件共享）</p>
-</li>
-<li><p>514 Syslog（系统日志）</p>
-</li>
-<li><p>993 IMAPS（加密 IMAP）</p>
-</li>
-<li><p>995 POP3S（加密 POP3）</p>
-</li>
-</ul>
-<p>2、数据库端口</p>
-<ul>
-<li><p>1433 SQL Server</p>
-</li>
-<li><p>1521 Oracle</p>
-</li>
-<li><p>3306 MySQL &#x2F; MariaDB</p>
-</li>
-<li><p>5432 PostgreSQL</p>
-</li>
-<li><p>6379 Redis</p>
-</li>
-<li><p>27017 MongoDB</p>
-</li>
-<li><p>9042 Cassandra</p>
-</li>
-<li><p>5984 CouchDB</p>
-</li>
-<li><p>389 LDAP</p>
-</li>
-<li><p>636 LDAPS（加密）</p>
-</li>
-</ul>
-<p>3、Web 服务&#x2F;反向代理&#x2F;开发</p>
-<ul>
-<li><p>80 HTTP</p>
-</li>
-<li><p>443 HTTPS</p>
-</li>
-<li><p>8080 备用 HTTP（Tomcat、Jetty、测试）</p>
-</li>
-<li><p>8443 备用 HTTPS</p>
-</li>
-<li><p>8888 宝塔面板</p>
-</li>
-<li><p>9000 PHP-FPM</p>
-</li>
-<li><p>3000 Node.js 常用</p>
-</li>
-<li><p>5000 Flask &#x2F; 群晖 NAS</p>
-</li>
-<li><p>8000 Django</p>
-</li>
-<li><p>8081 Nginx 备用</p>
-</li>
-<li><p>9090 Prometheus</p>
-</li>
-<li><p>3000 Grafana</p>
-</li>
-</ul>
-<p>4、NAS &#x2F; 下载 &#x2F; 媒体服务</p>
-<ul>
-<li><p>5000 群晖 DSM</p>
-</li>
-<li><p>5001 群晖 HTTPS</p>
-</li>
-<li><p>32400 Plex</p>
-</li>
-<li><p>8096 Jellyfin</p>
-</li>
-<li><p>8989 Sonarr</p>
-</li>
-<li><p>7878 Radarr</p>
-</li>
-<li><p>9091 Transmission</p>
-</li>
-<li><p>51413 qBittorrent</p>
-</li>
-<li><p>6881–6889 BT 下载</p>
-</li>
-<li><p>9091 Transmission Web</p>
-</li>
-</ul>
-<p>5、邮件端口</p>
-<ul>
-<li><p>25 SMTP</p>
-</li>
-<li><p>465 SMTPS（加密）</p>
-</li>
-<li><p>587 SMTP 子端口</p>
-</li>
-<li><p>110 POP3</p>
-</li>
-<li><p>143 IMAP</p>
-</li>
-<li><p>993 IMAPS</p>
-</li>
-<li><p>995 POP3S</p>
-</li>
-</ul>
-<p>6、监控&#x2F;运维&#x2F;日志</p>
-<ul>
-<li><p>9090 Prometheus</p>
-</li>
-<li><p>3000 Grafana</p>
-</li>
-<li><p>9100 Node Exporter</p>
-</li>
-<li><p>9200 Elasticsearch</p>
-</li>
-<li><p>5601 Kibana</p>
-</li>
-<li><p>5044 Logstash</p>
-</li>
-<li><p>199 SMUX</p>
-</li>
-<li><p>61616 ActiveMQ</p>
-</li>
-</ul>
-<p>7、游戏常用端口</p>
-<ul>
-<li><p>22 SSH</p>
-</li>
-<li><p>80&#x2F;443 网页</p>
-</li>
-<li><p>27015 Steam</p>
-</li>
-<li><p>19132 Minecraft PE</p>
-</li>
-<li><p>25565 Minecraft Java</p>
-</li>
-<li><p>3724 魔兽世界</p>
-</li>
-<li><p>6112 星际争霸</p>
-</li>
-<li><p>27000–27050 游戏通用</p>
-</li>
-</ul>
-<p>8、VPN&#x2F;网络隧道</p>
-<ul>
-<li><p>1194 OpenVPN</p>
-</li>
-<li><p>1723 PPTP</p>
-</li>
-<li><p>500 IKE</p>
-</li>
-<li><p>4500 NAT-T</p>
-</li>
-<li><p>1701 L2TP</p>
-</li>
-</ul>
-<p>9、远程桌面&#x2F;管理</p>
-<ul>
-<li><p>3389 Windows RDP</p>
-</li>
-<li><p>5900 VNC</p>
-</li>
-<li><p>5901 VNC :1</p>
-</li>
-<li><p>5800 VNC Web</p>
-</li>
-</ul>
-<p>10、文件传输&#x2F;同步</p>
-<ul>
-<li><p>21 FTP</p>
-</li>
-<li><p>22 SFTP &#x2F; SCP</p>
-</li>
-<li><p>873 Rsync</p>
-</li>
-<li><p>445 SMB</p>
-</li>
-<li><p>139 NetBIOS</p>
-</li>
-</ul>
-<p>11、消息队列&#x2F;中间件</p>
-<ul>
-<li><p>5672 RabbitMQ</p>
-</li>
-<li><p>1883 MQTT</p>
-</li>
-<li><p>9092 Kafka</p>
-</li>
-<li><p>61616 ActiveMQ</p>
-</li>
-</ul>
-<p>12、容器&#x2F;云原生</p>
-<ul>
-<li><p>2375 Docker</p>
-</li>
-<li><p>2376 Docker TLS</p>
-</li>
-<li><p>6443 Kubernetes API</p>
-</li>
-<li><p>10250 Kubelet</p>
-</li>
-<li><p>9090 Prometheus</p>
-</li>
-</ul>
-<p>13、端口范围说明</p>
-<ul>
-<li><p>0–1023：系统保留端口（系统服务）</p>
-</li>
-<li><p>1024–49151：注册端口（软件&#x2F;服务）</p>
-</li>
-<li><p>49152–65535：动态&#x2F;私有端口（临时使用）</p>
-</li>
-</ul>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/04/2026/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%85%AC%E7%BD%91ip%E4%B8%8E%E7%AB%AF%E5%8F%A3/index/" data-id="cuid9OcoLRQEE9kbZY0dQ8Hoh" data-title="什么是公网IP与端口" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-221" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-03-31T20:38:31+08:00">2026年3月31日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../电脑常用软件/index.html">电脑常用软件</a></h2>
+    <div class="entry-excerpt"><p>注：这是本人确实觉得好用的软件推荐 1、卸载软件geek 2、解压缩软件7 zip 3、看视频软件potployer 4、杀毒软件火绒 5、办公软件wps 6、下载器IDM 7、电脑检测工具图吧工具箱 8、编程的IDEv…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/04/2026-04-04-什么是公网ip与端口/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%85%AC%E7%BD%91ip%E4%B8%8E%E7%AB%AF%E5%8F%A3/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-03T16:00:00.000Z" itemprop="datePublished">2026-04-04</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%85%AC%E7%BD%91ip%E4%B8%8E%E7%AB%AF%E5%8F%A3/index/">什么是公网IP与端口</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>公网IP是你服务器在互联网上的唯一地址</p>
-<p>1、全世界只有一个（所以很多运营商不愿意给公网IP因为他是有限的）</p>
-<p>2、别人靠它找到你的服务器（包括远程连接，服务器，打开网页）</p>
-<p>3、其分为ipv4和ipv6，他们处于不同频段，v4是全球通用的，但是现在不太够了，一般现在能给的是v6，v6是只有支持该频端的电子设备才能访问，现在一般只有买云服务器才给公网ip，当然你搞得到v4的话确实厉害，但是上传多了可能会被pcdn警告，这点要注意，所以一般建议要玩公网ip可以买个云服务器。</p>
-<p>那么通俗点说公网IP好比如你家小区的地址，是一个可以找到你地址的一串数字。</p>
-<p>二、端口是什么？</p>
-<p>端口是服务器上不同服务的门牌号<br>一台服务器可以跑很多东西但是它们不能挤在一个门里所以用不同端口区分。<br>通俗点来说端口就是你家每间房的门牌号</p>
-<p>三、公网IP + 端口 &#x3D; 完整访问地址</p>
-<p>IP:端口 就是你访问任何服务的方式。</p>
-<p>比如：</p>
-<p>网站：ip地址（123.123.123.123）:端口号（80）中间一般打: </p>
-<p>四、常用的端口（一般是默认的）</p>
-<p>1、系统&#x2F;远程&#x2F;网络基础（0–1023 公认端口）</p>
-<ul>
-<li><p>20 FTP 数据端口</p>
-</li>
-<li><p>21 FTP 控制端口</p>
-</li>
-<li><p>22 SSH（安全远程登录）</p>
-</li>
-<li><p>23 Telnet（明文远程，已淘汰）</p>
-</li>
-<li><p>25 SMTP（邮件发送）</p>
-</li>
-<li><p>53 DNS（域名解析）</p>
-</li>
-<li><p>67 DHCP 服务器</p>
-</li>
-<li><p>68 DHCP 客户端</p>
-</li>
-<li><p>80 HTTP（网页默认）</p>
-</li>
-<li><p>110 POP3（邮件接收）</p>
-</li>
-<li><p>123 NTP（时间同步）</p>
-</li>
-<li><p>143 IMAP（邮件接收）</p>
-</li>
-<li><p>161 SNMP（设备监控）</p>
-</li>
-<li><p>162 SNMP Trap</p>
-</li>
-<li><p>443 HTTPS（加密网页）</p>
-</li>
-<li><p>445 SMB（Windows 文件共享）</p>
-</li>
-<li><p>514 Syslog（系统日志）</p>
-</li>
-<li><p>993 IMAPS（加密 IMAP）</p>
-</li>
-<li><p>995 POP3S（加密 POP3）</p>
-</li>
-</ul>
-<p>2、数据库端口</p>
-<ul>
-<li><p>1433 SQL Server</p>
-</li>
-<li><p>1521 Oracle</p>
-</li>
-<li><p>3306 MySQL &#x2F; MariaDB</p>
-</li>
-<li><p>5432 PostgreSQL</p>
-</li>
-<li><p>6379 Redis</p>
-</li>
-<li><p>27017 MongoDB</p>
-</li>
-<li><p>9042 Cassandra</p>
-</li>
-<li><p>5984 CouchDB</p>
-</li>
-<li><p>389 LDAP</p>
-</li>
-<li><p>636 LDAPS（加密）</p>
-</li>
-</ul>
-<p>3、Web 服务&#x2F;反向代理&#x2F;开发</p>
-<ul>
-<li><p>80 HTTP</p>
-</li>
-<li><p>443 HTTPS</p>
-</li>
-<li><p>8080 备用 HTTP（Tomcat、Jetty、测试）</p>
-</li>
-<li><p>8443 备用 HTTPS</p>
-</li>
-<li><p>8888 宝塔面板</p>
-</li>
-<li><p>9000 PHP-FPM</p>
-</li>
-<li><p>3000 Node.js 常用</p>
-</li>
-<li><p>5000 Flask &#x2F; 群晖 NAS</p>
-</li>
-<li><p>8000 Django</p>
-</li>
-<li><p>8081 Nginx 备用</p>
-</li>
-<li><p>9090 Prometheus</p>
-</li>
-<li><p>3000 Grafana</p>
-</li>
-</ul>
-<p>4、NAS &#x2F; 下载 &#x2F; 媒体服务</p>
-<ul>
-<li><p>5000 群晖 DSM</p>
-</li>
-<li><p>5001 群晖 HTTPS</p>
-</li>
-<li><p>32400 Plex</p>
-</li>
-<li><p>8096 Jellyfin</p>
-</li>
-<li><p>8989 Sonarr</p>
-</li>
-<li><p>7878 Radarr</p>
-</li>
-<li><p>9091 Transmission</p>
-</li>
-<li><p>51413 qBittorrent</p>
-</li>
-<li><p>6881–6889 BT 下载</p>
-</li>
-<li><p>9091 Transmission Web</p>
-</li>
-</ul>
-<p>5、邮件端口</p>
-<ul>
-<li><p>25 SMTP</p>
-</li>
-<li><p>465 SMTPS（加密）</p>
-</li>
-<li><p>587 SMTP 子端口</p>
-</li>
-<li><p>110 POP3</p>
-</li>
-<li><p>143 IMAP</p>
-</li>
-<li><p>993 IMAPS</p>
-</li>
-<li><p>995 POP3S</p>
-</li>
-</ul>
-<p>6、监控&#x2F;运维&#x2F;日志</p>
-<ul>
-<li><p>9090 Prometheus</p>
-</li>
-<li><p>3000 Grafana</p>
-</li>
-<li><p>9100 Node Exporter</p>
-</li>
-<li><p>9200 Elasticsearch</p>
-</li>
-<li><p>5601 Kibana</p>
-</li>
-<li><p>5044 Logstash</p>
-</li>
-<li><p>199 SMUX</p>
-</li>
-<li><p>61616 ActiveMQ</p>
-</li>
-</ul>
-<p>7、游戏常用端口</p>
-<ul>
-<li><p>22 SSH</p>
-</li>
-<li><p>80&#x2F;443 网页</p>
-</li>
-<li><p>27015 Steam</p>
-</li>
-<li><p>19132 Minecraft PE</p>
-</li>
-<li><p>25565 Minecraft Java</p>
-</li>
-<li><p>3724 魔兽世界</p>
-</li>
-<li><p>6112 星际争霸</p>
-</li>
-<li><p>27000–27050 游戏通用</p>
-</li>
-</ul>
-<p>8、VPN&#x2F;网络隧道</p>
-<ul>
-<li><p>1194 OpenVPN</p>
-</li>
-<li><p>1723 PPTP</p>
-</li>
-<li><p>500 IKE</p>
-</li>
-<li><p>4500 NAT-T</p>
-</li>
-<li><p>1701 L2TP</p>
-</li>
-</ul>
-<p>9、远程桌面&#x2F;管理</p>
-<ul>
-<li><p>3389 Windows RDP</p>
-</li>
-<li><p>5900 VNC</p>
-</li>
-<li><p>5901 VNC :1</p>
-</li>
-<li><p>5800 VNC Web</p>
-</li>
-</ul>
-<p>10、文件传输&#x2F;同步</p>
-<ul>
-<li><p>21 FTP</p>
-</li>
-<li><p>22 SFTP &#x2F; SCP</p>
-</li>
-<li><p>873 Rsync</p>
-</li>
-<li><p>445 SMB</p>
-</li>
-<li><p>139 NetBIOS</p>
-</li>
-</ul>
-<p>11、消息队列&#x2F;中间件</p>
-<ul>
-<li><p>5672 RabbitMQ</p>
-</li>
-<li><p>1883 MQTT</p>
-</li>
-<li><p>9092 Kafka</p>
-</li>
-<li><p>61616 ActiveMQ</p>
-</li>
-</ul>
-<p>12、容器&#x2F;云原生</p>
-<ul>
-<li><p>2375 Docker</p>
-</li>
-<li><p>2376 Docker TLS</p>
-</li>
-<li><p>6443 Kubernetes API</p>
-</li>
-<li><p>10250 Kubelet</p>
-</li>
-<li><p>9090 Prometheus</p>
-</li>
-</ul>
-<p>13、端口范围说明</p>
-<ul>
-<li><p>0–1023：系统保留端口（系统服务）</p>
-</li>
-<li><p>1024–49151：注册端口（软件&#x2F;服务）</p>
-</li>
-<li><p>49152–65535：动态&#x2F;私有端口（临时使用）</p>
-</li>
-</ul>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%85%AC%E7%BD%91ip%E4%B8%8E%E7%AB%AF%E5%8F%A3/index/" data-id="cuidCQlWNroObF37-5tScOurF" data-title="什么是公网IP与端口" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-219" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-03-31T19:47:47+08:00">2026年3月31日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/游戏/index.html">游戏</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../罪恶都市作弊码（仅供参考）/index.html">罪恶都市作弊码（仅供参考）</a></h2>
+    <div class="entry-excerpt"><p>一、武器与生存类 THUGSTOOLS：初级武器套装（棒球棍、手枪、砍刀、燃烧瓶等） PROFESSIONALTOOLS：中级武器套装（左轮手枪、霰弹枪、冲锋枪、狙击枪等） NUTTERTOOLS：重型武器套装（电锯、加…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/04/2026-04-04-什么是反向代理/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-03T16:00:00.000Z" itemprop="datePublished">2026-04-04</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/index/">什么是反向代理</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>我们知道，网站一般是通过公网ip加端口号的方式访问的，而且一般我们是用80端口，之后绑定域名解析，就可以通过域名访问了，但是，如果不是用80端口，那么，就要在域名后面加端口访问了。</p>
-<p>但是，为什么我们基本我们过用域名加端口的方式访问呢，难道他们都是部署在不同服务器上的吗，同一个服务器可不可以搭建多个网站呢</p>
-<p>先回答上面的问题，可以，这里我们就要用到反向代理了，我们在搭建时一定会用到不同的端口，我们可以用反向代理的方式给他转换为80端口，方便我们使用，以下是一串反向代理的配置文件及作用</p>
-<p>nginx</p>
-<p>server {<br>listen 80; # 监听 HTTP 80 端口<br>server_name example.com; # 你的域名</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">location / &#123;</span><br><span class="line">    proxy_pass http://127.0.0.1:8080; # 转发到本地服务端口</span><br><span class="line"></span><br><span class="line">    # 传递真实 IP 和域名（必须）</span><br><span class="line">    proxy_set_header Host $host;</span><br><span class="line">    proxy_set_header X-Real-IP $remote_addr;</span><br><span class="line">    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;</span><br><span class="line">    proxy_set_header X-Forwarded-Proto $scheme;</span><br><span class="line"></span><br><span class="line">    # 连接超时（Nginx 连后端）</span><br><span class="line">    proxy_connect_timeout 10s;</span><br><span class="line">    # 发送超时（Nginx → 后端）</span><br><span class="line">    proxy_send_timeout 30s;</span><br><span class="line">    # 读取超时（后端 → Nginx）</span><br><span class="line">    proxy_read_timeout 30s;</span><br><span class="line"></span><br><span class="line">    # 不缓存（常用）</span><br><span class="line">    proxy_buffering off;</span><br><span class="line">    proxy_cache off;</span><br><span class="line"></span><br><span class="line">    # 允许大文件上传（常用）</span><br><span class="line">    client_max_body_size 100M;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<p>}  
- </p>
-<p>每一行作用</p>
-<ul>
-<li><p> proxy_connect_timeout ：连不上后端多久断开</p>
-</li>
-<li><p> proxy_send_timeout ：发数据给后端多久超时</p>
-</li>
-<li><p> proxy_read_timeout ：等后端响应多久超时</p>
-</li>
-<li><p> client_max_body_size ：允许上传大文件</p>
-</li>
-<li><p> proxy_buffering off ：避免卡顿，实时流更稳</p>
-</li>
-</ul>
-<p>这是一些基础配置，希望可以帮你了解。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/index/" data-id="cuidVeXAQQVFQOO74OAl4RbKG" data-title="什么是反向代理" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-192" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-03-31T18:16:21+08:00">2026年3月31日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../常见文件类型及作用/index.html">常见文件类型及作用</a></h2>
+    <div class="entry-excerpt"><p>一、文档类（最常用） .txt：纯文本，无格式 .doc / .docx：Word 文档 .xls / .xlsx：Excel 表格 .ppt / .pptx：PPT 演示 .pdf：通用文档，格式固定 .rtf：富文本…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/04/2026-04-04-什么是docker/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AFdocker/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-03T16:00:00.000Z" itemprop="datePublished">2026-04-04</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AFdocker/index/">什么是docker</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>很多项目的部署用docker更为方便，那么什么是<a target="_blank" rel="noopener" href="https://www.docker.com/">docker</a>呢</p>
-<p>按我自己的理解来说docker就是一个容器</p>
-<p>他可以把我们部署需要的环境全部打包好，然后当我们需要这个项目的时候就给他拆开使用。</p>
-<p>很多人用做菜来比喻，你可以把他看作预制场，他把调料包（所需环境）全部整理好，拆开简答烹饪（拉取镜像）就可以吃了（使用了）</p>
-<p>因为有的项目部署环境比较复杂，这样做可以大大降低部署的门槛，而且因为其是一个个隔离且独立的环境，所以不必担心环境冲突等因素影响其他的项目冲突。</p>
-<p>但是我个人觉得docker部署完后的项目在处理时还有些残留不太能删的干净，也应该是本人技术不到位。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AFdocker/index/" data-id="cuidf16ldBbdig3q1lUBTX4Pt" data-title="什么是docker" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-185" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-25T19:56:22+08:00">2026年4月25日</time>
+            <span class="meta-updated-mark">更新</span>        </span>
+                <span class="meta-categories">
+            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../浏览器装插件/index.html">浏览器装插件</a></h2>
+    <div class="entry-excerpt"><p>注 插件可以帮你在浏览网页时事半功倍，可玩性很高 1、准备条件 edge和火狐浏览器 其他有的浏览器也可以装但是一般这两个比较方便 2、安装插件 点击浏览器上三个点点击扩展获取扩展 就会进入对应的商城用于安装插件 在这里…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/04/2026-04-04-什么是服务器/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%8D%E5%8A%A1%E5%99%A8/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-03T16:00:00.000Z" itemprop="datePublished">2026-04-04</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%8D%E5%8A%A1%E5%99%A8/index/">什么是服务器</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>按照我个人的理解就是一台永不关机的电脑，如果你自己有一台电脑，可以大部分时间不关机，也可以算作一台服务器</p>
-<p>那么区别在哪里呢</p>
-<p>1、我们知道一台电脑可以干的事情有很多，但是服务器可以干的事情就比较专业了，他们有的专门用于存储，有的专门用于网站的运行，你可以把电脑理解为一个什么都还行的学生，把服务器理解为一个偏科生，他一般就是用于专业干某件事情的大佬。</p>
-<p>2、对于一般来说服务器一般运行的系统为linux系统或者他的发行版，由于其运行起来极低的占用与极强的自定义性，所以大部分服务器都会选择Linux系统</p>
-<p>3、操控方式，一般来说对于服务器的控制一般都是原程控制的，因为一般不会给服务器专门连接一个显示屏，通过ssh连接远程下载命令，可以更加高效的执行操作者的命令。</p>
-<p>按照本人的理解大致就是这些了，如果还有什么见解欢迎在评论区补充。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/04/2026/04/2026-04-04-%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%8D%E5%8A%A1%E5%99%A8/index/" data-id="cuid5HCu9VuzwW1b07ke2Nxjz" data-title="什么是服务器" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-178" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-06-24T22:57:10+08:00">2026年6月24日</time>
+            <span class="meta-updated-mark">更新</span>        </span>
+                <span class="meta-categories">
+            <a href="../../category/dev/index.html">编程开发</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../github使用指南/index.html">Github使用指南</a></h2>
+    <div class="entry-excerpt"><p>注：github是全球最大的开源社区，里面有很多好玩的本人根据理解来帮助兄弟们使用它 1、准备条件 下载steam++或者叫Watt Toolkit其他的有些加速器也有可以加速github（因为github服务器在国外所…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/2026-03-31-常见文件类型及作用/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/03/31/2026/2026-03-31-%E5%B8%B8%E8%A7%81%E6%96%87%E4%BB%B6%E7%B1%BB%E5%9E%8B%E5%8F%8A%E4%BD%9C%E7%94%A8/index/" class="article-date">
-  <time class="dt-published" datetime="2026-03-30T16:00:00.000Z" itemprop="datePublished">2026-03-31</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/03/31/2026/2026-03-31-%E5%B8%B8%E8%A7%81%E6%96%87%E4%BB%B6%E7%B1%BB%E5%9E%8B%E5%8F%8A%E4%BD%9C%E7%94%A8/index/">常见文件类型及作用</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>一、文档类（最常用）</p>
-<ul>
-<li><p>.txt：纯文本，无格式</p>
-</li>
-<li><p>.doc &#x2F; .docx：Word 文档</p>
-</li>
-<li><p>.xls &#x2F; .xlsx：Excel 表格</p>
-</li>
-<li><p>.ppt &#x2F; .pptx：PPT 演示</p>
-</li>
-<li><p>.pdf：通用文档，格式固定</p>
-</li>
-<li><p>.rtf：富文本，带简单格式</p>
-</li>
-<li><p>.odt &#x2F; .ods &#x2F; .odp：LibreOffice 文档</p>
-</li>
-<li><p>.md：Markdown 笔记</p>
-</li>
-<li><p>.epub：电子书</p>
-</li>
-<li><p>.mobi &#x2F; .azw3：Kindle 电子书</p>
-</li>
-<li><p>.chm：Windows 帮助文档</p>
-</li>
-<li><p>.wps：WPS 文档</p>
-</li>
-<li><p>.dot &#x2F; .dotx：Word 模板</p>
-</li>
-<li><p>.xlt &#x2F; .xltx：Excel 模板</p>
-</li>
-<li><p>.pot &#x2F; .potx：PPT 模板</p>
-</li>
-<li><p>.pages：Mac 文档</p>
-</li>
-<li><p>.numbers：Mac 表格</p>
-</li>
-<li><p>.key：Mac 演示</p>
-</li>
-</ul>
-<p>二、图片类</p>
-<ul>
-<li><p>.jpg &#x2F; .jpeg：照片</p>
-</li>
-<li><p>.png：透明图</p>
-</li>
-<li><p>.gif：动图</p>
-</li>
-<li><p>.bmp：无压缩位图</p>
-</li>
-<li><p>.webp：网页图片</p>
-</li>
-<li><p>.svg：矢量图</p>
-</li>
-<li><p>.ico：图标</p>
-</li>
-<li><p>.heic &#x2F; .heif：iPhone 照片</p>
-</li>
-<li><p>.tiff &#x2F; .tif：印刷高清图</p>
-</li>
-<li><p>.psd：PS 源文件</p>
-</li>
-<li><p>.ai：Illustrator 矢量</p>
-</li>
-<li><p>.cdr：CorelDRAW</p>
-</li>
-<li><p>.raw：相机原始照片</p>
-</li>
-<li><p>.exr：专业 HDR 图</p>
-</li>
-<li><p>.jfif：JPEG 变种</p>
-</li>
-<li><p>.dds：游戏贴图</p>
-</li>
-<li><p>.tga：游戏&#x2F;设计图</p>
-</li>
-<li><p>.pic：老图片格式</p>
-</li>
-</ul>
-<p>三、音频类</p>
-<ul>
-<li><p>.mp3：通用音乐</p>
-</li>
-<li><p>.wav：无压缩音频</p>
-</li>
-<li><p>.flac：无损音乐</p>
-</li>
-<li><p>.aac：手机&#x2F;视频音频</p>
-</li>
-<li><p>.m4a：苹果音频</p>
-</li>
-<li><p>.ogg：开源音频</p>
-</li>
-<li><p>.wma：Windows 音频</p>
-</li>
-<li><p>.amr：手机录音</p>
-</li>
-<li><p>.mid &#x2F; .midi：电子音乐</p>
-</li>
-<li><p>.mp2：老音频</p>
-</li>
-<li><p>.ac3：DVD 音轨</p>
-</li>
-<li><p>.dts：高清音轨</p>
-</li>
-<li><p>.opus：高质量低体积音频</p>
-</li>
-<li><p>.mka：Matroska 音频</p>
-</li>
-<li><p>.caf：Mac 音频</p>
-</li>
-<li><p>.au：Unix 音频</p>
-</li>
-<li><p>.snd：老音频</p>
-</li>
-</ul>
-<p>四、视频类</p>
-<ul>
-<li><p>.mp4：通用视频</p>
-</li>
-<li><p>.mkv：高清多音轨</p>
-</li>
-<li><p>.mov：苹果视频</p>
-</li>
-<li><p>.avi：老视频</p>
-</li>
-<li><p>.wmv：Windows 视频</p>
-</li>
-<li><p>.flv：Flash 视频</p>
-</li>
-<li><p>.webm：网页视频</p>
-</li>
-<li><p>.mpeg &#x2F; .mpg：MPEG 视频</p>
-</li>
-<li><p>.rm &#x2F; .rmvb：Real 视频</p>
-</li>
-<li><p>.3gp：手机老视频</p>
-</li>
-<li><p>.m4v：苹果视频</p>
-</li>
-<li><p>.ts &#x2F; .mts：高清摄像</p>
-</li>
-<li><p>.vob：DVD 视频</p>
-</li>
-<li><p>.m2ts：蓝光视频</p>
-</li>
-<li><p>.f4v：Flash 高清</p>
-</li>
-<li><p>.asf：Windows 媒体</p>
-</li>
-<li><p>.m3u8：在线视频流</p>
-</li>
-<li><p>.dat：VCD 视频</p>
-</li>
-<li><p>.dv：摄像机视频</p>
-</li>
-<li><p>.ogv：开源视频</p>
-</li>
-</ul>
-<p>五、压缩&#x2F;归档类</p>
-<ul>
-<li><p>.zip：通用压缩</p>
-</li>
-<li><p>.rar：高压缩</p>
-</li>
-<li><p>.7z：最强压缩</p>
-</li>
-<li><p>.tar：Linux 归档</p>
-</li>
-<li><p>.tar.gz &#x2F; .tgz：Linux 压缩</p>
-</li>
-<li><p>.tar.bz2：高压缩</p>
-</li>
-<li><p>.tar.xz：超高压</p>
-</li>
-<li><p>.gz：Gzip 压缩</p>
-</li>
-<li><p>.bz2：Bzip2 压缩</p>
-</li>
-<li><p>.xz：XZ 压缩</p>
-</li>
-<li><p>.z：老压缩</p>
-</li>
-<li><p>.iso：光盘镜像</p>
-</li>
-<li><p>.img：磁盘镜像</p>
-</li>
-<li><p>.nrg：Nero 镜像</p>
-</li>
-<li><p>.dmg：Mac 镜像</p>
-</li>
-<li><p>.cso：PSP 镜像</p>
-</li>
-<li><p>.isz：压缩 ISO</p>
-</li>
-<li><p>.arj：老压缩</p>
-</li>
-<li><p>.lzh：老压缩</p>
-</li>
-<li><p>.cab：Windows 压缩包</p>
-</li>
-<li><p>.wim：Windows 镜像</p>
-</li>
-<li><p>.squashfs：Linux 镜像</p>
-</li>
-</ul>
-<p>六、程序&#x2F;安装包（电脑+手机）</p>
-<ul>
-<li><p>.exe：Windows 程序</p>
-</li>
-<li><p>.msi：Windows 安装</p>
-</li>
-<li><p>.bat &#x2F; .cmd：Windows 脚本</p>
-</li>
-<li><p>.dll：系统库</p>
-</li>
-<li><p>.sys：驱动</p>
-</li>
-<li><p>.drv：驱动</p>
-</li>
-<li><p>.ocx：控件</p>
-</li>
-<li><p>.cpl：控制面板</p>
-</li>
-<li><p>.app：Mac 程序</p>
-</li>
-<li><p>.pkg：Mac 安装</p>
-</li>
-<li><p>.deb：Debian 包</p>
-</li>
-<li><p>.rpm：RedHat 包</p>
-</li>
-<li><p>.sh：Linux 脚本</p>
-</li>
-<li><p>.bin：二进制</p>
-</li>
-<li><p>.run：Linux 安装</p>
-</li>
-<li><p>.apk：安卓</p>
-</li>
-<li><p>.xapk &#x2F; .apkm：安卓分包</p>
-</li>
-<li><p>.apks：安卓捆绑</p>
-</li>
-<li><p>.aab：安卓发布</p>
-</li>
-<li><p>.ipa：苹果</p>
-</li>
-<li><p>.pxl &#x2F; .deb：越狱苹果</p>
-</li>
-<li><p>.jar：Java</p>
-</li>
-<li><p>.jad：Java 描述</p>
-</li>
-<li><p>.swf：Flash</p>
-</li>
-<li><p>.crx：Chrome 插件</p>
-</li>
-<li><p>.xpi：Firefox 插件</p>
-</li>
-</ul>
-<p>七、代码&#x2F;配置&#x2F;数据</p>
-<ul>
-<li><p>.py：Python</p>
-</li>
-<li><p>.js：JavaScript</p>
-</li>
-<li><p>.html &#x2F; .htm：网页</p>
-</li>
-<li><p>.css：样式</p>
-</li>
-<li><p>.java：Java</p>
-</li>
-<li><p>.c &#x2F; .cpp &#x2F; .cxx：C&#x2F;C++</p>
-</li>
-<li><p>.h &#x2F; .hpp：头文件</p>
-</li>
-<li><p>.php：PHP</p>
-</li>
-<li><p>.go：Go</p>
-</li>
-<li><p>.rs：Rust</p>
-</li>
-<li><p>.rb：Ruby</p>
-</li>
-<li><p>.pl：Perl</p>
-</li>
-<li><p>.lua：Lua</p>
-</li>
-<li><p>.swift：Swift</p>
-</li>
-<li><p>.kt：Kotlin</p>
-</li>
-<li><p>.json：数据</p>
-</li>
-<li><p>.xml：数据</p>
-</li>
-<li><p>.yaml &#x2F; .yml：配置</p>
-</li>
-<li><p>.toml：配置</p>
-</li>
-<li><p>.ini：配置</p>
-</li>
-<li><p>.conf：配置</p>
-</li>
-<li><p>.cfg：配置</p>
-</li>
-<li><p>.env：环境变量</p>
-</li>
-<li><p>.log：日志</p>
-</li>
-<li><p>.csv：表格</p>
-</li>
-<li><p>.tsv：制表符表格</p>
-</li>
-<li><p>.sql：数据库</p>
-</li>
-<li><p>.db &#x2F; .sqlite &#x2F; .sqlite3：数据库</p>
-</li>
-<li><p>.mdb &#x2F; .accdb：Access</p>
-</li>
-<li><p>.bak：备份</p>
-</li>
-<li><p>.dat：数据</p>
-</li>
-<li><p>.bin：二进制数据</p>
-</li>
-<li><p>.rc：资源文件</p>
-</li>
-<li><p>.plist：Mac 配置</p>
-</li>
-<li><p>.properties：Java 配置</p>
-</li>
-<li><p>.htaccess：Apache 配置</p>
-</li>
-</ul>
-<p>八、字体类</p>
-<ul>
-<li><p>.ttf：TrueType</p>
-</li>
-<li><p>.otf：OpenType</p>
-</li>
-<li><p>.woff &#x2F; .woff2：网页字体</p>
-</li>
-<li><p>.eot：老网页字体</p>
-</li>
-<li><p>.fon：Windows 字体</p>
-</li>
-<li><p>.ttc：字体集</p>
-</li>
-</ul>
-<p>九、虚拟机&#x2F;容器&#x2F;镜像</p>
-<ul>
-<li><p>.vmdk：VMware</p>
-</li>
-<li><p>.vdi：VirtualBox</p>
-</li>
-<li><p>.qcow2：KVM</p>
-</li>
-<li><p>.vhd &#x2F; .vhdx：Hyper-V</p>
-</li>
-<li><p>.ova：虚拟机导出</p>
-</li>
-<li><p>.ovf：虚拟机配置</p>
-</li>
-<li><p>.hdd：Parallels</p>
-</li>
-<li><p>.img：树莓派镜像</p>
-</li>
-<li><p>.iso：系统镜像</p>
-</li>
-<li><p>.tar：Docker 镜像</p>
-</li>
-</ul>
-<p>十、系统&#x2F;驱动&#x2F;固件</p>
-<ul>
-<li><p>.rom：固件</p>
-</li>
-<li><p>.bin：固件</p>
-</li>
-<li><p>.img：固件</p>
-</li>
-<li><p>.elf：Linux 可执行</p>
-</li>
-<li><p>.so：Linux 库</p>
-</li>
-<li><p>.dylib：Mac 库</p>
-</li>
-<li><p>.efi：UEFI 启动</p>
-</li>
-<li><p>.scpt：Mac 脚本</p>
-</li>
-<li><p>.applescript：AppleScript</p>
-</li>
-</ul>
-<p>十一、加密&#x2F;证书&#x2F;安全</p>
-<ul>
-<li><p>.pem：证书</p>
-</li>
-<li><p>.crt &#x2F; .cer：证书</p>
-</li>
-<li><p>.key：私钥</p>
-</li>
-<li><p>.pfx &#x2F; .p12：证书包</p>
-</li>
-<li><p>.asc：GPG 签名</p>
-</li>
-<li><p>.gpg：加密文件</p>
-</li>
-<li><p>.zipx：高级加密压缩</p>
-</li>
-<li><p>.rar5：新版 RAR</p>
-</li>
-</ul>
-<p>十二、手机特有</p>
-<ul>
-<li><p>.nomedia：安卓隐藏媒体</p>
-</li>
-<li><p>.inprogress：下载中</p>
-</li>
-<li><p>.crdownload：Chrome 未完成</p>
-</li>
-<li><p>.part：未完成下载</p>
-</li>
-<li><p>.uc：UC 浏览器缓存</p>
-</li>
-<li><p>.qlv：腾讯视频缓存</p>
-</li>
-<li><p>.kux：优酷缓存</p>
-</li>
-<li><p>.m3u：播放列表</p>
-</li>
-<li><p>.pls：播放列表</p>
-</li>
-<li><p>.xspf：播放列表</p>
-</li>
-</ul>
-<p>十三、临时&#x2F;缓存&#x2F;垃圾</p>
-<ul>
-<li><p>.tmp：临时</p>
-</li>
-<li><p>.cache：缓存</p>
-</li>
-<li><p>.swp &#x2F; .swo：Vim 缓存</p>
-</li>
-<li><p>.DS_Store：Mac 垃圾</p>
-</li>
-<li><p>.Thumbs.db：Windows 缩略图</p>
-</li>
-<li><p>.localized：Mac 本地化</p>
-</li>
-<li><p>.idb：缓存索引</p>
-</li>
-</ul>
-<p>十四、专业&#x2F;游戏&#x2F;设计</p>
-<ul>
-<li><p>.blend：Blender</p>
-</li>
-<li><p>.max：3ds Max</p>
-</li>
-<li><p>.ma &#x2F; .mb：Maya</p>
-</li>
-<li><p>.c4d：CINEMA 4D</p>
-</li>
-<li><p>.fbx：3D 模型</p>
-</li>
-<li><p>.obj：3D 模型</p>
-</li>
-<li><p>.stl：3D 打印</p>
-</li>
-<li><p>.sldprt &#x2F; .sldasm：SolidWorks</p>
-</li>
-<li><p>.dwg &#x2F; .dxf：CAD</p>
-</li>
-<li><p>.skp：SketchUp</p>
-</li>
-<li><p>.unitypackage：Unity 资源</p>
-</li>
-<li><p>.pak：游戏资源</p>
-</li>
-<li><p>.uasset：UE 资源</p>
-</li>
-<li><p>.vtt &#x2F; .srt &#x2F; .ass &#x2F; .ssa：字幕</p>
-</li>
-<li><p>.sub &#x2F; .idx：DVD 字幕</p>
-</li>
-</ul>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/03/31/2026/2026-03-31-%E5%B8%B8%E8%A7%81%E6%96%87%E4%BB%B6%E7%B1%BB%E5%9E%8B%E5%8F%8A%E4%BD%9C%E7%94%A8/index/" data-id="cuidnvTXybgDyX-Pvg4kKLiXm" data-title="常见文件类型及作用" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-174" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-25T19:53:29+08:00">2026年4月25日</time>
+            <span class="meta-updated-mark">更新</span>        </span>
+                <span class="meta-categories">
+            <a href="../../category/游戏/index.html">游戏</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../安卓游戏拆包/index.html">安卓游戏拆包</a></h2>
+    <div class="entry-excerpt"><p>注：本教程只是很简单的流程，具体问题还要具体分析 1、准备情况 java下载（必要环境） apktool下载（用于拆包和反向编译的工具） mt管理器（用于apk文件的签名） 要拆的apk 2、拆包 将apk和apktoo…</p></div>
 </article>
-
-
-
-  
-
-
-  <nav id="page-nav">
-    
-    <a class="extend prev" rel="prev" href="/page/15/">&laquo; Prev</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/14/">14</a><a class="page-number" href="/page/15/">15</a><span class="page-number current">16</span><a class="page-number" href="/page/17/">17</a><a class="page-number" href="/page/18/">18</a><span class="space">&hellip;</span><a class="page-number" href="/page/21/">21</a><a class="extend next" rel="next" href="/page/17/">Next &raquo;</a>
-  </nav>
-
-</section>
-        
-          <aside id="sidebar">
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Categories</h3>
-    <div class="widget">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/ai/">ai</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/python%E6%95%99%E7%A8%8B/">python教程</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%85%B6%E4%BB%96%E7%9F%A5%E8%AF%86/">其他知识</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">开源项目</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%89%8B%E6%9C%BA%E7%9F%A5%E8%AF%86/">手机知识</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%97%A5%E8%AE%B0/">日记</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a></li></ul>
+            </div>
+            <nav class="pagination"><ul class="page-numbers"><li><a class="prev page-numbers" href="../15/index.html">← 上一页</a></li><li><a class="page-numbers" href="../../index.html">1</a></li><li><span class="page-numbers dots">…</span></li><li><a class="page-numbers" href="../14/index.html">14</a></li><li><a class="page-numbers" href="../15/index.html">15</a></li><li><span aria-current="page" class="page-numbers current">16</span></li><li><a class="page-numbers" href="../17/index.html">17</a></li><li><a class="page-numbers" href="../18/index.html">18</a></li><li><a class="next page-numbers" href="../17/index.html">下一页 →</a></li></ul></nav>                    </div>
     </div>
-  </div>
-
-
-  
+</main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-actions-grid">
+                <div class="footer-actions">
+            <details class="donate-details">
+                <summary>
+                    <span class="donate-summary-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    </span>
+                    <span class="donate-summary-text">打赏支持</span>
+                    <span class="donate-chevron" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                </summary>
+                <div class="donate-box">
+                    <p class="donate-desc">如果你觉得不错，可以打赏作者，谢谢，好人一生平安</p>                    <div class="donate-methods">
+                                                                                <figure class="donate-method">
+                                                                <span class="donate-qr-wrap"><img class="donation-qr" src="../../wp-content/uploads/2026/04/73d4848a2772e142157e5deb26b789fe.jpg" alt="微信打赏二维码" loading="lazy" decoding="async" width="150" height="150"></span>
+                                                                <figcaption>
+                                    <span class="donate-badge donate-badge--wechat">微信</span>
+                                    <span class="donate-hint">扫码打赏</span>                                </figcaption>
+                            </figure>
+                                                                                <figure class="donate-method">
+                                                                <span class="donate-qr-wrap"><img class="donation-qr" src="../../wp-content/uploads/2026/04/64e9162ef196cdd4ce52c71c827ae72e.jpg" alt="支付宝打赏二维码" loading="lazy" decoding="async" width="150" height="150"></span>
+                                                                <figcaption>
+                                    <span class="donate-badge donate-badge--alipay">支付宝</span>
+                                    <span class="donate-hint">扫码打赏</span>                                </figcaption>
+                            </figure>
+                                            </div>
+                </div>
+            </details>
+        </div>
+        
+                <div class="footer-links-showcase">
+            <h3 class="footer-links-showcase-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                友情链接
+                <span class="footer-links-count">18</span>
+            </h3>
+            <div class="footer-links-groups">
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">组织<span class="footer-links-group-count">8</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" class="footer-link-mini" title="访问 开往">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.travellings.cn/assets/travelling.png" alt="开往" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(25, 60%, 55%), hsl(65, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">开</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">开往</span>
+                        </a>
+                                                                        <a href="https://bloghui.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客汇">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://bloghui.com/assets/brand/mark-128.png" alt="博客汇" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(131, 60%, 55%), hsl(171, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客汇</span>
+                        </a>
+                                                                        <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener" class="footer-link-mini" title="访问 十年之约">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="十年之约" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(314, 60%, 55%), hsl(354, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">十</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">十年之约</span>
+                        </a>
+                                                                        <a href="https://bf.zzxworld.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 BlogFinder">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://bf.zzxworld.com/images/favicon.png" alt="BlogFinder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(292, 60%, 55%), hsl(332, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">B</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">BlogFinder</span>
+                        </a>
+                                                                        <a href="https://www.blogsclub.org/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客俱乐部">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://leenet.xyz/blogsclub.png" alt="博客俱乐部" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(332, 60%, 55%), hsl(12, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客俱乐部</span>
+                        </a>
+                                                                        <a href="https://bo.ke/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客大联盟">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://mmcl.net/usr/uploads/2026/11/1479516325.png" alt="博客大联盟" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(9, 60%, 55%), hsl(49, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客大联盟</span>
+                        </a>
+                                                                        <a href="https://www.bokelianmeng.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客联盟">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.bokelianmeng.com/images/logo.svg" alt="博客联盟" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(77, 60%, 55%), hsl(117, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客联盟</span>
+                        </a>
+                                                                        <a href="https://icp.gov.moe/?keyword=20265731" target="_blank" rel="noopener" class="footer-link-mini" title="访问 萌ICP备20265731号">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://icp.gov.moe/images/gov.svg" alt="萌ICP备20265731号" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(40, 60%, 55%), hsl(80, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">萌</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">萌ICP备20265731号</span>
+                        </a>
+                                            </div>
+                </section>
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">好友<span class="footer-links-group-count">10</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://www.pldduck.com" target="_blank" rel="noopener" class="footer-link-mini" title="访问 跑路的duck">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.pldduck.com/logo.png" alt="跑路的duck" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(61, 60%, 55%), hsl(101, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">跑</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">跑路的duck</span>
+                        </a>
+                                                                        <a href="http://rainzt.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 朝朝听雨">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://rainzt.cn/zzty.gif" alt="朝朝听雨" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(254, 60%, 55%), hsl(294, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">朝</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">朝朝听雨</span>
+                        </a>
+                                                                        <a href="https://flashj.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 闪界">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://cdn.mousebomb.org/BombOnBoard258.gif" alt="闪界" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(281, 60%, 55%), hsl(321, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">闪</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">闪界</span>
+                        </a>
+                                                                        <a href="https://yxgoa.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 云奚小屋">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://img.imgla.net/free/69db4353977d9.jpg" alt="云奚小屋" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(340, 60%, 55%), hsl(20, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">云</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">云奚小屋</span>
+                        </a>
+                                                                        <a href="https://python-abc.xyz/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 python运维开发">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://python-abc.xyz/static/img/logo-large.png" alt="python运维开发" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(232, 60%, 55%), hsl(272, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">p</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">python运维开发</span>
+                        </a>
+                                                                        <a href="https://leenet.xyz" target="_blank" rel="noopener" class="footer-link-mini" title="访问 里世界">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://leenet.xyz/avatar.png" alt="里世界" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(107, 60%, 55%), hsl(147, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">里</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">里世界</span>
+                        </a>
+                                                                        <a href="https://www.io.hk.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 牢废物的博客">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://weavatar.com/avatar/a41cf00f35de0918d7bba5e50e399acb?d=mp" alt="牢废物的博客" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(127, 60%, 55%), hsl(167, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">牢</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">牢废物的博客</span>
+                        </a>
+                                                                        <a href="https://www.linexic.top" target="_blank" rel="noopener" class="footer-link-mini" title="访问 LineXic&#039;s website">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://github.com/LineXic.png" alt="LineXic&#039;s website" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(33, 60%, 55%), hsl(73, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">L</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">LineXic&#039;s website</span>
+                        </a>
+                                                                        <a href="https://www.ikuyu.com" target="_blank" rel="noopener" class="footer-link-mini" title="访问 爱酷语">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://oss.ikuyu.com/site/avatars/biming.png" alt="爱酷语" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(95, 60%, 55%), hsl(135, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">爱</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">爱酷语</span>
+                        </a>
+                                                                        <a href="https://goblincwl.site/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 微光集">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://goblincwl.site/static/Profile_compressed.png" alt="微光集" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(173, 60%, 55%), hsl(213, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">微</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">微光集</span>
+                        </a>
+                                            </div>
+                </section>
+                            </div>
+                        <a href="../../友链/index.html" class="footer-links-more">查看全部友链
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+                    </div>
+            </div>
     
-
-  
-    
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Archives</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/06/">June 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">May 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/04/">April 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/03/">March 2026</a></li></ul>
+    <div class="footer-meta">
+        <p>© 2026 <a href="../../index.html" rel="home">苏的小站</a> · <a href="https://suyihang15.com/" rel="author">suyihang15</a> · MIT License</p>
+        <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
+            <span class="site-uptime-dot" aria-hidden="true"></span>
+            已稳定运行
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796310438085">
+                <span class="site-uptime-num" data-unit="d">259</span> 天
+                <span class="site-uptime-num" data-unit="h">23</span> 时
+                <span class="site-uptime-num" data-unit="m">07</span> 分
+                <span class="site-uptime-num" data-unit="s">18</span> 秒
+            </span>
+        </p>
+        <p>
+            <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener nofollow">黔ICP备2025059479号-1</a>             ·             <a href="https://beian.mps.gov.cn" target="_blank" rel="noopener nofollow">贵公网安备52062402000238号</a>        </p>
+        <p><a href="../../友链/index.html">友链</a></p>                        <p class="site-credit">看板娘：DeepSeek-chan（大肥鱼） · 原画 神宫凉子 · Live2D 建模 霓虹猫_NeonNeko</p>
+            </div>
     </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Recent Posts</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2026/06/19/2026/2026-06-19-%E7%83%AD%E7%82%B9%E5%88%86%E6%9E%90%E9%A1%B9%E7%9B%AE%EF%BC%88trendradar%EF%BC%89/index/">热点分析项目（TrendRadar）</a>
-          </li>
-        
-          <li>
-            <a href="/2026/06/18/2026/2026-06-18-%E9%B8%BF%E8%92%99%E7%B3%BB%E7%BB%9F%E5%B0%9D%E9%B2%9C/index/">鸿蒙系统尝鲜</a>
-          </li>
-        
-          <li>
-            <a href="/2026/06/17/2026/2026-06-17-github-store/index/">Github store</a>
-          </li>
-        
-          <li>
-            <a href="/2026/06/16/2026/2026-06-16-%E5%85%B3%E4%BA%8E%E7%A1%AC%E7%9B%98/index/">关于硬盘</a>
-          </li>
-        
-          <li>
-            <a href="/2026/06/15/2026/2026-06-15-ai%E5%8A%A9%E6%89%8B%E6%8F%92%E4%BB%B6/index/">ai助手插件</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      
-      &copy; 2026 John Doe<br>
-      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
 </footer>
-
+</div><!-- /.site-content -->
+</div><!-- /.site-wrapper -->
+<button class="back-to-top" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+<aside id="mascot" class="mascot mascot-size-medium" aria-label="看板娘"
+       data-size="medium"
+       data-mobile="0"
+       data-bubble="1"
+       data-greeting="欢迎来到我主人的博客网站～"
+       data-lines="写博客辛苦啦，喝口水吧～
+这个页面是我在守着哦。
+慢慢看，不着急。
+有问题可以留言给我主人。
+今天也要好好生活呀。">
+    <div class="mascot-live" data-live2d-root
+         data-model="/assets/live2d/model/deepseek-chan/%E5%A4%A7%E8%82%A5%E9%B1%BC.model3.json"
+         data-lib="/assets/live2d/lib"
+         data-preview="/assets/live2d/model/deepseek-chan/preview.webp">
+                <img class="mascot-preview" src="../../assets/live2d/model/deepseek-chan/preview.webp" alt="" aria-hidden="true" decoding="async" width="512" height="512">
+            </div>
+        <p class="mascot-bubble" role="status" aria-live="polite"></p>
+        <div class="mascot-tools">
+        <button type="button" data-mascot="form" aria-label="切换看板娘形态" title="切换形态">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M7 7h9.6l-2.3-2.3 1.4-1.4L20.4 8l-4.7 4.7-1.4-1.4L16.6 9H7a2 2 0 0 0-2 2v2H3v-2a4 4 0 0 1 4-4zm10 10H7.4l2.3 2.3-1.4 1.4L3.6 16l4.7-4.7 1.4 1.4L8.4 15H17a2 2 0 0 0 2-2v-2h2v2a4 4 0 0 1-4 4z"/>
+            </svg>
+        </button>
+        <button type="button" data-mascot="toggle" aria-label="折叠看板娘">–</button>
+        <button type="button" data-mascot="close" aria-label="关闭看板娘">×</button>
     </div>
-    <nav id="mobile-nav">
-  
-    <a href="/" class="mobile-nav-link">Home</a>
-  
-    <a href="/archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
-
-
-<script src="/js/jquery-3.6.4.min.js"></script>
-
-
-
-  
-<script src="/fancybox/jquery.fancybox.min.js"></script>
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-
-
-  </div>
+    <button type="button" class="mascot-handle" data-mascot="toggle" aria-label="展开看板娘">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M3.2 13.4c0-3.6 2.9-6.5 6.5-6.5c2.5 0 4.6 1.4 5.7 3.4l3.1-.1c1.6 0 2.9 1.2 2.9 2.7c0 1.9-1.6 2.9-3.4 2.9h-1.1c-1 2-3.1 3.4-5.5 3.4c-1.6 0-3-.6-4.1-1.6l-2.3 1.1l.6-2.5c-.5-.7-.8-1.6-.8-2.5zm3.2 1.1a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/>
+        </svg>
+    </button>
+    <button type="button" class="mascot-restore" data-mascot="restore" aria-label="恢复看板娘">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M3.2 13.4c0-3.6 2.9-6.5 6.5-6.5c2.5 0 4.6 1.4 5.7 3.4l3.1-.1c1.6 0 2.9 1.2 2.9 2.7c0 1.9-1.6 2.9-3.4 2.9h-1.1c-1 2-3.1 3.4-5.5 3.4c-1.6 0-3-.6-4.1-1.6l-2.3 1.1l.6-2.5c-.5-.7-.8-1.6-.8-2.5zm3.2 1.1a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/>
+        </svg>
+    </button>
+</aside>
+<script src="../../assets/mascot.js%3Fv=1794650447" defer></script>
+<script src="../../assets/live2d.js%3Fv=1794383083" defer></script>
+<script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
+<script src="../../assets/site.js%3Fv=1795577113"></script>
 </body>
 </html>

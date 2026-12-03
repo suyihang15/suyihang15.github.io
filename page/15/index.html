@@ -1,1379 +1,467 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hans">
 <head>
-  <meta charset="utf-8">
-  
-  
-  <title>Hexo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta property="og:type" content="website">
-<meta property="og:title" content="Hexo">
-<meta property="og:url" content="http://example.com/page/15/index.html">
-<meta property="og:site_name" content="Hexo">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="John Doe">
-<meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-  
-<link rel="stylesheet" href="/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="profile" href="http://gmpg.org/xfn/11">
+    <link rel="alternate" type="application/rss+xml" title="苏的小站 RSS 2.0" href="../../feed/index.html">
+    <link rel="alternate" type="application/atom+xml" title="苏的小站 Atom 1.0" href="../../feed/atom/index.html">
+    <script>(function(){try{var e=document.documentElement,m=localStorage.getItem('themeMode')||'auto';var d=m==='dark'||(m==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);e.classList.add(d?'dark-mode':'light-mode');e.setAttribute('data-theme-mode',m);}catch(err){}})();</script>
+    <title>苏的小站</title>
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="description" content="互帮互助，万物互联">
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://suyihang15.com/page/15/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="苏的小站">
+    <meta property="og:title" content="苏的小站">
+    <meta property="og:description" content="互帮互助，万物互联">
+    <meta property="og:url" content="https://suyihang15.com/page/15/">
+        <meta property="og:image" content="/assets/site-icon.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="苏的小站">
+    <meta name="twitter:description" content="互帮互助，万物互联">
+    <meta name="twitter:image" content="/assets/site-icon.png">
+            <link rel="icon" href="../../assets/site-icon.png">
+    <link rel="apple-touch-icon" href="../../assets/site-icon.png">
+            <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
+    <link rel="stylesheet" href="../../assets/site.css%3Fv=1794652959.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1796299871.css">
+        <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
+    </head>
+<body class="home blog">
+<a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
+<div class="reading-progress-bar"></div>
+<div class="site-wrapper">
 
-  
-    
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+    <aside class="site-sidebar" id="site-sidebar" aria-label="站点侧边栏">
+        <div class="sidebar-inner">
 
-  
-  
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+            <div class="sidebar-identity">
+                <a href="../../index.html" class="sidebar-avatar" rel="home">
+                                        <img src="../../wp-content/uploads/2026/04/cropped-cropped-cropped-b_79da42ff80ecdb897448123e1d3a218f.jpg" alt="苏的小站" loading="eager" decoding="async">
+                                    </a>
 
-<meta name="generator" content="Hexo 8.1.2"></head>
+                <div class="sidebar-brand">
+                    <p class="site-title"><a href="../../index.html" rel="home">苏的小站</a></p>
+                                        <p class="sidebar-slogan">成功只有一个——按照自己的方式，去度过人生</p>
+                                    </div>
 
-<body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="banner"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="/" id="logo">Hexo</a>
-      </h1>
-      
-    </div>
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
-        
-          <a class="main-nav-link" href="/">Home</a>
-        
-          <a class="main-nav-link" href="/archives">Archives</a>
-        
-      </nav>
-      <nav id="sub-nav">
-        
-        
-          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
-        
-        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
-      </div>
-    </div>
-  </div>
-</header>
+                                <p class="sidebar-bio">互帮互助，万物互联</p>
+                            </div>
 
-      <div class="outer">
-        <section id="main">
-  
-    <article id="post-2026/04/2026-04-07-手机投屏到电脑（adb加python）/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/07/2026/04/2026-04-07-%E6%89%8B%E6%9C%BA%E6%8A%95%E5%B1%8F%E5%88%B0%E7%94%B5%E8%84%91%EF%BC%88adb%E5%8A%A0python%EF%BC%89/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-06T16:00:00.000Z" itemprop="datePublished">2026-04-07</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">开源项目</a>
-  </div>
+            <nav class="site-nav" id="site-nav" aria-label="主要导航">
+                <button class="mobile-menu-close" aria-label="关闭菜单">×</button>
+                <div class="mobile-nav-search"><form role="search" method="get" class="search-form" action="../../index.html"><label><span class="screen-reader-text">搜索：</span><input type="search" class="search-field" placeholder="搜索文章..." value="" name="s" /></label><button type="submit" class="search-submit">搜索</button></form></div>
+                                                    <ul class="menu-items"><li class="menu-item menu-item-type-custom"><a href="../../index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">首页</span></a></li><li class="menu-item menu-item-type-page"><a href="../../名句小故事/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">名句小故事投稿</span></a></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../../category/dev/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">编程开发</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 编程开发"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../../category/dev/python教程/index.html">Python 教程</a></li><li class="menu-item menu-item-type-category"><a href="../../category/dev/website/index.html">网站建设</a></li></ul></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../../category/ops/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">运维与网络</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 运维与网络"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../../category/ops/服务器知识/index.html">服务器知识</a></li><li class="menu-item menu-item-type-category"><a href="../../category/ops/开源项目/index.html">自建服务</a></li><li class="menu-item menu-item-type-category"><a href="../../category/ops/security/index.html">网络安全</a></li></ul></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../../category/digital/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">数码硬件</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 数码硬件"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../../category/digital/电脑知识/index.html">电脑知识</a></li><li class="menu-item menu-item-type-category"><a href="../../category/digital/手机知识/index.html">手机知识</a></li><li class="menu-item menu-item-type-category"><a href="../../category/digital/hardware/index.html">硬件与NAS</a></li></ul></li><li class="menu-item menu-item-type-category"><a href="../../category/ai/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">AI</span></a></li><li class="menu-item menu-item-type-category"><a href="../../category/游戏/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">游戏</span></a></li><li class="menu-item menu-item-type-category"><a href="../../category/日记/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">日记</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--archive menu-item--group-start"><a href="../../archive/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4" rx="1.2"/><path d="M5 8v10.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V8"/><path d="M10 12h4"/></svg></span><span class="menu-text">归档</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--stats"><a href="../../stats/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-7"/><path d="M10 20V5"/><path d="M16 20v-4"/><path d="M22 20H2"/></svg></span><span class="menu-text">统计</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--guestbook"><a href="../../guestbook/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 14.5a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V5.5A2.5 2.5 0 0 1 6.5 3h12A2.5 2.5 0 0 1 21 5.5z"/><path d="M8 8.5h8"/><path d="M8 12h5"/></svg></span><span class="menu-text">留言板</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--links"><a href="../../友链/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.36 0l2.5-2.5a4.5 4.5 0 0 0-6.36-6.36l-1.2 1.2"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.36 0l-2.5 2.5a4.5 4.5 0 0 0 6.36 6.36l1.2-1.2"/></svg></span><span class="menu-text">友链</span></a></li></ul>                                <div class="mobile-nav-tools"><div class="site-social site-social-mobile"><a class="social-item social-rss" href="../../feed/index.html" target="_blank" rel="noopener noreferrer" aria-label="RSS 订阅" title="RSS 订阅"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4z"/><path d="M4 10a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3z"/><circle cx="5" cy="19" r="2"/></svg></a><button type="button" class="social-item social-qq" data-social="qq" data-image="/wp-content/uploads/2026/10/ba722f2a1cdbb62c4be3ea8640b25543.jpg" data-caption="扫码添加 QQ" aria-haspopup="dialog" aria-expanded="false" aria-label="QQ 二维码" title="QQ 二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673"/></svg></button><button type="button" class="social-item social-wechat" data-social="wechat" data-image="/wp-content/uploads/2026/10/6911fad270c8906604a2f95076c648d4.jpg" data-caption="扫码添加微信" aria-haspopup="dialog" aria-expanded="false" aria-label="微信二维码" title="微信二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></button><a class="social-item social-bilibili" href="https://space.bilibili.com/3494358462499809?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" aria-label="B 站主页" title="B 站主页"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg></a><a class="social-item social-github" href="https://github.com/suyihang15" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div></div>
+            </nav>
 
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/07/2026/04/2026-04-07-%E6%89%8B%E6%9C%BA%E6%8A%95%E5%B1%8F%E5%88%B0%E7%94%B5%E8%84%91%EF%BC%88adb%E5%8A%A0python%EF%BC%89/index/">手机投屏到电脑（adb加python）</a>
-    </h1>
-  
+            <div class="sidebar-stats" aria-label="站点统计">
+                <dl class="sidebar-stats-list">
+                    <div class="sidebar-stat"><dt>文章</dt><dd>176</dd></div>
+                    <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
+                    <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>56</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,308</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>259&thinsp;天</dd></div>
+                </dl>
+            </div>
 
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>注:这是本人用adb连接手机用python写的图像界面，使用前请先用adb连接好要控制的手机如果不知道怎么连接的可以看我这篇文章<a target="_blank" rel="noopener" href="https://suyihang15.com/2026/03/25/%e7%94%b5%e8%84%91adb%e8%bf%9e%e6%8e%a5%e6%a8%a1%e6%8b%9f%e5%99%a8/">电脑adb连接模拟器</a>，本项目以上传到本人Github仓库，但因为是python的原因可能会有一点延迟。</p>
-<p>Github仓库地址:<a target="_blank" rel="noopener" href="https://github.com/suyihang15/ADB-link-tool/tree/main"></a><a target="_blank" rel="noopener" href="https://github.com/suyihang15/ADB-link-tool/tree/main">suyihang15&#x2F;ADB-link-tool: 用于有电脑上用ADB连接手机的需求的人，做了简单的图形化界面</a></p>
-<p><strong><em>1、环境准备</em></strong></p>
-<p><a target="_blank" rel="noopener" href="https://www.python.org/downloads/release/python-3100/">python</a></p>
-<p><strong><em>2、源码介绍</em></strong></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br></pre></td><td class="code"><pre><span class="line">import subprocess</span><br><span class="line">import cv2</span><br><span class="line">import numpy as np</span><br><span class="line">import tkinter as tk</span><br><span class="line">from PIL import Image, ImageTk</span><br><span class="line">import threading</span><br><span class="line">import time</span><br><span class="line"></span><br><span class="line"># 改成你自己的 adb 路径</span><br><span class="line">ADB_PATH = r&quot;\adb.exe&quot; #填你下载的adb.exe文件的地址，不然后面的都不行的，记住</span><br><span class="line">WIN_W = 480</span><br><span class="line">WIN_H = 950</span><br><span class="line"></span><br><span class="line">class PhoneControl:</span><br><span class="line">    def __init__(self, root):</span><br><span class="line">        self.root = root</span><br><span class="line">        self.root.title(&quot;手机联机软件（作者Mr.苏）&quot;)</span><br><span class="line">        self.root.geometry(f&quot;&#123;WIN_W&#125;x&#123;WIN_H&#125;&quot;)</span><br><span class="line"></span><br><span class="line">        # 1. 投屏显示区域：用于显示手机画面</span><br><span class="line">        self.screen = tk.Label(root)</span><br><span class="line">        self.screen.pack(fill=tk.BOTH, expand=True, padx=10, pady=5)</span><br><span class="line">        self.screen.bind(&quot;&lt;Button-1&gt;&quot;, self.click) # 绑定鼠标点击事件</span><br><span class="line"></span><br><span class="line">        # 2. 功能按键区：返回、主页、唤醒等</span><br><span class="line">        btn_frame = tk.Frame(root)</span><br><span class="line">        btn_frame.pack(pady=5)</span><br><span class="line">        tk.Button(btn_frame, text=&quot;返回&quot;, command=self.back).grid(row=0, column=0, padx=3)</span><br><span class="line">        tk.Button(btn_frame, text=&quot;主页&quot;, command=self.home).grid(row=0, column=1, padx=3)</span><br><span class="line">        tk.Button(btn_frame, text=&quot;唤醒&quot;, command=self.wake).grid(row=0, column=2, padx=3)</span><br><span class="line">        tk.Button(btn_frame, text=&quot;电源&quot;, command=self.power).grid(row=0, column=3, padx=3)</span><br><span class="line">        tk.Button(btn_frame, text=&quot;截图&quot;, command=self.screenshot).grid(row=0, column=4, padx=3)</span><br><span class="line"></span><br><span class="line">        # 3. ADB 命令终端区：输入自定义命令</span><br><span class="line">        term_frame = tk.Frame(root)</span><br><span class="line">        term_frame.pack(fill=tk.X, padx=10, pady=5)</span><br><span class="line">        tk.Label(term_frame, text=&quot;ADB命令：&quot;).pack(side=tk.LEFT)</span><br><span class="line">        self.cmd_input = tk.Entry(term_frame)</span><br><span class="line">        self.cmd_input.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=5)</span><br><span class="line">        tk.Button(term_frame, text=&quot;执行&quot;, command=self.run_cmd).pack(side=tk.LEFT)</span><br><span class="line"></span><br><span class="line">        # 命令输出框：显示命令执行结果</span><br><span class="line">        self.output_box = tk.Text(root, height=6)</span><br><span class="line">        self.output_box.pack(fill=tk.BOTH, padx=10, pady=5)</span><br><span class="line"></span><br><span class="line">        self.running = True</span><br><span class="line">        self.current_frame = None</span><br><span class="line"></span><br><span class="line">        # 启动投屏线程</span><br><span class="line">        threading.Thread(target=self.stream, daemon=True).start()</span><br><span class="line">        # 启动声音转发线程</span><br><span class="line">        threading.Thread(target=self.audio, daemon=True).start()</span><br><span class="line">        # 启动界面刷新循环</span><br><span class="line">        self.update_ui()</span><br><span class="line"></span><br><span class="line">    # ---------------------- 核心功能模块 ----------------------</span><br><span class="line">    # 投屏流获取：不断从手机抓取屏幕数据（核心循环）</span><br><span class="line">    def stream(self):</span><br><span class="line">        while self.running:</span><br><span class="line">            try:</span><br><span class="line">                # 使用 ADB  exec-out 命令抓取手机屏幕二进制流</span><br><span class="line">                data = subprocess.run([ADB_PATH, &quot;exec-out&quot;, &quot;screencap&quot;, &quot;-p&quot;], stdout=subprocess.PIPE).stdout</span><br><span class="line">                # 数据过短表示抓取失败，跳过</span><br><span class="line">                if len(data) &lt; 1000:</span><br><span class="line">                    continue</span><br><span class="line">                # 将二进制流转为 numpy 数组</span><br><span class="line">                nparr = np.frombuffer(data, np.uint8)</span><br><span class="line">                # 解码为图片</span><br><span class="line">                img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)</span><br><span class="line">                # 转换颜色格式 (BGR -&gt; RGB) 并赋值给当前帧变量</span><br><span class="line">                if img is not None:</span><br><span class="line">                    self.current_frame = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)</span><br><span class="line">            except:</span><br><span class="line">                pass</span><br><span class="line">            # 控制抓取频率，0.008秒 = 125帧左右</span><br><span class="line">            time.sleep(0.008)</span><br><span class="line"></span><br><span class="line">    # UI 画面刷新：将 current_frame 显示在 Label 上</span><br><span class="line">    def update_ui(self):</span><br><span class="line">        if self.current_frame is not None:</span><br><span class="line">            try:</span><br><span class="line">                h, w = self.current_frame.shape[:2]</span><br><span class="line">                # 计算缩放比例，保证画面适应窗口且不变形</span><br><span class="line">                scale = min(WIN_W/w, 850/h)</span><br><span class="line">                img = cv2.resize(self.current_frame, (int(w*scale), int(h*scale)))</span><br><span class="line">                # 转为 Tkinter 可用的图片格式</span><br><span class="line">                imgtk = ImageTk.PhotoImage(Image.fromarray(img))</span><br><span class="line">                # 更新界面显示</span><br><span class="line">                self.screen.config(image=imgtk)</span><br><span class="line">                self.screen.imgtk = imgtk # 强制保存引用，防止被垃圾回收</span><br><span class="line">            except:</span><br><span class="line">                pass</span><br><span class="line">        # 递归调用，实现每 8 毫秒刷新一次界面</span><br><span class="line">        if self.running:</span><br><span class="line">            self.root.after(8, self.update_ui)</span><br><span class="line"></span><br><span class="line">    # 鼠标点击控制：将电脑鼠标坐标映射为手机坐标并发送点击指令</span><br><span class="line">    def click(self, e):</span><br><span class="line">        if self.current_frame is None:</span><br><span class="line">            return</span><br><span class="line">        h, w = self.current_frame.shape[:2]</span><br><span class="line">        # 计算真实的手机点击位置</span><br><span class="line">        x = int(e.x * w / WIN_W)</span><br><span class="line">        y = int(e.y * h / 850)</span><br><span class="line">        # 执行 ADB 点击命令</span><br><span class="line">        subprocess.Popen([ADB_PATH, &quot;shell&quot;, &quot;input&quot;, &quot;tap&quot;, str(x), str(y)])</span><br><span class="line"></span><br><span class="line">    # 音频转发：通过 screenrecord 转发手机声音流</span><br><span class="line">    def audio(self):</span><br><span class="line">        while self.running:</span><br><span class="line">            try:</span><br><span class="line">                # 启动手机录屏并输出到标准输出（用于转发声音）</span><br><span class="line">                subprocess.Popen([ADB_PATH, &quot;shell&quot;, &quot;screenrecord&quot;, &quot;--output-format&quot;, &quot;h264&quot;, &quot;-&quot;],</span><br><span class="line">                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)</span><br><span class="line">            except:</span><br><span class="line">                pass</span><br><span class="line">            time.sleep(1)</span><br><span class="line"></span><br><span class="line">    # ---------------------- 基础按键功能模块 ----------------------</span><br><span class="line">    # 模拟手机返回键</span><br><span class="line">    def back(self):</span><br><span class="line">        subprocess.Popen([ADB_PATH, &quot;shell&quot;, &quot;input&quot;, &quot;keyevent&quot;, &quot;4&quot;])</span><br><span class="line">    # 模拟手机主页键</span><br><span class="line">    def home(self):</span><br><span class="line">        subprocess.Popen([ADB_PATH, &quot;shell&quot;, &quot;input&quot;, &quot;keyevent&quot;, &quot;3&quot;])</span><br><span class="line">    # 模拟多任务键</span><br><span class="line">    def recent(self):</span><br><span class="line">        subprocess.Popen([ADB_PATH, &quot;shell&quot;, &quot;input&quot;, &quot;keyevent&quot;, &quot;187&quot;])</span><br><span class="line">    # 模拟唤醒屏幕/点亮屏幕</span><br><span class="line">    def wake(self):</span><br><span class="line">        subprocess.Popen([ADB_PATH, &quot;shell&quot;, &quot;input&quot;, &quot;keyevent&quot;, &quot;224&quot;])</span><br><span class="line">    # 模拟电源键（锁屏/点亮）</span><br><span class="line">    def power(self):</span><br><span class="line">        subprocess.Popen([ADB_PATH, &quot;shell&quot;, &quot;input&quot;, &quot;keyevent&quot;, &quot;26&quot;])</span><br><span class="line"></span><br><span class="line">    # 截图功能：截取手机屏幕并保存到电脑</span><br><span class="line">    def screenshot(self):</span><br><span class="line">        try:</span><br><span class="line">            # 先在手机内存截图</span><br><span class="line">            subprocess.run([ADB_PATH, &quot;shell&quot;, &quot;screencap&quot;, &quot;/sdcard/screenshot.png&quot;])</span><br><span class="line">            # 拉取到电脑当前目录</span><br><span class="line">            subprocess.run([ADB_PATH, &quot;pull&quot;, &quot;/sdcard/screenshot.png&quot;, &quot;screenshot.png&quot;])</span><br><span class="line">            self.output_box.insert(tk.END, &quot;\n截图已保存到当前目录：screenshot.png&quot;)</span><br><span class="line">        except:</span><br><span class="line">            self.output_box.insert(tk.END, &quot;\n截图失败&quot;)</span><br><span class="line"></span><br><span class="line">    # ADB 命令执行：读取输入框的命令并执行</span><br><span class="line">    def run_cmd(self):</span><br><span class="line">        cmd = self.cmd_input.get().strip()</span><br><span class="line">        if not cmd:</span><br><span class="line">            return</span><br><span class="line">        try:</span><br><span class="line">            # 拆分命令并执行</span><br><span class="line">            res = subprocess.run([ADB_PATH] + cmd.split(), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)</span><br><span class="line">            # 输出结果</span><br><span class="line">            self.output_box.insert(tk.END, f&quot;\n&gt; &#123;cmd&#125;\n&#123;res.stdout&#125;&#123;res.stderr&#125;&quot;)</span><br><span class="line">            self.output_box.see(tk.END) # 滚动到最底部</span><br><span class="line">        except Exception as e:</span><br><span class="line">            self.output_box.insert(tk.END, f&quot;\n错误：&#123;str(e)&#125;&quot;)</span><br><span class="line"></span><br><span class="line">if __name__ == &quot;__main__&quot;:</span><br><span class="line">    root = tk.Tk()</span><br><span class="line">    app = PhoneControl(root)</span><br><span class="line">    root.mainloop()</span><br></pre></td></tr></table></figure>
+            <div class="sidebar-tools">
+                <form role="search" method="get" class="search-form" action="../../index.html"><label><span class="screen-reader-text">搜索：</span><input type="search" class="search-field" placeholder="搜索文章..." value="" name="s" /></label><button type="submit" class="search-submit">搜索</button></form>                <div class="sidebar-tools-row">
+                    <div class="site-social site-social-desktop"><a class="social-item social-rss" href="../../feed/index.html" target="_blank" rel="noopener noreferrer" aria-label="RSS 订阅" title="RSS 订阅"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4z"/><path d="M4 10a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3z"/><circle cx="5" cy="19" r="2"/></svg></a><button type="button" class="social-item social-qq" data-social="qq" data-image="/wp-content/uploads/2026/10/ba722f2a1cdbb62c4be3ea8640b25543.jpg" data-caption="扫码添加 QQ" aria-haspopup="dialog" aria-expanded="false" aria-label="QQ 二维码" title="QQ 二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673"/></svg></button><button type="button" class="social-item social-wechat" data-social="wechat" data-image="/wp-content/uploads/2026/10/6911fad270c8906604a2f95076c648d4.jpg" data-caption="扫码添加微信" aria-haspopup="dialog" aria-expanded="false" aria-label="微信二维码" title="微信二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></button><a class="social-item social-bilibili" href="https://space.bilibili.com/3494358462499809?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" aria-label="B 站主页" title="B 站主页"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg></a><a class="social-item social-github" href="https://github.com/suyihang15" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>                    <button type="button" class="theme-toggle" aria-label="切换深色模式" aria-pressed="false" title="切换深色模式"><svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>                </div>
+            </div>
 
-<p><strong><em>3、运行</em></strong></p>
-<p>（1）安装所需第三方库 pip install opencv-python numpy pillow</p>
-<p>（2）运行python文件</p>
-<p><strong><em>4、效果展示</em></strong></p>
-<p><img src="/images/4052a2dd26f334069924f1c469a0e393-1024x720.png"></p>
-<p>这些就是全部功能，如果想直接使用就直接用我打包好的exe文件就行。</p>
-<p>5、打包</p>
-<p>因为本身功能不算多，打包用pyinstaller这个，后面会再优化以下，可以自行打包试试记得要用到adb.exe哦，要把他一起打包才有用哦，因为本身是基于它的。</p>
+        </div>
+    </aside>
 
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/07/2026/04/2026-04-07-%E6%89%8B%E6%9C%BA%E6%8A%95%E5%B1%8F%E5%88%B0%E7%94%B5%E8%84%91%EF%BC%88adb%E5%8A%A0python%EF%BC%89/index/" data-id="cuid9_-GAHTBasFXuTtFsGk-Q" data-title="手机投屏到电脑（adb加python）" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+    <div class="site-content">
+
+        <div class="site-mobile-bar">
+            <a href="../../index.html" class="mobile-bar-avatar" rel="home">
+                                <img src="../../wp-content/uploads/2026/04/cropped-cropped-cropped-b_79da42ff80ecdb897448123e1d3a218f.jpg" alt="苏的小站" decoding="async">
+                            </a>
+            <p class="site-title"><a href="../../index.html" rel="home">苏的小站</a></p>
+            <div class="mobile-bar-actions">
+                <button type="button" class="theme-toggle theme-toggle--mobile" aria-label="切换深色模式" aria-pressed="false" title="切换深色模式"><svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>                <button class="mobile-menu-toggle" aria-label="菜单" aria-controls="site-nav" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+    <main class="site-main" id="content">
+    <div class="content-area-full">
+        <div class="content-area">
+            
+                        <div class="post-list">
+                <article id="post-427" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-11T11:29:21+08:00">2026年4月11日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/日记/index.html">日记</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../关于学习和教育/index.html">关于学习和教育</a></h2>
+    <div class="entry-excerpt"><p>注：以下观点仅代表个人的看法和想法，不代表任何其他的东西。 我个人理解的学习不是考试什么的，而是真正可以用到的东西，有的人可能觉得学习什么高等数学什么的基本上用不到，但是我个人觉得，我们学习的不仅仅只是这里面的东西，为了…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/2026-04-06-wordpress文章转markdown/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/06/2026/2026-04-06-wordpress%E6%96%87%E7%AB%A0%E8%BD%ACmarkdown/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-05T16:00:00.000Z" itemprop="datePublished">2026-04-06</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/06/2026/2026-04-06-wordpress%E6%96%87%E7%AB%A0%E8%BD%ACmarkdown/index/">wordpress文章转markdown</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>1、环境准备</p>
-<p>下载<a target="_blank" rel="noopener" href="https://nodejs.cn/en/download">node.js</a></p>
-<p><strong><em>2、这里提取出.xml文章文件</em></strong></p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-231209-1024x543-1.png"></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">重命名为export.xml（很重要）</span><br><span class="line">在存在export.xml的文件夹里打开cmd输入</span><br><span class="line">npx wordpress-export-to-markdown</span><br><span class="line">根据提示下一步就行。</span><br></pre></td></tr></table></figure>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/06/2026/2026-04-06-wordpress%E6%96%87%E7%AB%A0%E8%BD%ACmarkdown/index/" data-id="cuidClhtXNwGNnONHd1WFhSft" data-title="wordpress文章转markdown" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-425" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-10T23:37:19+08:00">2026年4月10日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/dev/index.html">编程开发</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../编程语言介绍/index.html">编程语言介绍</a></h2>
+    <div class="entry-excerpt"><p>注：按照我个人的理解就是设定好一系列的命令，让人或者物去执行。 那么什么是编程语言，就是给电脑下指令的语言，对就这么简单。 我们知道电脑就只认识0和1 因为电脑内部全是电路，所以只有两种状态： 通电 → 记为 1 断电 …</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/2026-04-06-如何定制一个自己的windows镜像/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/06/2026/2026-04-06-%E5%A6%82%E4%BD%95%E5%AE%9A%E5%88%B6%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84windows%E9%95%9C%E5%83%8F/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-05T16:00:00.000Z" itemprop="datePublished">2026-04-06</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/06/2026/2026-04-06-%E5%A6%82%E4%BD%95%E5%AE%9A%E5%88%B6%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84windows%E9%95%9C%E5%83%8F/index/">如何定制一个自己的Windows镜像</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>注意：如果你已经厌倦了Windows自带的一些你可能这一辈子都不会用的内置软件或一些功能，可以试试自己定制一款自己的Windows镜像，在原版的基础上进行魔改，这是本人根据前面自己操作和别人分享的资料以后写下了这些流程，那么你可以看看</p>
-<p>1、前期准备工具与文件</p>
-<p>（1）<a target="_blank" rel="noopener" href="https://www.microsoft.com/zh-cn/software-download/windows11">windows镜像</a>（主要是提取出install.win文件与后面放入）</p>
-<p>（2）<a target="_blank" rel="noopener" href="https://www.ntlite.com/">NTLite</a>（用于更改install.win文件的内容，就系统层面的，打补丁什么的都可以）这个他一些功能是要收费的，但是我们用免费版的足够了。</p>
-<p>（3）<a target="_blank" rel="noopener" href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion">vmware</a>（用于一些基本的设置和内置捆绑的软件，就内置软件和设置什么的）</p>
-<p>（4）<a target="_blank" rel="noopener" href="https://www.wepe.com.cn/">PE.iso</a>（用于在虚拟机上安装系统因为这是的文件是install.win不是我们知道的iso文件了，是要更改这里的内容）</p>
-<p>(5)<a target="_blank" rel="noopener" href="https://gitcode.com/open-source-toolkit/e3223/?utm_source=tools_gitcode&index=top&type=card&&uuid_tt_dd=10_19753706400-1773830015274-495080&isLogin=1&from_id=143125413&from_link=335bb833c35f85da747732bf80649550">Easy sysprep</a>（用于更改后的install.win文件封装）</p>
-<p>（6）<a target="_blank" rel="noopener" href="https://www.anyburn.com/cn/download.htm">AnyBurn</a>（用于把文件最后封装为iso文件）</p>
-<p><strong><em>2、更改install.win</em></strong></p>
-<p>在电脑上挂载windows11光盘</p>
-<p>在光盘的驱动盘:\sources有install.win文件</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-134404-1024x516.png"></p>
-<p>复制粘贴出来，这就是我们要更改的文件</p>
-<p>用NTLite这一个软件打开install.win文件</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-135535-1024x592.png"></p>
-<p>这里你可以根据自己的需要来删除你需要的windows版本，只保留你需要的</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-140856-1024x594.png"></p>
-<p>前面挂载完成后就可以对一些不要的组件和功能进行改动了，但是如果不清楚是干什么的就不要乱改，不然在这个层面修改可能会导致改出来的系统连不上网容易崩溃等一系列问题，如果要打补丁也可以在这里修改，但是你自己要确定你的补丁没有问题，这里你就要自己发挥了</p>
-<p>以下是其作用和介绍</p>
-<p>1、映像</p>
-<ul>
-<li><p>功能：加载、选择、保存系统镜像，选择系统版本。</p>
-</li>
-<li><p>注意：用原版镜像，操作前备份，建议在虚拟机操作。</p>
-</li>
-</ul>
-<p>2、整合</p>
-<p>更新整合</p>
-<ul>
-<li><p>功能：把系统补丁注入镜像，装完自带更新。</p>
-</li>
-<li><p>注意：只加正式补丁，分批添加，版本匹配系统。</p>
-</li>
-</ul>
-<p>驱动程序</p>
-<ul>
-<li><p>功能：注入硬件驱动，装机自动识别设备。</p>
-</li>
-<li><p>注意：用通用驱动，必加USB、网卡、硬盘驱动，不重复添加。</p>
-</li>
-</ul>
-<p>注册表</p>
-<ul>
-<li><p>功能：预设系统优化，装完自动生效。</p>
-</li>
-<li><p>注意：不用不明注册表文件，不乱改核心项。</p>
-</li>
-</ul>
-<p>后期任务</p>
-<ul>
-<li><p>功能：首次进桌面自动装软件、运行脚本。</p>
-</li>
-<li><p>注意：路径准确，不装大型软件，按驱动→软件→优化顺序执行。</p>
-</li>
-</ul>
-<p>3、移除（如果是第一次的话建议可以先试试改这里的内容）</p>
-<p>组件移除</p>
-<ul>
-<li><p>功能：删除无用组件，精简系统。</p>
-</li>
-<li><p>注意：不删.NET、驱动框架等核心组件，精简适度。</p>
-</li>
-</ul>
-<p>计划任务</p>
-<ul>
-<li><p>功能：禁用后台自动任务，减少占用。</p>
-</li>
-<li><p>注意：保留安全相关任务，不全禁用。</p>
-</li>
-</ul>
-<p>4、配置</p>
-<p>功能设置</p>
-<ul>
-<li><p>功能：开关系统自带功能（如.NET、虚拟机）。</p>
-</li>
-<li><p>注意：必开.NET，不用的功能关闭。</p>
-</li>
-</ul>
-<p>设置</p>
-<ul>
-<li><p>功能：优化账户、网络、服务、电源等基础设置。</p>
-</li>
-<li><p>注意：不关闭关键服务，隐私设置适度调整。</p>
-</li>
-</ul>
-<p>无人值守</p>
-<ul>
-<li><p>功能：自动跳过装机设置，实现全自动安装。</p>
-</li>
-<li><p>注意：提前测试，信息填写准确。</p>
-</li>
-</ul>
-<p>结束→应用</p>
-<ul>
-<li><p>功能：保存所有修改，生成新镜像。</p>
-</li>
-<li><p>注意：先清理垃圾，优先保存为WIM格式，生成后测试安装。</p>
-</li>
-</ul>
-<p>搞好以后点击应用，左边这么选择，右边是你更改的东西</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-143510-1024x350.png"></p>
-<p>之后点击开始就行。</p>
-<p><strong><em>3、创建一个虚拟磁盘（用于存放windows镜像）</em></strong></p>
-<p>注：有的人可能觉得为什么还要创建一个虚拟磁盘这不是浪费时间吗，但是这一部是很重要的，我们电脑本身是在Windows系统下运行，其可能会受到其本身系统的影响，创建一个虚拟磁盘可以很好的避免这些问题。</p>
-<p>打开创建磁盘并格式化分区选择一个盘然后右键进行如下操作</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-145410-1024x823.png"></p>
-<p>选择好要放到文件夹，然后初始化并创建分区，就选择默认的就行</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-145523.png"></p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-145635-1024x906.png"></p>
-<p>创建分区以后电脑上就会多出来一个盘了，后面要用到</p>
-<p>把EasySysprep和制作好了的install.win放入这个虚拟磁盘里面</p>
-<p>还有你要安装的软件的安装包放在里面如果你要安装软件的话，因为我们在后需虚拟机上的操作是没有网络的，各家网卡各不相同，所以我们要经量使自己做的镜像通用。而且方便后面挂载到虚拟机上面。</p>
-<p>放入以后，还要分离VHD，不然虚拟机不能挂载的</p>
-<p><strong><em>4、PE生成镜像文件</em></strong></p>
-<p>这里我们要用微PE生成一个pe.iso文件，用于虚拟机对于镜像的操作</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-153406-1024x524.png"></p>
-<p><strong><em>5、创建虚拟机</em></strong></p>
-<p>创建好虚拟机，选择wepe.iso只保留如下东西</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-153758-1024x844.png"></p>
-<p>不然可能会有问题，然后安装时选择他认的操作系统是windows10不要11不要硬盘要加密，不然添加不了硬盘，之前我在这里卡了很久，就这里</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-161215.png"></p>
-<p>然后添加磁盘，把之前创建的虚拟磁盘添加好</p>
-<p>启动虚拟机</p>
-<p>先分区，如下操作就行</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-162021-1024x613.png"></p>
-<p>再安装系统，注意这里选镜像时是选择之前放入虚拟磁盘的install.win了</p>
-<p>之后就会静入Windows界面，按住ctrl shift F3会自动重启进入审核桌面，这里可以直接进入windos界面，方便然后你就可以进行设置了，你在里面做的所有设置都会被封装下来的。</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-163136-1024x613.png"></p>
-<p>进入审核桌面改好操作好</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-172457-1024x609.png"></p>
-<p>就打开另外一个磁盘里的EasySysprep，全部默认，只改图片上的就行</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-173357-1024x612.png"></p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-173426-1024x610.png"></p>
-<p>重启以后要一定进入PE界面，虚拟机是按一下esc就行，然后进入，不然会封装失败</p>
-<p>后面根据自己的需求继续设置就行，最后会有install.win文件</p>
-<p>根据自己的需要改好就行，然后把install.win文件粘贴到Windows的iso里面替换到原位置就行了。</p>
-<p>再用anyburn封装，点击编辑镜像文件把那个install.win替换就行了</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-182414-1024x735.png"></p>
-<p>总结：系统封装是根据自己的需求来进行调整，方便自己使用，而且可玩性很高，以上便是我自己总结的，如果有问题或者不会的地方可以留言，我会回复的。</p>
-<p>希望对你有帮助。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/06/2026/2026-04-06-%E5%A6%82%E4%BD%95%E5%AE%9A%E5%88%B6%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84windows%E9%95%9C%E5%83%8F/index/" data-id="cuidYNRfqkxcL_93AqN3UZApB" data-title="如何定制一个自己的Windows镜像" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-422" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-09T19:25:11+08:00">2026年4月9日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/日记/index.html">日记</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../一套完整的产品的组成/index.html">一套完整的产品的组成</a></h2>
+    <div class="entry-excerpt"><p>注：这是本人理解的一套完整产品的大致组成 前端（商场的前台） 就是你打开软件第一眼看到的所有东西：页面长啥样、按钮在哪、点了会跳去哪。它只负责好看、好点、好操作，做前端的通常叫切片仔，当然只是调侃。 基本上前端用这些写 …</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/2026-04-06-虚拟机创建（windows沙盒与vmware）/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/06/2026/2026-04-06-%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%88%9B%E5%BB%BA%EF%BC%88windows%E6%B2%99%E7%9B%92%E4%B8%8Evmware%EF%BC%89/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-05T16:00:00.000Z" itemprop="datePublished">2026-04-06</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/06/2026/2026-04-06-%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%88%9B%E5%BB%BA%EF%BC%88windows%E6%B2%99%E7%9B%92%E4%B8%8Evmware%EF%BC%89/index/">虚拟机创建（windows沙盒与vmware）</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>注：当我们需要测试一些不太好在主机上跑的软件时，就可以利用虚拟机，这是一个单独隔离的环境可以方便我们玩，而且算是一个真实的环境做测试。</p>
-<p>以下的实现基于你已经在Blos已经开启了虚拟化设置（各家主板的操作各不相同这里就不作介绍）</p>
-<p><strong><em>1、windows沙盒</em></strong>（个人觉得操作简单，但是只能模拟你自己的系统，如果有病毒这些可能有感染主机的风险）</p>
-<p>（1）前提条件是你的电脑必须是Windows专业版，不然根本玩不了，可以手动升级一下</p>
-<p>(2)打开控制面板，卸载软件，然后会有启用或关闭Windows功能点击，就会如下</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-095740-1024x192.png"></p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-095740-1024x192-1.png"></p>
-<p>找到Hyper-V和windows沙盒确定后重启就会有windows沙盒这个东西了，点开就行了，整体是很简单的</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-095802.png"></p>
-<p>就是这个样子的</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-112344-1024x742-1.png"></p>
-<p><strong><em>2、<a target="_blank" rel="noopener" href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion">Vmware</a></em></strong>（一般来说是比较常用且通用的）</p>
-<p>（1）你要先准备好所需要的对应系统的windows镜像文件</p>
-<p><a target="_blank" rel="noopener" href="https://www.microsoft.com/zh-cn/software-download/windows11">windows11的镜像</a>下载，这里要选择一下下载的windows镜像文件</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-103104-1024x603.png"></p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-103212.png"></p>
-<p>创建一个密码启动就行了</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-104352-1024x610.png"></p>
-<p>跟着引导走就行了，后面就可以得到这个了</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/06/2026/2026-04-06-%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%88%9B%E5%BB%BA%EF%BC%88windows%E6%B2%99%E7%9B%92%E4%B8%8Evmware%EF%BC%89/index/" data-id="cuid2HUnPLmhVp30F-aC18wCu" data-title="虚拟机创建（windows沙盒与vmware）" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-419" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-08T23:31:27+08:00">2026年4月8日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/日记/index.html">日记</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../一些感想/index.html">一些感想</a></h2>
+    <div class="entry-excerpt"><p>这里就当写个日记把，没啥内容好写的，就只是养成个写博客的习惯。想写点自己想说的，这个板块仅代表个人观点。 就发表一下自己的感想吧，感觉就是你做一些自己喜欢的事情就感觉不会累，这是一个很享受的过程，我不知道我对这些爱好会坚…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/04/2026-04-06-wordpress文章转markdown/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/06/2026/04/2026-04-06-wordpress%E6%96%87%E7%AB%A0%E8%BD%ACmarkdown/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-05T16:00:00.000Z" itemprop="datePublished">2026-04-06</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/06/2026/04/2026-04-06-wordpress%E6%96%87%E7%AB%A0%E8%BD%ACmarkdown/index/">wordpress文章转markdown</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>1、环境准备</p>
-<p>下载<a target="_blank" rel="noopener" href="https://nodejs.cn/en/download">node.js</a></p>
-<p><strong><em>2、这里提取出.xml文章文件</em></strong></p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-231209-1024x543-1.png"></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">重命名为export.xml（很重要）</span><br><span class="line">在存在export.xml的文件夹里打开cmd输入</span><br><span class="line">npx wordpress-export-to-markdown</span><br><span class="line">根据提示下一步就行。</span><br></pre></td></tr></table></figure>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/06/2026/04/2026-04-06-wordpress%E6%96%87%E7%AB%A0%E8%BD%ACmarkdown/index/" data-id="cuidRusQYN2GlIdYYgE4335Xk" data-title="wordpress文章转markdown" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-407" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-25T20:14:57+08:00">2026年4月25日</time>
+            <span class="meta-updated-mark">更新</span>        </span>
+                <span class="meta-categories">
+            <a href="../../category/digital/手机知识/index.html">手机知识</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../手机投屏到电脑（adb加python）/index.html">手机投屏到电脑（adb加python）</a></h2>
+    <div class="entry-excerpt"><p>注:这是本人用adb连接手机用python写的图像界面，使用前请先用adb连接好要控制的手机如果不知道怎么连接的可以看我这篇文章电脑adb连接模拟器，本项目以上传到本人Github仓库，但因为是python的原因可能会有…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/04/2026-04-06-如何定制一个自己的windows镜像/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/06/2026/04/2026-04-06-%E5%A6%82%E4%BD%95%E5%AE%9A%E5%88%B6%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84windows%E9%95%9C%E5%83%8F/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-05T16:00:00.000Z" itemprop="datePublished">2026-04-06</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/06/2026/04/2026-04-06-%E5%A6%82%E4%BD%95%E5%AE%9A%E5%88%B6%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84windows%E9%95%9C%E5%83%8F/index/">如何定制一个自己的Windows镜像</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>注意：如果你已经厌倦了Windows自带的一些你可能这一辈子都不会用的内置软件或一些功能，可以试试自己定制一款自己的Windows镜像，在原版的基础上进行魔改，这是本人根据前面自己操作和别人分享的资料以后写下了这些流程，那么你可以看看</p>
-<p>1、前期准备工具与文件</p>
-<p>（1）<a target="_blank" rel="noopener" href="https://www.microsoft.com/zh-cn/software-download/windows11">windows镜像</a>（主要是提取出install.win文件与后面放入）</p>
-<p>（2）<a target="_blank" rel="noopener" href="https://www.ntlite.com/">NTLite</a>（用于更改install.win文件的内容，就系统层面的，打补丁什么的都可以）这个他一些功能是要收费的，但是我们用免费版的足够了。</p>
-<p>（3）<a target="_blank" rel="noopener" href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion">vmware</a>（用于一些基本的设置和内置捆绑的软件，就内置软件和设置什么的）</p>
-<p>（4）<a target="_blank" rel="noopener" href="https://www.wepe.com.cn/">PE.iso</a>（用于在虚拟机上安装系统因为这是的文件是install.win不是我们知道的iso文件了，是要更改这里的内容）</p>
-<p>(5)<a target="_blank" rel="noopener" href="https://gitcode.com/open-source-toolkit/e3223/?utm_source=tools_gitcode&index=top&type=card&&uuid_tt_dd=10_19753706400-1773830015274-495080&isLogin=1&from_id=143125413&from_link=335bb833c35f85da747732bf80649550">Easy sysprep</a>（用于更改后的install.win文件封装）</p>
-<p>（6）<a target="_blank" rel="noopener" href="https://www.anyburn.com/cn/download.htm">AnyBurn</a>（用于把文件最后封装为iso文件）</p>
-<p><strong><em>2、更改install.win</em></strong></p>
-<p>在电脑上挂载windows11光盘</p>
-<p>在光盘的驱动盘:\sources有install.win文件</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-134404-1024x516.png"></p>
-<p>复制粘贴出来，这就是我们要更改的文件</p>
-<p>用NTLite这一个软件打开install.win文件</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-135535-1024x592.png"></p>
-<p>这里你可以根据自己的需要来删除你需要的windows版本，只保留你需要的</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-140856-1024x594.png"></p>
-<p>前面挂载完成后就可以对一些不要的组件和功能进行改动了，但是如果不清楚是干什么的就不要乱改，不然在这个层面修改可能会导致改出来的系统连不上网容易崩溃等一系列问题，如果要打补丁也可以在这里修改，但是你自己要确定你的补丁没有问题，这里你就要自己发挥了</p>
-<p>以下是其作用和介绍</p>
-<p>1、映像</p>
-<ul>
-<li><p>功能：加载、选择、保存系统镜像，选择系统版本。</p>
-</li>
-<li><p>注意：用原版镜像，操作前备份，建议在虚拟机操作。</p>
-</li>
-</ul>
-<p>2、整合</p>
-<p>更新整合</p>
-<ul>
-<li><p>功能：把系统补丁注入镜像，装完自带更新。</p>
-</li>
-<li><p>注意：只加正式补丁，分批添加，版本匹配系统。</p>
-</li>
-</ul>
-<p>驱动程序</p>
-<ul>
-<li><p>功能：注入硬件驱动，装机自动识别设备。</p>
-</li>
-<li><p>注意：用通用驱动，必加USB、网卡、硬盘驱动，不重复添加。</p>
-</li>
-</ul>
-<p>注册表</p>
-<ul>
-<li><p>功能：预设系统优化，装完自动生效。</p>
-</li>
-<li><p>注意：不用不明注册表文件，不乱改核心项。</p>
-</li>
-</ul>
-<p>后期任务</p>
-<ul>
-<li><p>功能：首次进桌面自动装软件、运行脚本。</p>
-</li>
-<li><p>注意：路径准确，不装大型软件，按驱动→软件→优化顺序执行。</p>
-</li>
-</ul>
-<p>3、移除（如果是第一次的话建议可以先试试改这里的内容）</p>
-<p>组件移除</p>
-<ul>
-<li><p>功能：删除无用组件，精简系统。</p>
-</li>
-<li><p>注意：不删.NET、驱动框架等核心组件，精简适度。</p>
-</li>
-</ul>
-<p>计划任务</p>
-<ul>
-<li><p>功能：禁用后台自动任务，减少占用。</p>
-</li>
-<li><p>注意：保留安全相关任务，不全禁用。</p>
-</li>
-</ul>
-<p>4、配置</p>
-<p>功能设置</p>
-<ul>
-<li><p>功能：开关系统自带功能（如.NET、虚拟机）。</p>
-</li>
-<li><p>注意：必开.NET，不用的功能关闭。</p>
-</li>
-</ul>
-<p>设置</p>
-<ul>
-<li><p>功能：优化账户、网络、服务、电源等基础设置。</p>
-</li>
-<li><p>注意：不关闭关键服务，隐私设置适度调整。</p>
-</li>
-</ul>
-<p>无人值守</p>
-<ul>
-<li><p>功能：自动跳过装机设置，实现全自动安装。</p>
-</li>
-<li><p>注意：提前测试，信息填写准确。</p>
-</li>
-</ul>
-<p>结束→应用</p>
-<ul>
-<li><p>功能：保存所有修改，生成新镜像。</p>
-</li>
-<li><p>注意：先清理垃圾，优先保存为WIM格式，生成后测试安装。</p>
-</li>
-</ul>
-<p>搞好以后点击应用，左边这么选择，右边是你更改的东西</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-143510-1024x350.png"></p>
-<p>之后点击开始就行。</p>
-<p><strong><em>3、创建一个虚拟磁盘（用于存放windows镜像）</em></strong></p>
-<p>注：有的人可能觉得为什么还要创建一个虚拟磁盘这不是浪费时间吗，但是这一部是很重要的，我们电脑本身是在Windows系统下运行，其可能会受到其本身系统的影响，创建一个虚拟磁盘可以很好的避免这些问题。</p>
-<p>打开创建磁盘并格式化分区选择一个盘然后右键进行如下操作</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-145410-1024x823.png"></p>
-<p>选择好要放到文件夹，然后初始化并创建分区，就选择默认的就行</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-145523.png"></p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-145635-1024x906.png"></p>
-<p>创建分区以后电脑上就会多出来一个盘了，后面要用到</p>
-<p>把EasySysprep和制作好了的install.win放入这个虚拟磁盘里面</p>
-<p>还有你要安装的软件的安装包放在里面如果你要安装软件的话，因为我们在后需虚拟机上的操作是没有网络的，各家网卡各不相同，所以我们要经量使自己做的镜像通用。而且方便后面挂载到虚拟机上面。</p>
-<p>放入以后，还要分离VHD，不然虚拟机不能挂载的</p>
-<p><strong><em>4、PE生成镜像文件</em></strong></p>
-<p>这里我们要用微PE生成一个pe.iso文件，用于虚拟机对于镜像的操作</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-153406-1024x524.png"></p>
-<p><strong><em>5、创建虚拟机</em></strong></p>
-<p>创建好虚拟机，选择wepe.iso只保留如下东西</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-153758-1024x844.png"></p>
-<p>不然可能会有问题，然后安装时选择他认的操作系统是windows10不要11不要硬盘要加密，不然添加不了硬盘，之前我在这里卡了很久，就这里</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-161215.png"></p>
-<p>然后添加磁盘，把之前创建的虚拟磁盘添加好</p>
-<p>启动虚拟机</p>
-<p>先分区，如下操作就行</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-162021-1024x613.png"></p>
-<p>再安装系统，注意这里选镜像时是选择之前放入虚拟磁盘的install.win了</p>
-<p>之后就会静入Windows界面，按住ctrl shift F3会自动重启进入审核桌面，这里可以直接进入windos界面，方便然后你就可以进行设置了，你在里面做的所有设置都会被封装下来的。</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-163136-1024x613.png"></p>
-<p>进入审核桌面改好操作好</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-172457-1024x609.png"></p>
-<p>就打开另外一个磁盘里的EasySysprep，全部默认，只改图片上的就行</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-173357-1024x612.png"></p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-173426-1024x610.png"></p>
-<p>重启以后要一定进入PE界面，虚拟机是按一下esc就行，然后进入，不然会封装失败</p>
-<p>后面根据自己的需求继续设置就行，最后会有install.win文件</p>
-<p>根据自己的需要改好就行，然后把install.win文件粘贴到Windows的iso里面替换到原位置就行了。</p>
-<p>再用anyburn封装，点击编辑镜像文件把那个install.win替换就行了</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-182414-1024x735.png"></p>
-<p>总结：系统封装是根据自己的需求来进行调整，方便自己使用，而且可玩性很高，以上便是我自己总结的，如果有问题或者不会的地方可以留言，我会回复的。</p>
-<p>希望对你有帮助。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/06/2026/04/2026-04-06-%E5%A6%82%E4%BD%95%E5%AE%9A%E5%88%B6%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84windows%E9%95%9C%E5%83%8F/index/" data-id="cuid22RfnVlc_6CgOyqNLaBZo" data-title="如何定制一个自己的Windows镜像" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-400" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-25T19:59:37+08:00">2026年4月25日</time>
+            <span class="meta-updated-mark">更新</span>        </span>
+                <span class="meta-categories">
+            <a href="../../category/dev/website/index.html">网站建设</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../wordpress文章转markdown/index.html">wordpress文章转markdown</a></h2>
+    <div class="entry-excerpt"><p>1、环境准备 下载node.js 2、这里提取出.xml文章文件 重命名为export.xml（很重要） 在存在export.xml的文件夹里打开cmd输入 npx wordpress-export-to-markdow…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/04/2026-04-06-虚拟机创建（windows沙盒与vmware）/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/06/2026/04/2026-04-06-%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%88%9B%E5%BB%BA%EF%BC%88windows%E6%B2%99%E7%9B%92%E4%B8%8Evmware%EF%BC%89/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-05T16:00:00.000Z" itemprop="datePublished">2026-04-06</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/06/2026/04/2026-04-06-%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%88%9B%E5%BB%BA%EF%BC%88windows%E6%B2%99%E7%9B%92%E4%B8%8Evmware%EF%BC%89/index/">虚拟机创建（windows沙盒与vmware）</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>注：当我们需要测试一些不太好在主机上跑的软件时，就可以利用虚拟机，这是一个单独隔离的环境可以方便我们玩，而且算是一个真实的环境做测试。</p>
-<p>以下的实现基于你已经在Blos已经开启了虚拟化设置（各家主板的操作各不相同这里就不作介绍）</p>
-<p><strong><em>1、windows沙盒</em></strong>（个人觉得操作简单，但是只能模拟你自己的系统，如果有病毒这些可能有感染主机的风险）</p>
-<p>（1）前提条件是你的电脑必须是Windows专业版，不然根本玩不了，可以手动升级一下</p>
-<p>(2)打开控制面板，卸载软件，然后会有启用或关闭Windows功能点击，就会如下</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-095740-1024x192.png"></p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-095740-1024x192-1.png"></p>
-<p>找到Hyper-V和windows沙盒确定后重启就会有windows沙盒这个东西了，点开就行了，整体是很简单的</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-095802.png"></p>
-<p>就是这个样子的</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-112344-1024x742-1.png"></p>
-<p><strong><em>2、<a target="_blank" rel="noopener" href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion">Vmware</a></em></strong>（一般来说是比较常用且通用的）</p>
-<p>（1）你要先准备好所需要的对应系统的windows镜像文件</p>
-<p><a target="_blank" rel="noopener" href="https://www.microsoft.com/zh-cn/software-download/windows11">windows11的镜像</a>下载，这里要选择一下下载的windows镜像文件</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-103104-1024x603.png"></p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-103212.png"></p>
-<p>创建一个密码启动就行了</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-06-104352-1024x610.png"></p>
-<p>跟着引导走就行了，后面就可以得到这个了</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/06/2026/04/2026-04-06-%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%88%9B%E5%BB%BA%EF%BC%88windows%E6%B2%99%E7%9B%92%E4%B8%8Evmware%EF%BC%89/index/" data-id="cuide0ve4oVPp2imhzvwP6VRb" data-title="虚拟机创建（windows沙盒与vmware）" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-364" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-25T20:11:00+08:00">2026年4月25日</time>
+            <span class="meta-updated-mark">更新</span>        </span>
+                <span class="meta-categories">
+            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../如何定制一个自己的windows镜像/index.html">如何定制一个自己的Windows镜像</a></h2>
+    <div class="entry-excerpt"><p>注意：如果你已经厌倦了Windows自带的一些你可能这一辈子都不会用的内置软件或一些功能，可以试试自己定制一款自己的Windows镜像，在原版的基础上进行魔改，这是本人根据前面自己操作和别人分享的资料以后写下了这些流程，…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/2026-04-05-python打包成exe（pyinstaller的使用）/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/05/2026/2026-04-05-python%E6%89%93%E5%8C%85%E6%88%90exe%EF%BC%88pyinstaller%E7%9A%84%E4%BD%BF%E7%94%A8%EF%BC%89/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-04T16:00:00.000Z" itemprop="datePublished">2026-04-05</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/python%E6%95%99%E7%A8%8B/">python教程</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/05/2026/2026-04-05-python%E6%89%93%E5%8C%85%E6%88%90exe%EF%BC%88pyinstaller%E7%9A%84%E4%BD%BF%E7%94%A8%EF%BC%89/index/">python打包成exe（pyinstaller的使用）</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>注：当我们用python写好一个完整的程序以后想要把这个py主程序运行到没有安装python的windows时，我们就要用到pyinstaller这个第三方库用来把这些程序打包成exe的可执行文件方便其他人使用你的程序，以下是一个完整的流程</p>
-<p>一、项目结构（必须这样放，否则打包必错）</p>
-<p>你先建一个文件夹，比如叫  MyApp ，所有东西都放这里。</p>
-<p>plaintext</p>
-<p>MyApp&#x2F;<br>├── main.py # 主程序入口<br>├── icon.ico # 程序图标（Windows）<br>├── config.json # 配置文件用于嵌套什么的<br>├── settings.ini # 配置文件一般是很简单的配置有时我们一般人都可以直接改这两是不同的东西<br>├── assets&#x2F; # 资源文件夹（图片、音频、数据、字体）<br>│ ├── images&#x2F; # 图片<br>│ ├── sounds&#x2F; # 音频<br>│ ├── data&#x2F; # 数据文件（csv、txt、xlsx）<br>│ └── fonts&#x2F; # 字体<br>├── src&#x2F; # 你自己写的模块<br>│ ├── utils.py #（用于处理时间加密的）<br>│ ├── api.py #（接口文件）<br>│ └── ui.py #（用户界面的布局）<br>└── libs&#x2F; # 第三方库&#x2F;自己封装的库  
- </p>
-<p>二、代码里必须写的路径函数（打包后不丢资源）</p>
-<p>把这段代码放到  main.py  最前面，所有资源都用这个函数读取：</p>
-<p>python</p>
-<p>import sys<br>import os</p>
-<p>def resource_path(relative_path):<br>if hasattr(sys, ‘_MEIPASS’):<br>return os.path.join(sys._MEIPASS, relative_path)<br>return os.path.join(os.path.abspath(‘.’), relative_path)  
- </p>
-<p>例子：</p>
-<p>img &#x3D; resource_path(“assets&#x2F;images&#x2F;logo.png”)<br>config &#x3D; resource_path(“config.json”)<br>data &#x3D; resource_path(“assets&#x2F;data&#x2F;data.csv”)  
- </p>
-<p>三、打包前必须做的环境准备（必做）</p>
-<ol>
-<li>打开命令行，进入项目文件夹</li>
-</ol>
-<p>cd D:\MyApp #（切换到对应目录）  
- </p>
-<ol start="2">
-<li>创建虚拟环境（避免打包体积大、报错）</li>
-</ol>
-<p>python -m venv venv<br> 其实不创建也可以，就是感觉容易冲突出问题。</p>
-<ol start="3">
-<li>激活虚拟环境</li>
-</ol>
-<p>venv\Scripts\activate  
- </p>
-<ol start="4">
-<li>安装项目需要的库（只装你用到的）</li>
-</ol>
-<p>pip install 你需要的库 #(这个能懂吧)  
- </p>
-<ol start="5">
-<li>安装 PyInstaller（这就是打包的第三方库）</li>
-</ol>
-<p>pip install pyinstaller  
- </p>
-<p>四、最完整打包命令（包含所有文件、资源、模块、图标）</p>
-<p>下面这条命令是万能终极版，包含所有你需要的功能，直接复制运行：</p>
-<p>pyinstaller -F -w –clean –noconfirm -i icon.ico –add-data “assets;assets” –add-data “config.json;.” –add-data “settings.ini;.” –add-data “src;src” –add-data “libs;libs” main.py</p>
-<p>这个前提是每个文件都放在其对应的位置，必须严格放置。  
- </p>
-<p>五、命令每一部分详细解释（你必须懂）</p>
-<p>我把上面的命令拆解开，每一段都告诉你是什么、干什么、为什么要加：</p>
-<ol>
-<li> pyinstaller</li>
-</ol>
-<p> </p>
-<ul>
-<li><p>作用：启动打包工具</p>
-</li>
-<li><p>必须写在最前面</p>
-</li>
-</ul>
-<p> -F </p>
-<ul>
-<li><p>全称： –onefile </p>
-</li>
-<li><p>作用：打包成单个 exe 文件</p>
-</li>
-<li><p>不加的话会生成一个文件夹，里面一堆文件</p>
-</li>
-<li><p>必须加，最常用</p>
-</li>
-</ul>
-<p>-w </p>
-<ul>
-<li><p>全称： –windowed  &#x2F;  –noconsole </p>
-</li>
-<li><p>作用：不显示黑色控制台窗口</p>
-</li>
-<li><p>适合 GUI 程序、桌面软件</p>
-</li>
-<li><p>如果你是命令行程序，就不要加  -w ，用  -c</p>
-</li>
-</ul>
-<p> </p>
-<p>--clean </p>
-<ul>
-<li><p>作用：打包前自动清理旧缓存、旧文件</p>
-</li>
-<li><p>避免旧文件干扰导致打包失败</p>
-</li>
-<li><p>每次打包都建议加</p>
-</li>
-</ul>
-<p>--noconfirm </p>
-<ul>
-<li><p>作用：打包时不询问是否覆盖，直接覆盖</p>
-</li>
-<li><p>避免重复打包时弹确认框</p>
-</li>
-</ul>
-<p>-i icon.ico </p>
-<ul>
-<li><p>作用：设置程序图标</p>
-</li>
-<li><p>必须是  .ico  格式</p>
-</li>
-<li><p>放在项目根目录</p>
-</li>
-</ul>
-<ol>
-<li> –add-data “assets;assets”</li>
-</ol>
-<p> </p>
-<ul>
-<li><p>作用：把  assets  文件夹打包进 exe</p>
-</li>
-<li><p>格式： 源路径;目标路径 </p>
-</li>
-<li><p>Windows 用分号  ; ，Mac&#x2F;Linux 用冒号  : </p>
-</li>
-<li><p>不加这个，打包后图片、音频、数据都会丢失</p>
-</li>
-</ul>
-<p>--add-data “config.json;.” </p>
-<ul>
-<li><p>作用：把  config.json  打包到 exe 同目录</p>
-</li>
-<li><p> .  表示 exe 所在目录</p>
-</li>
-</ul>
-<p>--add-data “settings.ini;.” </p>
-<ul>
-<li>作用：把  settings.ini  打包到 exe 同目录</li>
-</ul>
-<p>--add-data “src;src” </p>
-<ul>
-<li><p>作用：把你自己写的  src  模块文件夹打包进去</p>
-</li>
-<li><p>不加会导致  import src.utils  报错</p>
-</li>
-</ul>
-<p>--add-data “libs;libs” </p>
-<ul>
-<li><p>作用：把  libs  文件夹打包进去</p>
-</li>
-<li><p>如果你有自己的库文件，必须加</p>
-</li>
-</ul>
-<p>main.py </p>
-<ul>
-<li><p>作用：指定主程序入口文件</p>
-</li>
-<li><p>必须是你项目的启动文件</p>
-</li>
-</ul>
-<p>六、如果打包后提示“找不到模块”，加这个参数</p>
-<p>--hidden-import&#x3D;模块名  
- </p>
-<p>实例</p>
-<p>pyinstaller -F –hidden-import&#x3D;requests –hidden-import&#x3D;urllib3 –hidden-import&#x3D;pandas._libs.tslibs.base main.py  
- </p>
-<p>七、打包后文件在哪里？</p>
-<p>打包完成后，在  MyApp  文件夹里：</p>
-<ul>
-<li><p> dist&#x2F;main.exe  → 最终可执行文件</p>
-</li>
-<li><p> build&#x2F;  → 临时文件，可删除</p>
-</li>
-<li><p> main.spec  → 配置文件，不用管</p>
-</li>
-<li><p>反正找exe文件就对了</p>
-</li>
-</ul>
-<p>八、最常见问题怎么解决</p>
-<ol>
-<li>打包后闪退</li>
-</ol>
-<p>把  -w  换成  -c ，看报错：</p>
-<p>pyinstaller -F -c main.py  
- </p>
-<ol start="2">
-<li>打包后找不到资源</li>
-</ol>
-<p>必须加  –add-data ，并且代码用  resource_path </p>
-<ol start="3">
-<li>打包后 exe 很大（我自己一般不管，因为自己用懒得配虚拟环境了，个人感觉问题也不大）</li>
-</ol>
-<p>用虚拟环境，只装必要库</p>
-<ol start="4">
-<li>打包后报毒</li>
-</ol>
-<p>这个是正常的，因为是自己写的软件，现在软件基本上要搞数字签名才不会包病毒，如果觉得烦可以去研究一下</p>
-<ol start="5">
-<li>打包后功能不全</li>
-</ol>
-<p>检查是否漏了  –add-data  或  –hidden-import </p>
-<p>九、以下是一些常用的模板吧，对应打命令就行</p>
-<ol>
-<li>最常用（单文件 + 无黑窗 + 图标 + 资源）</li>
-</ol>
-<p>pyinstaller -F -w –clean -i icon.ico –add-data “assets;assets” main.py  
- </p>
-<ol start="2">
-<li>调试用（单文件 + 显示黑窗 + 看报错）</li>
-</ol>
-<p>pyinstaller -F -c –clean main.py  
- </p>
-<ol start="3">
-<li>完整项目（包含所有文件、模块、配置）</li>
-</ol>
-<p>pyinstaller -F -w –clean –noconfirm -i icon.ico –add-data “assets;assets” –add-data “config.json;.” –add-data “src;src” main.py</p>
-<p>总结：大致的方法就是这样，因为打包还是要根据你自己写的具体情况来分析，如果你是严格按照规定来的大概率没有问题，但是，你如果写的是屎山，那你就得自己研究了，反正方法大差不差，我就只能提供个思路。代码是死的，人是活的嘛，只要能达到目的一切都好，哪怕写的是屎山。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/05/2026/2026-04-05-python%E6%89%93%E5%8C%85%E6%88%90exe%EF%BC%88pyinstaller%E7%9A%84%E4%BD%BF%E7%94%A8%EF%BC%89/index/" data-id="cuidZdSLqOXD0EFY1mOciJhF9" data-title="python打包成exe（pyinstaller的使用）" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-355" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-25T20:14:11+08:00">2026年4月25日</time>
+            <span class="meta-updated-mark">更新</span>        </span>
+                <span class="meta-categories">
+            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../虚拟机创建（windows沙盒与vmware）/index.html">虚拟机创建（windows沙盒与vmware）</a></h2>
+    <div class="entry-excerpt"><p>注：当我们需要测试一些不太好在主机上跑的软件时，就可以利用虚拟机，这是一个单独隔离的环境可以方便我们玩，而且算是一个真实的环境做测试。 以下的实现基于你已经在Blos已经开启了虚拟化设置（各家主板的操作各不相同这里就不作…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/2026-04-05-用python做一个密码箱小工具（已在本人github仓库可以看/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/05/2026/2026-04-05-%E7%94%A8python%E5%81%9A%E4%B8%80%E4%B8%AA%E5%AF%86%E7%A0%81%E7%AE%B1%E5%B0%8F%E5%B7%A5%E5%85%B7%EF%BC%88%E5%B7%B2%E5%9C%A8%E6%9C%AC%E4%BA%BAgithub%E4%BB%93%E5%BA%93%E5%8F%AF%E4%BB%A5%E7%9C%8B/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-04T16:00:00.000Z" itemprop="datePublished">2026-04-05</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">开源项目</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/05/2026/2026-04-05-%E7%94%A8python%E5%81%9A%E4%B8%80%E4%B8%AA%E5%AF%86%E7%A0%81%E7%AE%B1%E5%B0%8F%E5%B7%A5%E5%85%B7%EF%BC%88%E5%B7%B2%E5%9C%A8%E6%9C%AC%E4%BA%BAgithub%E4%BB%93%E5%BA%93%E5%8F%AF%E4%BB%A5%E7%9C%8B/index/">用python做一个密码箱小工具（已在本人github仓库可以看看）</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>注：因为本人经常记不住密码所以用python写了这个工具箱，并用pyinstaller这个第三方库打包成了exe文件。并附上exe下载地址和代码介绍与样式，本人能力有限希望勿喷。</p>
-<p>下载地址：</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/suyihang15/password-manager/releases/download/v1.0.0/default.exe">https://github.com/suyihang15/password-manager/releases/download/v1.0.0/default.exe</a></p>
-<p>项目地址</p>
-<p><a target="_blank" rel="noopener" href="https://github.com/suyihang15/password-manager">suyihang15&#x2F;password-manager: python写的本地密码记录本</a></p>
-<p>项目界面</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-05-154714-1024x717.png"></p>
-<p>启动后就是上面那个样子</p>
-<p>添加保存以后就会在改文件夹里生成</p>
-<p>passwords.json（作用：密码箱）</p>
-<p>secret.key（作用：钥匙）</p>
-<p>不能随便删除，删了数据就没了</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-05-154756-1024x691.png"></p>
-<p>成功以后打开软件就会以这样的方式呈现。</p>
-<p>我个人觉得是很直观的，当然你也可以拿着这些代码随便改，反正都有注释的</p>
-<p>要直接用源码的话，需要你自己配置环境</p>
-<p>1、<a target="_blank" rel="noopener" href="https://www.python.org/downloads/release/python-3110/">python 3.11</a></p>
-<p>2、安装第三方库pip install cryptography（我个人是喜欢pycharm或者vs code的这两个IDE的，当然你要用文本文档也行，反正代码也不多，就是格式容易错）安装第三方库时有可能网络超时，就自己配镜像源吧</p>
-<p>3、如果改好了可以打包了，个人推荐pyinstaller</p>
-<p>（1）安装库pip install pyinstaller和pip install cryptography记得要把这个环境一起打包进去，不然运行不了</p>
-<p>（2）打包pyinstaller -F -w –hidden-import&#x3D;cryptography 文件名字.py</p>
-<p>之后就生成一些文件里面就有exe文件，就可以直接拿来用了</p>
-<p><img src="/images/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE-2026-04-05-162359-1024x309.png"></p>
-<p>希望对你有帮助，如果可以希望点一个star。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/05/2026/2026-04-05-%E7%94%A8python%E5%81%9A%E4%B8%80%E4%B8%AA%E5%AF%86%E7%A0%81%E7%AE%B1%E5%B0%8F%E5%B7%A5%E5%85%B7%EF%BC%88%E5%B7%B2%E5%9C%A8%E6%9C%AC%E4%BA%BAgithub%E4%BB%93%E5%BA%93%E5%8F%AF%E4%BB%A5%E7%9C%8B/index/" data-id="cuidgJIBE15bnZGaevAdno_w0" data-title="用python做一个密码箱小工具（已在本人github仓库可以看看）" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-350" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-05T20:31:30+08:00">2026年4月5日</time>
+                    </span>
+                <span class="meta-categories">
+            <a href="../../category/dev/python教程/index.html">Python 教程</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../python打包成exe（pyinstaller的使用）/index.html">python打包成exe（pyinstaller的使用）</a></h2>
+    <div class="entry-excerpt"><p>注：当我们用python写好一个完整的程序以后想要把这个py主程序运行到没有安装python的windows时，我们就要用到pyinstaller这个第三方库用来把这些程序打包成exe的可执行文件方便其他人使用你的程序，…</p></div>
 </article>
-
-
-
-  
-    <article id="post-2026/04/2026-04-05-python打包成exe（pyinstaller的使用）/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2026/04/05/2026/04/2026-04-05-python%E6%89%93%E5%8C%85%E6%88%90exe%EF%BC%88pyinstaller%E7%9A%84%E4%BD%BF%E7%94%A8%EF%BC%89/index/" class="article-date">
-  <time class="dt-published" datetime="2026-04-04T16:00:00.000Z" itemprop="datePublished">2026-04-05</time>
-</a>
-    
-  <div class="article-category">
-    <a class="article-category-link" href="/categories/python%E6%95%99%E7%A8%8B/">python教程</a>
-  </div>
-
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2026/04/05/2026/04/2026-04-05-python%E6%89%93%E5%8C%85%E6%88%90exe%EF%BC%88pyinstaller%E7%9A%84%E4%BD%BF%E7%94%A8%EF%BC%89/index/">python打包成exe（pyinstaller的使用）</a>
-    </h1>
-  
-
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>注：当我们用python写好一个完整的程序以后想要把这个py主程序运行到没有安装python的windows时，我们就要用到pyinstaller这个第三方库用来把这些程序打包成exe的可执行文件方便其他人使用你的程序，以下是一个完整的流程</p>
-<p>一、项目结构（必须这样放，否则打包必错）</p>
-<p>你先建一个文件夹，比如叫  MyApp ，所有东西都放这里。</p>
-<p>plaintext</p>
-<p>MyApp&#x2F;<br>├── main.py # 主程序入口<br>├── icon.ico # 程序图标（Windows）<br>├── config.json # 配置文件用于嵌套什么的<br>├── settings.ini # 配置文件一般是很简单的配置有时我们一般人都可以直接改这两是不同的东西<br>├── assets&#x2F; # 资源文件夹（图片、音频、数据、字体）<br>│ ├── images&#x2F; # 图片<br>│ ├── sounds&#x2F; # 音频<br>│ ├── data&#x2F; # 数据文件（csv、txt、xlsx）<br>│ └── fonts&#x2F; # 字体<br>├── src&#x2F; # 你自己写的模块<br>│ ├── utils.py #（用于处理时间加密的）<br>│ ├── api.py #（接口文件）<br>│ └── ui.py #（用户界面的布局）<br>└── libs&#x2F; # 第三方库&#x2F;自己封装的库  
- </p>
-<p>二、代码里必须写的路径函数（打包后不丢资源）</p>
-<p>把这段代码放到  main.py  最前面，所有资源都用这个函数读取：</p>
-<p>python</p>
-<p>import sys<br>import os</p>
-<p>def resource_path(relative_path):<br>if hasattr(sys, ‘_MEIPASS’):<br>return os.path.join(sys._MEIPASS, relative_path)<br>return os.path.join(os.path.abspath(‘.’), relative_path)  
- </p>
-<p>例子：</p>
-<p>img &#x3D; resource_path(“assets&#x2F;images&#x2F;logo.png”)<br>config &#x3D; resource_path(“config.json”)<br>data &#x3D; resource_path(“assets&#x2F;data&#x2F;data.csv”)  
- </p>
-<p>三、打包前必须做的环境准备（必做）</p>
-<ol>
-<li>打开命令行，进入项目文件夹</li>
-</ol>
-<p>cd D:\MyApp #（切换到对应目录）  
- </p>
-<ol start="2">
-<li>创建虚拟环境（避免打包体积大、报错）</li>
-</ol>
-<p>python -m venv venv<br> 其实不创建也可以，就是感觉容易冲突出问题。</p>
-<ol start="3">
-<li>激活虚拟环境</li>
-</ol>
-<p>venv\Scripts\activate  
- </p>
-<ol start="4">
-<li>安装项目需要的库（只装你用到的）</li>
-</ol>
-<p>pip install 你需要的库 #(这个能懂吧)  
- </p>
-<ol start="5">
-<li>安装 PyInstaller（这就是打包的第三方库）</li>
-</ol>
-<p>pip install pyinstaller  
- </p>
-<p>四、最完整打包命令（包含所有文件、资源、模块、图标）</p>
-<p>下面这条命令是万能终极版，包含所有你需要的功能，直接复制运行：</p>
-<p>pyinstaller -F -w –clean –noconfirm -i icon.ico –add-data “assets;assets” –add-data “config.json;.” –add-data “settings.ini;.” –add-data “src;src” –add-data “libs;libs” main.py</p>
-<p>这个前提是每个文件都放在其对应的位置，必须严格放置。  
- </p>
-<p>五、命令每一部分详细解释（你必须懂）</p>
-<p>我把上面的命令拆解开，每一段都告诉你是什么、干什么、为什么要加：</p>
-<ol>
-<li> pyinstaller</li>
-</ol>
-<p> </p>
-<ul>
-<li><p>作用：启动打包工具</p>
-</li>
-<li><p>必须写在最前面</p>
-</li>
-</ul>
-<p> -F </p>
-<ul>
-<li><p>全称： –onefile </p>
-</li>
-<li><p>作用：打包成单个 exe 文件</p>
-</li>
-<li><p>不加的话会生成一个文件夹，里面一堆文件</p>
-</li>
-<li><p>必须加，最常用</p>
-</li>
-</ul>
-<p>-w </p>
-<ul>
-<li><p>全称： –windowed  &#x2F;  –noconsole </p>
-</li>
-<li><p>作用：不显示黑色控制台窗口</p>
-</li>
-<li><p>适合 GUI 程序、桌面软件</p>
-</li>
-<li><p>如果你是命令行程序，就不要加  -w ，用  -c</p>
-</li>
-</ul>
-<p> </p>
-<p>--clean </p>
-<ul>
-<li><p>作用：打包前自动清理旧缓存、旧文件</p>
-</li>
-<li><p>避免旧文件干扰导致打包失败</p>
-</li>
-<li><p>每次打包都建议加</p>
-</li>
-</ul>
-<p>--noconfirm </p>
-<ul>
-<li><p>作用：打包时不询问是否覆盖，直接覆盖</p>
-</li>
-<li><p>避免重复打包时弹确认框</p>
-</li>
-</ul>
-<p>-i icon.ico </p>
-<ul>
-<li><p>作用：设置程序图标</p>
-</li>
-<li><p>必须是  .ico  格式</p>
-</li>
-<li><p>放在项目根目录</p>
-</li>
-</ul>
-<ol>
-<li> –add-data “assets;assets”</li>
-</ol>
-<p> </p>
-<ul>
-<li><p>作用：把  assets  文件夹打包进 exe</p>
-</li>
-<li><p>格式： 源路径;目标路径 </p>
-</li>
-<li><p>Windows 用分号  ; ，Mac&#x2F;Linux 用冒号  : </p>
-</li>
-<li><p>不加这个，打包后图片、音频、数据都会丢失</p>
-</li>
-</ul>
-<p>--add-data “config.json;.” </p>
-<ul>
-<li><p>作用：把  config.json  打包到 exe 同目录</p>
-</li>
-<li><p> .  表示 exe 所在目录</p>
-</li>
-</ul>
-<p>--add-data “settings.ini;.” </p>
-<ul>
-<li>作用：把  settings.ini  打包到 exe 同目录</li>
-</ul>
-<p>--add-data “src;src” </p>
-<ul>
-<li><p>作用：把你自己写的  src  模块文件夹打包进去</p>
-</li>
-<li><p>不加会导致  import src.utils  报错</p>
-</li>
-</ul>
-<p>--add-data “libs;libs” </p>
-<ul>
-<li><p>作用：把  libs  文件夹打包进去</p>
-</li>
-<li><p>如果你有自己的库文件，必须加</p>
-</li>
-</ul>
-<p>main.py </p>
-<ul>
-<li><p>作用：指定主程序入口文件</p>
-</li>
-<li><p>必须是你项目的启动文件</p>
-</li>
-</ul>
-<p>六、如果打包后提示“找不到模块”，加这个参数</p>
-<p>--hidden-import&#x3D;模块名  
- </p>
-<p>实例</p>
-<p>pyinstaller -F –hidden-import&#x3D;requests –hidden-import&#x3D;urllib3 –hidden-import&#x3D;pandas._libs.tslibs.base main.py  
- </p>
-<p>七、打包后文件在哪里？</p>
-<p>打包完成后，在  MyApp  文件夹里：</p>
-<ul>
-<li><p> dist&#x2F;main.exe  → 最终可执行文件</p>
-</li>
-<li><p> build&#x2F;  → 临时文件，可删除</p>
-</li>
-<li><p> main.spec  → 配置文件，不用管</p>
-</li>
-<li><p>反正找exe文件就对了</p>
-</li>
-</ul>
-<p>八、最常见问题怎么解决</p>
-<ol>
-<li>打包后闪退</li>
-</ol>
-<p>把  -w  换成  -c ，看报错：</p>
-<p>pyinstaller -F -c main.py  
- </p>
-<ol start="2">
-<li>打包后找不到资源</li>
-</ol>
-<p>必须加  –add-data ，并且代码用  resource_path </p>
-<ol start="3">
-<li>打包后 exe 很大（我自己一般不管，因为自己用懒得配虚拟环境了，个人感觉问题也不大）</li>
-</ol>
-<p>用虚拟环境，只装必要库</p>
-<ol start="4">
-<li>打包后报毒</li>
-</ol>
-<p>这个是正常的，因为是自己写的软件，现在软件基本上要搞数字签名才不会包病毒，如果觉得烦可以去研究一下</p>
-<ol start="5">
-<li>打包后功能不全</li>
-</ol>
-<p>检查是否漏了  –add-data  或  –hidden-import </p>
-<p>九、以下是一些常用的模板吧，对应打命令就行</p>
-<ol>
-<li>最常用（单文件 + 无黑窗 + 图标 + 资源）</li>
-</ol>
-<p>pyinstaller -F -w –clean -i icon.ico –add-data “assets;assets” main.py  
- </p>
-<ol start="2">
-<li>调试用（单文件 + 显示黑窗 + 看报错）</li>
-</ol>
-<p>pyinstaller -F -c –clean main.py  
- </p>
-<ol start="3">
-<li>完整项目（包含所有文件、模块、配置）</li>
-</ol>
-<p>pyinstaller -F -w –clean –noconfirm -i icon.ico –add-data “assets;assets” –add-data “config.json;.” –add-data “src;src” main.py</p>
-<p>总结：大致的方法就是这样，因为打包还是要根据你自己写的具体情况来分析，如果你是严格按照规定来的大概率没有问题，但是，你如果写的是屎山，那你就得自己研究了，反正方法大差不差，我就只能提供个思路。代码是死的，人是活的嘛，只要能达到目的一切都好，哪怕写的是屎山。</p>
-
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2026/04/05/2026/04/2026-04-05-python%E6%89%93%E5%8C%85%E6%88%90exe%EF%BC%88pyinstaller%E7%9A%84%E4%BD%BF%E7%94%A8%EF%BC%89/index/" data-id="cuidS7entLqzCfhqTOXhOziNg" data-title="python打包成exe（pyinstaller的使用）" class="article-share-link"><span class="fa fa-share">Share</span></a>
-      
-      
-      
-    </footer>
-  </div>
-  
+<article id="post-337" class="post">
+    <div class="post-list-head">
+        <span class="post-list-date">
+                        <time class="meta-date" datetime="2026-04-25T19:58:58+08:00">2026年4月25日</time>
+            <span class="meta-updated-mark">更新</span>        </span>
+                <span class="meta-categories">
+            <a href="../../category/dev/python教程/index.html">Python 教程</a>        </span>
+            </div>
+    <h2 class="entry-title"><a href="../../用python做一个密码箱小工具（已在本人github仓库可以看/index.html">用python做一个密码箱小工具（已在本人github仓库可以看看）</a></h2>
+    <div class="entry-excerpt"><p>注：因为本人经常记不住密码所以用python写了这个工具箱，并用pyinstaller这个第三方库打包成了exe文件。并附上exe下载地址和代码介绍与样式，本人能力有限希望勿喷。 下载地址： https://github…</p></div>
 </article>
-
-
-
-  
-
-
-  <nav id="page-nav">
-    
-    <a class="extend prev" rel="prev" href="/page/14/">&laquo; Prev</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/13/">13</a><a class="page-number" href="/page/14/">14</a><span class="page-number current">15</span><a class="page-number" href="/page/16/">16</a><a class="page-number" href="/page/17/">17</a><span class="space">&hellip;</span><a class="page-number" href="/page/21/">21</a><a class="extend next" rel="next" href="/page/16/">Next &raquo;</a>
-  </nav>
-
-</section>
-        
-          <aside id="sidebar">
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Categories</h3>
-    <div class="widget">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/ai/">ai</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/python%E6%95%99%E7%A8%8B/">python教程</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%85%B6%E4%BB%96%E7%9F%A5%E8%AF%86/">其他知识</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">开源项目</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%89%8B%E6%9C%BA%E7%9F%A5%E8%AF%86/">手机知识</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%97%A5%E8%AE%B0/">日记</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%B8%B8%E6%88%8F/">游戏</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a></li></ul>
+            </div>
+            <nav class="pagination"><ul class="page-numbers"><li><a class="prev page-numbers" href="../14/index.html">← 上一页</a></li><li><a class="page-numbers" href="../../index.html">1</a></li><li><span class="page-numbers dots">…</span></li><li><a class="page-numbers" href="../13/index.html">13</a></li><li><a class="page-numbers" href="../14/index.html">14</a></li><li><span aria-current="page" class="page-numbers current">15</span></li><li><a class="page-numbers" href="../16/index.html">16</a></li><li><a class="page-numbers" href="../17/index.html">17</a></li><li><a class="page-numbers" href="../18/index.html">18</a></li><li><a class="next page-numbers" href="../16/index.html">下一页 →</a></li></ul></nav>                    </div>
     </div>
-  </div>
-
-
-  
+</main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-actions-grid">
+                <div class="footer-actions">
+            <details class="donate-details">
+                <summary>
+                    <span class="donate-summary-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    </span>
+                    <span class="donate-summary-text">打赏支持</span>
+                    <span class="donate-chevron" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                </summary>
+                <div class="donate-box">
+                    <p class="donate-desc">如果你觉得不错，可以打赏作者，谢谢，好人一生平安</p>                    <div class="donate-methods">
+                                                                                <figure class="donate-method">
+                                                                <span class="donate-qr-wrap"><img class="donation-qr" src="../../wp-content/uploads/2026/04/73d4848a2772e142157e5deb26b789fe.jpg" alt="微信打赏二维码" loading="lazy" decoding="async" width="150" height="150"></span>
+                                                                <figcaption>
+                                    <span class="donate-badge donate-badge--wechat">微信</span>
+                                    <span class="donate-hint">扫码打赏</span>                                </figcaption>
+                            </figure>
+                                                                                <figure class="donate-method">
+                                                                <span class="donate-qr-wrap"><img class="donation-qr" src="../../wp-content/uploads/2026/04/64e9162ef196cdd4ce52c71c827ae72e.jpg" alt="支付宝打赏二维码" loading="lazy" decoding="async" width="150" height="150"></span>
+                                                                <figcaption>
+                                    <span class="donate-badge donate-badge--alipay">支付宝</span>
+                                    <span class="donate-hint">扫码打赏</span>                                </figcaption>
+                            </figure>
+                                            </div>
+                </div>
+            </details>
+        </div>
+        
+                <div class="footer-links-showcase">
+            <h3 class="footer-links-showcase-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                友情链接
+                <span class="footer-links-count">18</span>
+            </h3>
+            <div class="footer-links-groups">
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">组织<span class="footer-links-group-count">8</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" class="footer-link-mini" title="访问 开往">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.travellings.cn/assets/travelling.png" alt="开往" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(25, 60%, 55%), hsl(65, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">开</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">开往</span>
+                        </a>
+                                                                        <a href="https://bloghui.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客汇">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://bloghui.com/assets/brand/mark-128.png" alt="博客汇" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(131, 60%, 55%), hsl(171, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客汇</span>
+                        </a>
+                                                                        <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener" class="footer-link-mini" title="访问 十年之约">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="十年之约" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(314, 60%, 55%), hsl(354, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">十</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">十年之约</span>
+                        </a>
+                                                                        <a href="https://bf.zzxworld.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 BlogFinder">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://bf.zzxworld.com/images/favicon.png" alt="BlogFinder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(292, 60%, 55%), hsl(332, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">B</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">BlogFinder</span>
+                        </a>
+                                                                        <a href="https://www.blogsclub.org/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客俱乐部">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://leenet.xyz/blogsclub.png" alt="博客俱乐部" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(332, 60%, 55%), hsl(12, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客俱乐部</span>
+                        </a>
+                                                                        <a href="https://bo.ke/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客大联盟">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://mmcl.net/usr/uploads/2026/11/1479516325.png" alt="博客大联盟" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(9, 60%, 55%), hsl(49, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客大联盟</span>
+                        </a>
+                                                                        <a href="https://www.bokelianmeng.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客联盟">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.bokelianmeng.com/images/logo.svg" alt="博客联盟" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(77, 60%, 55%), hsl(117, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客联盟</span>
+                        </a>
+                                                                        <a href="https://icp.gov.moe/?keyword=20265731" target="_blank" rel="noopener" class="footer-link-mini" title="访问 萌ICP备20265731号">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://icp.gov.moe/images/gov.svg" alt="萌ICP备20265731号" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(40, 60%, 55%), hsl(80, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">萌</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">萌ICP备20265731号</span>
+                        </a>
+                                            </div>
+                </section>
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">好友<span class="footer-links-group-count">10</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://www.pldduck.com" target="_blank" rel="noopener" class="footer-link-mini" title="访问 跑路的duck">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.pldduck.com/logo.png" alt="跑路的duck" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(61, 60%, 55%), hsl(101, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">跑</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">跑路的duck</span>
+                        </a>
+                                                                        <a href="http://rainzt.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 朝朝听雨">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://rainzt.cn/zzty.gif" alt="朝朝听雨" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(254, 60%, 55%), hsl(294, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">朝</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">朝朝听雨</span>
+                        </a>
+                                                                        <a href="https://flashj.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 闪界">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://cdn.mousebomb.org/BombOnBoard258.gif" alt="闪界" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(281, 60%, 55%), hsl(321, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">闪</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">闪界</span>
+                        </a>
+                                                                        <a href="https://yxgoa.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 云奚小屋">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://img.imgla.net/free/69db4353977d9.jpg" alt="云奚小屋" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(340, 60%, 55%), hsl(20, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">云</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">云奚小屋</span>
+                        </a>
+                                                                        <a href="https://python-abc.xyz/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 python运维开发">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://python-abc.xyz/static/img/logo-large.png" alt="python运维开发" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(232, 60%, 55%), hsl(272, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">p</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">python运维开发</span>
+                        </a>
+                                                                        <a href="https://leenet.xyz" target="_blank" rel="noopener" class="footer-link-mini" title="访问 里世界">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://leenet.xyz/avatar.png" alt="里世界" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(107, 60%, 55%), hsl(147, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">里</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">里世界</span>
+                        </a>
+                                                                        <a href="https://www.io.hk.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 牢废物的博客">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://weavatar.com/avatar/a41cf00f35de0918d7bba5e50e399acb?d=mp" alt="牢废物的博客" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(127, 60%, 55%), hsl(167, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">牢</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">牢废物的博客</span>
+                        </a>
+                                                                        <a href="https://www.linexic.top" target="_blank" rel="noopener" class="footer-link-mini" title="访问 LineXic&#039;s website">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://github.com/LineXic.png" alt="LineXic&#039;s website" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(33, 60%, 55%), hsl(73, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">L</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">LineXic&#039;s website</span>
+                        </a>
+                                                                        <a href="https://www.ikuyu.com" target="_blank" rel="noopener" class="footer-link-mini" title="访问 爱酷语">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://oss.ikuyu.com/site/avatars/biming.png" alt="爱酷语" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(95, 60%, 55%), hsl(135, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">爱</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">爱酷语</span>
+                        </a>
+                                                                        <a href="https://goblincwl.site/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 微光集">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://goblincwl.site/static/Profile_compressed.png" alt="微光集" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(173, 60%, 55%), hsl(213, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">微</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">微光集</span>
+                        </a>
+                                            </div>
+                </section>
+                            </div>
+                        <a href="../../友链/index.html" class="footer-links-more">查看全部友链
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+                    </div>
+            </div>
     
-
-  
-    
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Archives</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/06/">June 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">May 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/04/">April 2026</a></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/03/">March 2026</a></li></ul>
+    <div class="footer-meta">
+        <p>© 2026 <a href="../../index.html" rel="home">苏的小站</a> · <a href="https://suyihang15.com/" rel="author">suyihang15</a> · MIT License</p>
+        <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
+            <span class="site-uptime-dot" aria-hidden="true"></span>
+            已稳定运行
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796310456117">
+                <span class="site-uptime-num" data-unit="d">259</span> 天
+                <span class="site-uptime-num" data-unit="h">23</span> 时
+                <span class="site-uptime-num" data-unit="m">07</span> 分
+                <span class="site-uptime-num" data-unit="s">36</span> 秒
+            </span>
+        </p>
+        <p>
+            <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener nofollow">黔ICP备2025059479号-1</a>             ·             <a href="https://beian.mps.gov.cn" target="_blank" rel="noopener nofollow">贵公网安备52062402000238号</a>        </p>
+        <p><a href="../../友链/index.html">友链</a></p>                        <p class="site-credit">看板娘：DeepSeek-chan（大肥鱼） · 原画 神宫凉子 · Live2D 建模 霓虹猫_NeonNeko</p>
+            </div>
     </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Recent Posts</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2026/06/19/2026/2026-06-19-%E7%83%AD%E7%82%B9%E5%88%86%E6%9E%90%E9%A1%B9%E7%9B%AE%EF%BC%88trendradar%EF%BC%89/index/">热点分析项目（TrendRadar）</a>
-          </li>
-        
-          <li>
-            <a href="/2026/06/18/2026/2026-06-18-%E9%B8%BF%E8%92%99%E7%B3%BB%E7%BB%9F%E5%B0%9D%E9%B2%9C/index/">鸿蒙系统尝鲜</a>
-          </li>
-        
-          <li>
-            <a href="/2026/06/17/2026/2026-06-17-github-store/index/">Github store</a>
-          </li>
-        
-          <li>
-            <a href="/2026/06/16/2026/2026-06-16-%E5%85%B3%E4%BA%8E%E7%A1%AC%E7%9B%98/index/">关于硬盘</a>
-          </li>
-        
-          <li>
-            <a href="/2026/06/15/2026/2026-06-15-ai%E5%8A%A9%E6%89%8B%E6%8F%92%E4%BB%B6/index/">ai助手插件</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      
-      &copy; 2026 John Doe<br>
-      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
 </footer>
-
+</div><!-- /.site-content -->
+</div><!-- /.site-wrapper -->
+<button class="back-to-top" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+<aside id="mascot" class="mascot mascot-size-medium" aria-label="看板娘"
+       data-size="medium"
+       data-mobile="0"
+       data-bubble="1"
+       data-greeting="欢迎来到我主人的博客网站～"
+       data-lines="写博客辛苦啦，喝口水吧～
+这个页面是我在守着哦。
+慢慢看，不着急。
+有问题可以留言给我主人。
+今天也要好好生活呀。">
+    <div class="mascot-live" data-live2d-root
+         data-model="/assets/live2d/model/deepseek-chan/%E5%A4%A7%E8%82%A5%E9%B1%BC.model3.json"
+         data-lib="/assets/live2d/lib"
+         data-preview="/assets/live2d/model/deepseek-chan/preview.webp">
+                <img class="mascot-preview" src="../../assets/live2d/model/deepseek-chan/preview.webp" alt="" aria-hidden="true" decoding="async" width="512" height="512">
+            </div>
+        <p class="mascot-bubble" role="status" aria-live="polite"></p>
+        <div class="mascot-tools">
+        <button type="button" data-mascot="form" aria-label="切换看板娘形态" title="切换形态">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M7 7h9.6l-2.3-2.3 1.4-1.4L20.4 8l-4.7 4.7-1.4-1.4L16.6 9H7a2 2 0 0 0-2 2v2H3v-2a4 4 0 0 1 4-4zm10 10H7.4l2.3 2.3-1.4 1.4L3.6 16l4.7-4.7 1.4 1.4L8.4 15H17a2 2 0 0 0 2-2v-2h2v2a4 4 0 0 1-4 4z"/>
+            </svg>
+        </button>
+        <button type="button" data-mascot="toggle" aria-label="折叠看板娘">–</button>
+        <button type="button" data-mascot="close" aria-label="关闭看板娘">×</button>
     </div>
-    <nav id="mobile-nav">
-  
-    <a href="/" class="mobile-nav-link">Home</a>
-  
-    <a href="/archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
-
-
-<script src="/js/jquery-3.6.4.min.js"></script>
-
-
-
-  
-<script src="/fancybox/jquery.fancybox.min.js"></script>
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-
-
-  </div>
+    <button type="button" class="mascot-handle" data-mascot="toggle" aria-label="展开看板娘">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M3.2 13.4c0-3.6 2.9-6.5 6.5-6.5c2.5 0 4.6 1.4 5.7 3.4l3.1-.1c1.6 0 2.9 1.2 2.9 2.7c0 1.9-1.6 2.9-3.4 2.9h-1.1c-1 2-3.1 3.4-5.5 3.4c-1.6 0-3-.6-4.1-1.6l-2.3 1.1l.6-2.5c-.5-.7-.8-1.6-.8-2.5zm3.2 1.1a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/>
+        </svg>
+    </button>
+    <button type="button" class="mascot-restore" data-mascot="restore" aria-label="恢复看板娘">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M3.2 13.4c0-3.6 2.9-6.5 6.5-6.5c2.5 0 4.6 1.4 5.7 3.4l3.1-.1c1.6 0 2.9 1.2 2.9 2.7c0 1.9-1.6 2.9-3.4 2.9h-1.1c-1 2-3.1 3.4-5.5 3.4c-1.6 0-3-.6-4.1-1.6l-2.3 1.1l.6-2.5c-.5-.7-.8-1.6-.8-2.5zm3.2 1.1a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/>
+        </svg>
+    </button>
+</aside>
+<script src="../../assets/mascot.js%3Fv=1794650447" defer></script>
+<script src="../../assets/live2d.js%3Fv=1794383083" defer></script>
+<script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
+<script src="../../assets/site.js%3Fv=1795577113"></script>
 </body>
 </html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="profile" href="http://gmpg.org/xfn/11">
+    <link rel="alternate" type="application/rss+xml" title="苏的小站 RSS 2.0" href="../feed/index.html">
+    <link rel="alternate" type="application/atom+xml" title="苏的小站 Atom 1.0" href="../feed/atom/index.html">
+    <script>(function(){try{var e=document.documentElement,m=localStorage.getItem('themeMode')||'auto';var d=m==='dark'||(m==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);e.classList.add(d?'dark-mode':'light-mode');e.setAttribute('data-theme-mode',m);}catch(err){}})();</script>
+    <title>重构博客 - 苏的小站</title>
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="description" content="注：本人博客最开始是通过wordpress和my sql数据库搭建的网站，具体可以看看我的备份网站，就是用的wordpress,然后大部分是ai写的，想要摆脱其他的东西并让自己能随心所欲的更改，因为直接ai的太不靠谱了，从源码开始自己弄，因为确实工作量很大，所以有些部分还是ai帮忙调整的，但大部分我…">
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://suyihang15.com/%E9%87%8D%E6%9E%84%E5%8D%9A%E5%AE%A2/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="苏的小站">
+    <meta property="og:title" content="重构博客">
+    <meta property="og:description" content="注：本人博客最开始是通过wordpress和my sql数据库搭建的网站，具体可以看看我的备份网站，就是用的wordpress,然后大部分是ai写的，想要摆脱其他的东西并让自己能随心所欲的更改，因为直接ai的太不靠谱了，从源码开始自己弄，因为确实工作量很大，所以有些部分还是ai帮忙调整的，但大部分我…">
+    <meta property="og:url" content="https://suyihang15.com/%E9%87%8D%E6%9E%84%E5%8D%9A%E5%AE%A2/">
+        <meta property="og:image" content="/wp-content/uploads/2026/11/2026-11-08-14-32-55-660.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="重构博客">
+    <meta name="twitter:description" content="注：本人博客最开始是通过wordpress和my sql数据库搭建的网站，具体可以看看我的备份网站，就是用的wordpress,然后大部分是ai写的，想要摆脱其他的东西并让自己能随心所欲的更改，因为直接ai的太不靠谱了，从源码开始自己弄，因为确实工作量很大，所以有些部分还是ai帮忙调整的，但大部分我…">
+    <meta name="twitter:image" content="/wp-content/uploads/2026/11/2026-11-08-14-32-55-660.jpg">
+            <link rel="icon" href="../assets/site-icon.png">
+    <link rel="apple-touch-icon" href="../assets/site-icon.png">
+            <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"Article","headline":"重构博客","description":"注：本人博客最开始是通过wordpress和my sql数据库搭建的网站，具体可以看看我的备份网站，就是用的wordpress,然后大部分是ai写的，想要摆脱其他的东西并让自己能随心所欲的更改，因为直接ai的太不靠谱了，从源码开始自己弄，因为确实工作量很大，所以有些部分还是ai帮忙调整的，但大部分我…","datePublished":"2026-11-10T22:32:00+08:00","dateModified":"2026-11-12T23:17:28+08:00","author":{"@type":"Person","name":"suyihang15"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://suyihang15.com/%E9%87%8D%E6%9E%84%E5%8D%9A%E5%AE%A2/"},"image":"/wp-content/uploads/2026/11/2026-11-08-14-32-55-660.jpg"}]</script>
+    <link rel="stylesheet" href="../assets/site.css%3Fv=1794652959.css">
+        <link rel="stylesheet" href="../assets/site-redesign.css%3Fv=1796299871.css">
+        <style id="syh-theme-inline-css">:root{--bg-image:url("../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
+    </head>
+<body class="single single-post postid-1635">
+<a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
+<div class="reading-progress-bar"></div>
+<div class="site-wrapper">
+
+    <aside class="site-sidebar" id="site-sidebar" aria-label="站点侧边栏">
+        <div class="sidebar-inner">
+
+            <div class="sidebar-identity">
+                <a href="../index.html" class="sidebar-avatar" rel="home">
+                                        <img src="../wp-content/uploads/2026/04/cropped-cropped-cropped-b_79da42ff80ecdb897448123e1d3a218f.jpg" alt="苏的小站" loading="eager" decoding="async">
+                                    </a>
+
+                <div class="sidebar-brand">
+                    <p class="site-title"><a href="../index.html" rel="home">苏的小站</a></p>
+                                        <p class="sidebar-slogan">成功只有一个——按照自己的方式，去度过人生</p>
+                                    </div>
+
+                                <p class="sidebar-bio">互帮互助，万物互联</p>
+                            </div>
+
+            <nav class="site-nav" id="site-nav" aria-label="主要导航">
+                <button class="mobile-menu-close" aria-label="关闭菜单">×</button>
+                <div class="mobile-nav-search"><form role="search" method="get" class="search-form" action="../index.html"><label><span class="screen-reader-text">搜索：</span><input type="search" class="search-field" placeholder="搜索文章..." value="" name="s" /></label><button type="submit" class="search-submit">搜索</button></form></div>
+                                                    <ul class="menu-items"><li class="menu-item menu-item-type-custom"><a href="../index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">首页</span></a></li><li class="menu-item menu-item-type-page"><a href="../名句小故事/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">名句小故事投稿</span></a></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../category/dev/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">编程开发</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 编程开发"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../category/dev/python教程/index.html">Python 教程</a></li><li class="menu-item menu-item-type-category"><a href="../category/dev/website/index.html">网站建设</a></li></ul></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../category/ops/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">运维与网络</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 运维与网络"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../category/ops/服务器知识/index.html">服务器知识</a></li><li class="menu-item menu-item-type-category"><a href="../category/ops/开源项目/index.html">自建服务</a></li><li class="menu-item menu-item-type-category"><a href="../category/ops/security/index.html">网络安全</a></li></ul></li><li class="menu-item menu-item-type-category menu-item-has-children"><a href="../category/digital/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">数码硬件</span><span class="submenu-toggle" role="button" tabindex="0" aria-expanded="false" aria-label="展开/收起 数码硬件"><svg class="submenu-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></span></a><ul class="sub-menu"><li class="menu-item menu-item-type-category"><a href="../category/digital/电脑知识/index.html">电脑知识</a></li><li class="menu-item menu-item-type-category"><a href="../category/digital/手机知识/index.html">手机知识</a></li><li class="menu-item menu-item-type-category"><a href="../category/digital/hardware/index.html">硬件与NAS</a></li></ul></li><li class="menu-item menu-item-type-category"><a href="../category/ai/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">AI</span></a></li><li class="menu-item menu-item-type-category"><a href="../category/游戏/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">游戏</span></a></li><li class="menu-item menu-item-type-category"><a href="../category/日记/index.html"><span class="menu-icon" aria-hidden="true"></span><span class="menu-text">日记</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--archive menu-item--group-start"><a href="../archive/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4" rx="1.2"/><path d="M5 8v10.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V8"/><path d="M10 12h4"/></svg></span><span class="menu-text">归档</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--stats"><a href="../stats/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20v-7"/><path d="M10 20V5"/><path d="M16 20v-4"/><path d="M22 20H2"/></svg></span><span class="menu-text">统计</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--guestbook"><a href="../guestbook/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 14.5a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V5.5A2.5 2.5 0 0 1 6.5 3h12A2.5 2.5 0 0 1 21 5.5z"/><path d="M8 8.5h8"/><path d="M8 12h5"/></svg></span><span class="menu-text">留言板</span></a></li><li class="menu-item menu-item-type-page menu-item--utility menu-item--links"><a href="../友链/index.html"><span class="menu-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.5 13.5a4.5 4.5 0 0 0 6.36 0l2.5-2.5a4.5 4.5 0 0 0-6.36-6.36l-1.2 1.2"/><path d="M13.5 10.5a4.5 4.5 0 0 0-6.36 0l-2.5 2.5a4.5 4.5 0 0 0 6.36 6.36l1.2-1.2"/></svg></span><span class="menu-text">友链</span></a></li></ul>                                <div class="mobile-nav-tools"><div class="site-social site-social-mobile"><a class="social-item social-rss" href="../feed/index.html" target="_blank" rel="noopener noreferrer" aria-label="RSS 订阅" title="RSS 订阅"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4z"/><path d="M4 10a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3z"/><circle cx="5" cy="19" r="2"/></svg></a><button type="button" class="social-item social-qq" data-social="qq" data-image="/wp-content/uploads/2026/10/ba722f2a1cdbb62c4be3ea8640b25543.jpg" data-caption="扫码添加 QQ" aria-haspopup="dialog" aria-expanded="false" aria-label="QQ 二维码" title="QQ 二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673"/></svg></button><button type="button" class="social-item social-wechat" data-social="wechat" data-image="/wp-content/uploads/2026/10/6911fad270c8906604a2f95076c648d4.jpg" data-caption="扫码添加微信" aria-haspopup="dialog" aria-expanded="false" aria-label="微信二维码" title="微信二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></button><a class="social-item social-bilibili" href="https://space.bilibili.com/3494358462499809?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" aria-label="B 站主页" title="B 站主页"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg></a><a class="social-item social-github" href="https://github.com/suyihang15" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div></div>
+            </nav>
+
+            <div class="sidebar-stats" aria-label="站点统计">
+                <dl class="sidebar-stats-list">
+                    <div class="sidebar-stat"><dt>文章</dt><dd>176</dd></div>
+                    <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
+                    <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>56</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,308</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>259&thinsp;天</dd></div>
+                </dl>
+            </div>
+
+            <div class="sidebar-tools">
+                <form role="search" method="get" class="search-form" action="../index.html"><label><span class="screen-reader-text">搜索：</span><input type="search" class="search-field" placeholder="搜索文章..." value="" name="s" /></label><button type="submit" class="search-submit">搜索</button></form>                <div class="sidebar-tools-row">
+                    <div class="site-social site-social-desktop"><a class="social-item social-rss" href="../feed/index.html" target="_blank" rel="noopener noreferrer" aria-label="RSS 订阅" title="RSS 订阅"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4z"/><path d="M4 10a10 10 0 0 1 10 10h-3a7 7 0 0 0-7-7v-3z"/><circle cx="5" cy="19" r="2"/></svg></a><button type="button" class="social-item social-qq" data-social="qq" data-image="/wp-content/uploads/2026/10/ba722f2a1cdbb62c4be3ea8640b25543.jpg" data-caption="扫码添加 QQ" aria-haspopup="dialog" aria-expanded="false" aria-label="QQ 二维码" title="QQ 二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673"/></svg></button><button type="button" class="social-item social-wechat" data-social="wechat" data-image="/wp-content/uploads/2026/10/6911fad270c8906604a2f95076c648d4.jpg" data-caption="扫码添加微信" aria-haspopup="dialog" aria-expanded="false" aria-label="微信二维码" title="微信二维码"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></button><a class="social-item social-bilibili" href="https://space.bilibili.com/3494358462499809?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" aria-label="B 站主页" title="B 站主页"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg></a><a class="social-item social-github" href="https://github.com/suyihang15" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>                    <button type="button" class="theme-toggle" aria-label="切换深色模式" aria-pressed="false" title="切换深色模式"><svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <div class="site-content">
+
+        <div class="site-mobile-bar">
+            <a href="../index.html" class="mobile-bar-avatar" rel="home">
+                                <img src="../wp-content/uploads/2026/04/cropped-cropped-cropped-b_79da42ff80ecdb897448123e1d3a218f.jpg" alt="苏的小站" decoding="async">
+                            </a>
+            <p class="site-title"><a href="../index.html" rel="home">苏的小站</a></p>
+            <div class="mobile-bar-actions">
+                <button type="button" class="theme-toggle theme-toggle--mobile" aria-label="切换深色模式" aria-pressed="false" title="切换深色模式"><svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>                <button class="mobile-menu-toggle" aria-label="菜单" aria-controls="site-nav" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+    <main class="site-main" id="content">
+    <div class="content-with-sidebar">
+        <div class="content-area">
+            <nav class="breadcrumbs" aria-label="面包屑导航">
+                <a href="../index.html" class="breadcrumb-home">首页</a>
+                <span class="breadcrumb-sep">/</span>
+                <a href="../category/dev/website/index.html">网站建设</a><span class="breadcrumb-sep">/</span>                <span class="breadcrumb-current">重构博客</span>
+            </nav>
+            <article id="post-1635" class="post single-post">
+                <header>
+                    <h1 class="entry-title">重构博客</h1>
+                    <div class="entry-meta">
+                                                <span class="meta-date">2026年11月10日</span>
+                        <span class="meta-sep">·</span>
+                        <span class="meta-author">suyihang15</span>
+                        <span class="meta-sep">·</span>
+                        <span class="meta-comments">7 条评论</span>
+                                                <span class="meta-sep">·</span>
+                        <span class="meta-views">34 次浏览</span>
+                                                                                                <span class="meta-sep">·</span>
+                        <span class="meta-updated" title="最后更新于 2026-11-12 23:17">更新于 2026-11-12</span>
+                                            </div>
+                    <div class="entry-meta-extra">
+                        <span>约 5875 字</span>
+                        <span>·</span>
+                        <span>预计阅读 20 分钟</span>
+                                                <span>·</span>
+                        <span class="meta-categories-inline">
+                            <a href="../category/dev/website/index.html">网站建设</a>                        </span>
+                                            </div>
+                </header>
+
+                <div class="font-size-controls">
+                    <button class="font-size-btn font-size-decrease" aria-label="减小字号">A-</button>
+                    <button class="font-size-btn font-size-reset" aria-label="重置字号">A</button>
+                    <button class="font-size-btn font-size-increase" aria-label="增大字号">A+</button>
+                </div>
+                <div class="entry-content"><div class="toc-container" id="toc-container"><div class="toc-header"><span class="toc-title">文章目录</span><button class="toc-toggle" aria-label="展开/收起目录" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button></div><nav class="toc-list"><a href="index.html#heading-0" class="toc-item toc-level-2" style="padding-left:12px">功能特性</a><a href="index.html#heading-1" class="toc-item toc-level-2" style="padding-left:12px">环境要求</a><a href="index.html#heading-2" class="toc-item toc-level-2" style="padding-left:12px">快速部署</a><a href="index.html#heading-3" class="toc-item toc-level-3" style="padding-left:28px">方式一：宝塔面板（最省事）</a><a href="index.html#heading-4" class="toc-item toc-level-3" style="padding-left:28px">方式二：一条命令（命令行）</a><a href="index.html#heading-5" class="toc-item toc-level-3" style="padding-left:28px">方式三：手动（通用服务器）</a><a href="index.html#heading-6" class="toc-item toc-level-2" style="padding-left:12px">Nginx 配置</a><a href="index.html#heading-7" class="toc-item toc-level-2" style="padding-left:12px">Apache 配置</a><a href="index.html#heading-8" class="toc-item toc-level-2" style="padding-left:12px">后台</a><a href="index.html#heading-9" class="toc-item toc-level-2" style="padding-left:12px">自定义</a><a href="index.html#heading-10" class="toc-item toc-level-2" style="padding-left:12px">目录结构与文件说明</a><a href="index.html#heading-11" class="toc-item toc-level-3" style="padding-left:28px">后端 src/ 各文件</a><a href="index.html#heading-12" class="toc-item toc-level-3" style="padding-left:28px">前端 templates/ 各文件</a><a href="index.html#heading-13" class="toc-item toc-level-2" style="padding-left:12px">备份与恢复</a><a href="index.html#heading-14" class="toc-item toc-level-2" style="padding-left:12px">效果展示</a><a href="index.html#heading-15" class="toc-item toc-level-2" style="padding-left:12px">许可</a></nav></div><div>注：本人博客最开始是通过wordpress和my sql数据库搭建的网站，具体可以看看我的备份网站，就是用的wordpress,然后大部分是ai写的，想要摆脱其他的东西并让自己能随心所欲的更改，因为直接ai的太不靠谱了，从源码开始自己弄，因为确实工作量很大，所以有些部分还是ai帮忙调整的，但大部分我自己都大致看了一遍也开源了，欢迎各位大佬查看，用的MIT协议，随便玩（还有就是别把ai生成的代码直接推生产环境，不然你会后悔的，这是血的教训）</div><div>项目地址：https://github.com/suyihang15/syhcms-blog</div><div><br></div><div><div class="markdown-heading" dir="auto"><h1 tabindex="-1" class="heading-element" dir="auto">介绍</h1><a id="user-content-syhcms" class="anchor" aria-label="Permalink: syhcms" href="https://github.com/suyihang15/syhcms-blog#syhcms"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto">一个轻量的个人博客程序：PHP + SQLite，不需要 Composer，也不需要单独的数据库服务。上传、安装、写文章，就这三步。</p>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-0">功能特性</h2><a id="user-content-功能特性" class="anchor" aria-label="Permalink: 功能特性" href="https://github.com/suyihang15/syhcms-blog#功能特性"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto"><strong>开箱即用的前台主题</strong></p>
+<ul dir="auto"><li>响应式布局，手机 / 平板 / 桌面自适应</li><li>亮色 / 暗色模式，一键切换并记住偏好</li><li>文章自动生成目录（TOC），代码块带语法高亮与「复制」按钮</li><li>图片灯箱浏览、懒加载</li><li>文章页：上一篇 / 下一篇、相关文章、分类、标签</li><li>站内搜索、分类 / 标签 / 作者 / 日期归档</li></ul>
+<p dir="auto"><strong>内容与页面</strong></p>
+<ul dir="auto"><li>文章、页面两种内容类型</li><li>分类（支持多级）与标签</li><li>四种内置页面模板：友链页、留言板、归档页、统计页</li></ul>
+<p dir="auto"><strong>评论与互动</strong></p>
+<ul dir="auto"><li>嵌套回复</li><li>垃圾防护：蜜罐字段 + 频率限制 + 重复内容拦截</li><li>默认人工审核，可信邮箱可自动放行</li><li>新评论 / 回复 / 审核通过 邮件通知（SMTP）</li></ul>
+<p dir="auto"><strong>访问统计</strong></p>
+<ul dir="auto"><li>文章浏览量</li><li>访问来源自动分类：直接访问 / 搜索引擎 / 社交平台 / 外链</li><li>30 天趋势、热门文章、分类热度（统计页可视化）</li></ul>
+<p dir="auto"><strong>后台管理</strong></p>
+<ul dir="auto"><li>仪表盘：文章、评论、媒体、友链、浏览量总览</li><li>文章 / 页面 / 分类 / 标签 / 评论 / 媒体库 / 菜单 / 友链 / 用户 全后台管理</li><li>多角色：管理员、编辑、作者、订阅者</li><li>媒体库：图片（jpg / png / gif / webp / avif）、PDF、ZIP、文本上传</li></ul>
+<p dir="auto"><strong>外观与个性化</strong></p>
+<ul dir="auto"><li>主题色、背景色、文字色在线调色</li><li>Logo、favicon、首页封面、横幅文字</li><li>自定义 CSS（附加在主题样式之后）</li><li>社交链接（QQ / 微信二维码、B 站、GitHub）</li><li>打赏二维码、备案号（ICP / 公安）</li></ul>
+<p dir="auto"><strong>SEO 与订阅</strong></p>
+<ul dir="auto"><li>自动生成 <code>sitemap.xml</code>、<code>robots.txt</code></li><li>RSS / Atom 订阅（文章 + 评论）</li><li>canonical、Open Graph 标签</li><li>favicon 301 重定向</li></ul>
+<p dir="auto"><strong>运维友好</strong></p>
+<ul dir="auto"><li>数据全部存于单个 SQLite 文件，备份即复制一个文件</li><li>无第三方依赖、无 Composer、无数据库服务</li><li>内置命令行安装脚本，自动检查 PHP 版本与扩展</li></ul>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-1">环境要求</h2><a id="user-content-环境要求" class="anchor" aria-label="Permalink: 环境要求" href="https://github.com/suyihang15/syhcms-blog#环境要求"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<ul dir="auto"><li>PHP 8.1 及以上</li><li>扩展：<code>pdo_sqlite</code>、<code>mbstring</code>、<code>gd</code>、<code>fileinfo</code></li><li>Nginx 或 Apache（Apache 已内置 <code>public/.htaccess</code>）</li><li><code>data/</code> 和 <code>public/wp-content/uploads/</code> 需要可写</li></ul>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-2">快速部署</h2><a id="user-content-快速部署" class="anchor" aria-label="Permalink: 快速部署" href="https://github.com/suyihang15/syhcms-blog#快速部署"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto">三种方式任选其一，推荐「宝塔面板」，全程点点鼠标。</p>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto" id="heading-3">方式一：宝塔面板（最省事）</h3><a id="user-content-方式一宝塔面板最省事" class="anchor" aria-label="Permalink: 方式一：宝塔面板（最省事）" href="https://github.com/suyihang15/syhcms-blog#方式一宝塔面板最省事"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<ol dir="auto"><li>
+<p dir="auto">安装宝塔面板，软件商店装好 <strong>Nginx</strong> 和 <strong>PHP 8.1+</strong>；在「PHP 设置 → 安装扩展」里确认 <code>pdo_sqlite</code>、<code>mbstring</code>、<code>gd</code>、<code>fileinfo</code> 四个扩展已安装（<code>pdo_sqlite</code> 尤其要确认）。</p>
+</li><li>
+<p dir="auto">「网站 → 添加站点」，填域名并创建。</p>
+</li><li>
+<p dir="auto">进入站点目录，上传压缩包并解压。</p>
+</li><li>
+<p dir="auto">「网站 → 设置 → 网站目录」，把 <strong>运行目录</strong> 选为 <code>/public</code>（关键步骤）。</p>
+</li><li>
+<p dir="auto">「网站 → 设置 → 伪静态」，粘贴：</p>
+<div class="highlight highlight-source-nginx notranslate position-relative overflow-auto" dir="auto"><pre><span class="pl-c1">location</span> / <span class="pl-c1">{</span>
+    <span class="pl-c1">try_files</span> <span class="pl-v">$uri</span> <span class="pl-v">$uri</span>/ /<span class="pl-c1">index</span>.php?<span class="pl-v">$query_string</span><span class="pl-c1">;</span>
+<span class="pl-c1">}</span></pre><div></div></div>
+</li><li>
+<p dir="auto">给 <code>data/</code> 和 <code>public/wp-content/uploads/</code> 写权限（文件管理器里右键目录 → 权限 → 勾选写入，或命令行 <code>chmod 775</code>）。</p>
+</li><li>
+<p dir="auto">浏览器打开 <code>http://你的域名/install.php</code>，填写站点信息，完成安装。</p>
+</li><li>
+<p dir="auto">删除 <code>public/install.php</code>，然后访问 <code>http://你的域名/admin/</code> 登录。</p>
+</li></ol>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto" id="heading-4">方式二：一条命令（命令行）</h3><a id="user-content-方式二一条命令命令行" class="anchor" aria-label="Permalink: 方式二：一条命令（命令行）" href="https://github.com/suyihang15/syhcms-blog#方式二一条命令命令行"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto">上传解压后，在站点目录执行：</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto"><pre>bash deploy/install.sh \
+  --site-url=https://example.com \
+  --site-name=我的博客 \
+  --admin-user=admin \
+  --admin-pass=你的密码</pre><div></div></div>
+<p dir="auto">脚本会自动检查 PHP 版本与扩展、创建目录并设置权限。装完后再按下方「Nginx 配置」把 root 指向 <code>public/</code> 即可。</p>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto" id="heading-5">方式三：手动（通用服务器）</h3><a id="user-content-方式三手动通用服务器" class="anchor" aria-label="Permalink: 方式三：手动（通用服务器）" href="https://github.com/suyihang15/syhcms-blog#方式三手动通用服务器"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto">把站点根目录指向 <code>public/</code>，浏览器访问 <code>/install.php</code> 按提示安装。Nginx 见下方；Apache 无需额外配置，程序已自带 <code>public/.htaccess</code>，只要确保开启 <code>mod_rewrite</code>。</p>
+<blockquote>
+<p dir="auto">无论哪种方式，安装都会创建 <code>data/site.sqlite</code>，写入两篇示例文章、关于 / 友链 / 留言板三个页面和一组导航菜单。默认管理员 <code>admin</code> / <code>password</code>，登录后请立刻在「用户」里改掉。</p>
+</blockquote>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-6">Nginx 配置</h2><a id="user-content-nginx-配置" class="anchor" aria-label="Permalink: Nginx 配置" href="https://github.com/suyihang15/syhcms-blog#nginx-配置"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto"><code>deploy/nginx.conf.example</code> 是完整示例，核心只有两行：</p>
+<div class="highlight highlight-source-nginx notranslate position-relative overflow-auto" dir="auto"><pre><span class="pl-c1">root</span> /www/wwwroot/example.com/public<span class="pl-c1">;</span>   # 指向 public/，不是程序根目录
+
+<span class="pl-c1">location</span> / <span class="pl-c1">{</span>
+    <span class="pl-c1">try_files</span> <span class="pl-v">$uri</span> <span class="pl-v">$uri</span>/ /<span class="pl-c1">index</span>.php?<span class="pl-v">$query_string</span><span class="pl-c1">;</span>
+<span class="pl-c1">}</span></pre><div></div></div>
+<p dir="auto"><code>fastcgi_pass</code> 地址按你的环境改：</p>
+<table>
+<thead>
+<tr>
+<th>环境</th>
+<th>fastcgi_pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>宝塔面板</td>
+<td><code>unix:/tmp/php-cgi-81.sock</code>（版本号换成你的）</td>
+</tr>
+<tr>
+<td>Debian / Ubuntu</td>
+<td><code>unix:/run/php/php8.1-fpm.sock</code></td>
+</tr>
+<tr>
+<td>通用</td>
+<td><code>127.0.0.1:9000</code></td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-7">Apache 配置</h2><a id="user-content-apache-配置" class="anchor" aria-label="Permalink: Apache 配置" href="https://github.com/suyihang15/syhcms-blog#apache-配置"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto">无需手动写伪静态。确认启用 <code>mod_rewrite</code> 后，把 <code>DocumentRoot</code> 指向 <code>public/</code> 即可，<code>public/.htaccess</code> 已包含规则。若你的环境禁用了 <code>.htaccess</code>，把下面规则写进虚拟主机：</p>
+<div class="highlight highlight-source-apacheconf notranslate position-relative overflow-auto" dir="auto"><pre>&lt;<span class="pl-e">IfModule</span> <span class="pl-s">mod_rewrite.c</span>&gt;
+    <span class="pl-k">RewriteEngine</span> <span class="pl-e">On</span>
+    <span class="pl-k">RewriteCond</span> <span class="pl-sr">%{REQUEST_FILENAME}</span> <span class="pl-s">-f</span> [OR]
+    <span class="pl-k">RewriteCond</span> <span class="pl-sr">%{REQUEST_FILENAME}</span> <span class="pl-s">-d</span>
+    <span class="pl-k">RewriteRule</span> <span class="pl-sr">^</span> <span class="pl-s">-</span> [L]
+    <span class="pl-k">RewriteRule</span> <span class="pl-sr">^</span> <span class="pl-s">index.php</span> [L]
+&lt;/<span class="pl-e">IfModule</span>&gt;</pre><div></div></div>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-8">后台</h2><a id="user-content-后台" class="anchor" aria-label="Permalink: 后台" href="https://github.com/suyihang15/syhcms-blog#后台"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<ul dir="auto"><li>地址：<code>/admin/</code></li><li>首次登录：<code>admin</code> / <code>password</code></li><li>设置：站点名称、描述、地址、时区、每页文章数、备案号、SMTP 邮件通知</li><li>外观：主题色、背景色、文字色、Logo、favicon、首页封面、横幅文字、自定义 CSS</li><li>内容：文章、页面、分类、标签、评论、媒体库、菜单、友链、用户</li></ul>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-9">自定义</h2><a id="user-content-自定义" class="anchor" aria-label="Permalink: 自定义" href="https://github.com/suyihang15/syhcms-blog#自定义"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto">大部分调整不需要改代码：</p>
+<ol dir="auto"><li>
+<p dir="auto"><strong>配色</strong>：后台「外观」里直接选颜色；也可以写自定义 CSS，例如：</p>
+<div class="highlight highlight-source-css notranslate position-relative overflow-auto" dir="auto"><pre><span class="pl-kos">:</span><span class="pl-c1">root</span> <span class="pl-kos">{</span>
+    <span class="pl-c1">--primary</span><span class="pl-kos">:</span> <span class="pl-pds"><span class="pl-kos">#</span>0a84ff</span><span class="pl-kos">;</span>
+    <span class="pl-c1">--bg</span><span class="pl-kos">:</span> <span class="pl-pds"><span class="pl-kos">#</span>f7f7f8</span><span class="pl-kos">;</span>
+    <span class="pl-c1">--text</span><span class="pl-kos">:</span> <span class="pl-pds"><span class="pl-kos">#</span>1d1d1f</span><span class="pl-kos">;</span>
+<span class="pl-kos">}</span></pre><div></div></div>
+</li><li>
+<p dir="auto"><strong>首页</strong>：外观页可以换封面图和横幅文字；不填封面时使用 <code>public/assets/home.jpg</code>。</p>
+</li><li>
+<p dir="auto"><strong>页面模板</strong>：新建页面时可选模板 —— <code>page-links.php</code> 是友链页，<code>page-guestbook.php</code> 是留言板，<code>page-archive.php</code> 是归档页，<code>page-stats.php</code> 是统计页。</p>
+</li><li>
+<p dir="auto"><strong>导航</strong>：后台「菜单」里增删，支持把页面挂到导航上。</p>
+</li><li>
+<p dir="auto"><strong>友链</strong>：后台「友链」维护分组、名称、地址和头像；页脚会自动展示。</p>
+</li><li>
+<p dir="auto"><strong>评论</strong>：默认需要审核；可在「设置 - 评论」里调整，邮件提醒在「设置 - 邮件通知」里配置。</p>
+</li></ol>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-10">目录结构与文件说明</h2><a id="user-content-目录结构与文件说明" class="anchor" aria-label="Permalink: 目录结构与文件说明" href="https://github.com/suyihang15/syhcms-blog#目录结构与文件说明"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto"><pre class="notranslate"><code>syhcms/
+├── config.php              全局配置：数据库、上传、会话、缓存、时区、调试
+├── deploy/
+│   ├── install.sh          命令行一键安装脚本（自动检查环境、建目录、装数据）
+│   └── nginx.conf.example  Nginx 站点配置示例
+├── data/                   SQLite 数据库、会话、缓存、备份（不对外，需可写）
+├── public/                 Web 根目录（站点 DocumentRoot 指向这里）
+│   ├── index.php           入口文件：加载引导并运行应用
+│   ├── install.php         安装向导（浏览器 / 命令行共用，装完删掉）
+│   ├── router.php          PHP 内置服务器路由（php -S 本地调试用）
+│   ├── .htaccess           Apache 伪静态规则
+│   ├── assets/             主题 CSS / JS 和默认封面
+│   └── wp-content/uploads/ 后台上传的媒体文件（需可写）
+├── src/                    后端核心代码
+└── templates/              前端模板
+</code></pre><div></div></div>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto" id="heading-11">后端 <code>src/</code> 各文件</h3><a id="user-content-后端-src-各文件" class="anchor" aria-label="Permalink: 后端 src/ 各文件" href="https://github.com/suyihang15/syhcms-blog#后端-src-各文件"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bootstrap.php</code></td>
+<td>引导：定义常量、加载依赖、时区、错误处理、会话初始化、建目录</td>
+</tr>
+<tr>
+<td><code>App.php</code></td>
+<td>前端控制器：路由分发（API / 后台 / 评论 / 前台）、安全响应头</td>
+</tr>
+<tr>
+<td><code>Frontend.php</code></td>
+<td>前台逻辑：首页、文章、页面、归档、搜索、RSS、站点地图、评论提交</td>
+</tr>
+<tr>
+<td><code>Admin.php</code></td>
+<td>后台逻辑：登录、仪表盘、文章 / 页面 / 分类 / 标签 / 评论 / 媒体 / 菜单 / 友链 / 用户 / 设置 / 外观 / 源码编辑</td>
+</tr>
+<tr>
+<td><code>Auth.php</code></td>
+<td>认证与会话：登录 / 登出、角色权限、CSRF、密码哈希（兼容 WordPress 旧哈希）</td>
+</tr>
+<tr>
+<td><code>Database.php</code></td>
+<td>SQLite 封装：PDO 连接、建表迁移、增删改查辅助方法</td>
+</tr>
+<tr>
+<td><code>Mailer.php</code></td>
+<td>极简 SMTP 客户端：评论 / 回复 / 审核通过邮件通知</td>
+</tr>
+<tr>
+<td><code>CodeEditor.php</code></td>
+<td>后台源码编辑器：目录白名单、语法检查、自动备份、原子写入</td>
+</tr>
+<tr>
+<td><code>helpers.php</code></td>
+<td>全局辅助函数：HTML 转义、URL 生成、短代码解析、目录生成、统计、菜单、分页等</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto" id="heading-12">前端 <code>templates/</code> 各文件</h3><a id="user-content-前端-templates-各文件" class="anchor" aria-label="Permalink: 前端 templates/ 各文件" href="https://github.com/suyihang15/syhcms-blog#前端-templates-各文件"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto">前台（<code>templates/</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>header.php</code> / <code>footer.php</code></td>
+<td>页面布局的头部与底部（含导航、友链、备案、脚本加载）</td>
+</tr>
+<tr>
+<td><code>home.php</code></td>
+<td>首页文章列表</td>
+</tr>
+<tr>
+<td><code>single.php</code></td>
+<td>单篇文章页（含上一篇 / 下一篇、相关文章、评论）</td>
+</tr>
+<tr>
+<td><code>page.php</code></td>
+<td>普通页面</td>
+</tr>
+<tr>
+<td><code>page-links.php</code></td>
+<td>友链页面模板</td>
+</tr>
+<tr>
+<td><code>page-guestbook.php</code></td>
+<td>留言板页面模板</td>
+</tr>
+<tr>
+<td><code>page-archive.php</code></td>
+<td>归档页面模板</td>
+</tr>
+<tr>
+<td><code>page-stats.php</code></td>
+<td>访问统计页面模板</td>
+</tr>
+<tr>
+<td><code>archive.php</code></td>
+<td>分类 / 标签 / 作者 / 日期归档列表</td>
+</tr>
+<tr>
+<td><code>search.php</code></td>
+<td>搜索结果页</td>
+</tr>
+<tr>
+<td><code>comments.php</code></td>
+<td>评论列表与评论表单</td>
+</tr>
+<tr>
+<td><code>404.php</code></td>
+<td>404 页面</td>
+</tr>
+<tr>
+<td><code>partials/post-card.php</code></td>
+<td>文章卡片（列表页复用）</td>
+</tr>
+</tbody>
+</table>
+<p dir="auto">后台（<code>templates/admin/</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>header.php</code> / <code>footer.php</code> / <code>menu.php</code></td>
+<td>后台布局：头部、底部、侧边导航</td>
+</tr>
+<tr>
+<td><code>login.php</code></td>
+<td>登录页</td>
+</tr>
+<tr>
+<td><code>dashboard.php</code></td>
+<td>仪表盘</td>
+</tr>
+<tr>
+<td><code>posts.php</code></td>
+<td>文章 / 页面列表（共用）</td>
+</tr>
+<tr>
+<td><code>post-edit.php</code></td>
+<td>文章 / 页面编辑器</td>
+</tr>
+<tr>
+<td><code>comments.php</code></td>
+<td>评论管理</td>
+</tr>
+<tr>
+<td><code>media.php</code></td>
+<td>媒体库</td>
+</tr>
+<tr>
+<td><code>terms.php</code></td>
+<td>分类 / 标签管理</td>
+</tr>
+<tr>
+<td><code>links.php</code></td>
+<td>友链管理</td>
+</tr>
+<tr>
+<td><code>users.php</code></td>
+<td>用户管理</td>
+</tr>
+<tr>
+<td><code>profile.php</code></td>
+<td>个人资料</td>
+</tr>
+<tr>
+<td><code>settings.php</code></td>
+<td>站点设置</td>
+</tr>
+<tr>
+<td><code>appearance.php</code></td>
+<td>外观设置</td>
+</tr>
+<tr>
+<td><code>code.php</code></td>
+<td>源码编辑器</td>
+</tr>
+<tr>
+<td><code>not-found.php</code></td>
+<td>后台 404</td>
+</tr>
+</tbody>
+</table>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-13">备份与恢复</h2><a id="user-content-备份与恢复" class="anchor" aria-label="Permalink: 备份与恢复" href="https://github.com/suyihang15/syhcms-blog#备份与恢复"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto">需要备份的东西只有两样：</p>
+<ul dir="auto"><li><code>data/site.sqlite</code>（以及可能存在的 <code>site.sqlite-wal</code>、<code>site.sqlite-shm</code>）</li><li><code>public/wp-content/uploads/</code></li></ul>
+<p dir="auto">恢复时把文件放回原位，确认目录权限可写即可。换域名后记得在后台把「站点地址」改掉。</p>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-14">效果展示</h2><a id="user-content-效果展示" class="anchor" aria-label="Permalink: 效果展示" href="https://github.com/suyihang15/syhcms-blog#效果展示"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto">本人博客网站（前端）<br><a href="https://suyihang15.com/" rel="nofollow">https://suyihang15.com/</a></p><p dir="auto"><img data-lightbox="post-image" src="../wp-content/uploads/2026/11/2026-11-08-14-32-55.png" alt=""><br><br>
+后台（后端）<br><img data-lightbox="post-image" src="../wp-content/uploads/2026/11/2026-11-10-22-23-11.png" alt=""></p>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto" id="heading-15">许可</h2><a id="user-content-许可" class="anchor" aria-label="Permalink: 许可" href="https://github.com/suyihang15/syhcms-blog#许可"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"></svg></a></div>
+<p dir="auto">MIT License，作者 suyihang15。详见 <code>LICENSE</code>。</p><br></div><div><br></div><div><br></div></div>
+
+                
+                <div class="share-buttons">
+                    <span class="share-label">分享：</span>
+                    <a href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fsuyihang15.com%2F%25E9%2587%258D%25E6%259E%2584%25E5%258D%259A%25E5%25AE%25A2%2F&amp;title=%E9%87%8D%E6%9E%84%E5%8D%9A%E5%AE%A2" target="_blank" rel="noopener" class="share-btn share-qq" title="分享到QQ">QQ</a>
+                    <a href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fsuyihang15.com%2F%25E9%2587%258D%25E6%259E%2584%25E5%258D%259A%25E5%25AE%25A2%2F&amp;title=%E9%87%8D%E6%9E%84%E5%8D%9A%E5%AE%A2" target="_blank" rel="noopener" class="share-btn share-weibo" title="分享到微博">微博</a>
+                    <a href="https://t.me/share/url?url=https%3A%2F%2Fsuyihang15.com%2F%25E9%2587%258D%25E6%259E%2584%25E5%258D%259A%25E5%25AE%25A2%2F&text=%E9%87%8D%E6%9E%84%E5%8D%9A%E5%AE%A2" target="_blank" rel="noopener" class="share-btn share-telegram" title="分享到Telegram">TG</a>
+                    <button class="share-btn share-copy" data-url="https://suyihang15.com/%E9%87%8D%E6%9E%84%E5%8D%9A%E5%AE%A2/" title="复制链接">链接</button>
+                </div>
+
+                                <div class="related-posts">
+                    <h3 class="related-posts-title">相关文章</h3>
+                    <div class="related-posts-grid">
+                                                <article class="related-post-item">
+                                                        <h4 class="related-post-title"><a href="../博客修改/index.html">博客修改</a></h4>
+                            <time class="related-post-date" datetime="2026-10-26T23:21:25+08:00">2026年10月26日</time>
+                        </article>
+                                                <article class="related-post-item">
+                                                        <h4 class="related-post-title"><a href="../做网站的一些心得/index.html">做网站的一些心得</a></h4>
+                            <time class="related-post-date" datetime="2026-09-01T21:04:27+08:00">2026年9月1日</time>
+                        </article>
+                                                <article class="related-post-item">
+                                                        <h4 class="related-post-title"><a href="../网站黄页/index.html">网站黄页</a></h4>
+                            <time class="related-post-date" datetime="2026-07-17T08:00:00+08:00">2026年7月17日</time>
+                        </article>
+                                                <article class="related-post-item">
+                                                        <h4 class="related-post-title"><a href="../如何在自己的网站上添加一个计数器/index.html">如何在自己的网站上添加一个计数器</a></h4>
+                            <time class="related-post-date" datetime="2026-07-10T08:00:00+08:00">2026年7月10日</time>
+                        </article>
+                                            </div>
+                </div>
+                
+                <nav class="post-navigation">
+                                        <a href="../小学历险记/index.html" class="post-nav-prev" title="小学历险记">
+                        <span class="post-nav-label">← 上一篇</span>
+                        <span class="post-nav-title">小学历险记</span>
+                    </a>
+                                                            <a href="../排版调整/index.html" class="post-nav-next" title="排版调整">
+                        <span class="post-nav-label">下一篇 →</span>
+                        <span class="post-nav-title">排版调整</span>
+                    </a>
+                                    </nav>
+            </article>
+
+                            <div id="comments" class="comments-area">
+    
+        <h2 class="comments-title">7 条评论</h2>
+    <ol class="comment-list"><li id="comment-53" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mr.Lee" src="https://gravatar.loli.net/avatar/a469f189a26a149a4f2b9f2887985954?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://leenet.xyz" target="_blank" rel="external nofollow ugc noopener">Mr.Lee</a></div><div class="comment-metadata"><a href="index.html#comment-53"><time datetime="2026-11-11T22:19:03+08:00">2026-11-11 22:19</time></a></div></footer><div class="comment-content">个人感觉和后端沾上边了都和轻量无关了，你至少需要一台服务器，这已经都非常重了<br />
+<br />
+最轻量的肯定是无后端的静态博客，这种直接挂gh pages上就成了，啥服务器都不需要。当然缺点是肯定没评论，啥乱七八糟的信息收集也没有。不过有gh牌评论区可以做为弥补，但操作挺麻烦的。<br />
+<br />
+其次不算特别重，但也算不上轻量的就是serverless云函数，也是不需要服务器，把你后端发人家CDN上就行了。<br />
+<br />
+最重的就是你这种，需要完整服务器才能跑。<br />
+<br />
+---<br />
+<br />
+为什么服务器不好呢？<br />
+<br />
+### 不要服务器速度快<br />
+<br />
+因为服务器上不了CDN，用户的请求在CDN节点被处理，和从CDN节点发到你服务器上再处理，速度是不一样的。<br />
+<br />
+### 自动更新容易<br />
+<br />
+服务器不适合跑ci，各大CDN商是对gh有适配的，自带自动编译部署的ci，你代码写完了，运行下git push，云服务商就自动地编译新版本博客。<br />
+你手动部署的话，不论是宝塔，还是敲命令，都避免不了要打开服务器，执行编译，然后重新运行的命令。<br />
+<br />
+自动部署问题可以通过写带ssh的ci来控制你的服务器完成这个操作，或者给你服务器上加webhook脚本来解决自动更新。但前者编写ci还是有一定门槛的，后者配置成本也高于用CDN商现成的<br />
+<br />
+---<br />
+<br />
+我博客也属于比较重的一档...因为我有洁癖，不希望数据存在外面...然后我CDN不好的问题又加剧了需要把数据发到服务器，速度慢的问题，导致我博客非常卡，非常慢！<br />
+<br />
+---<br />
+<br />
+还有，你的图片404了</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="53" data-author="Mr.Lee" aria-label="回复 Mr.Lee">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-54" class="comment parent comment-by-admin"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><b class="fn">suyihang15</b><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@Mr.Lee</span></span><a href="index.html#comment-54"><time datetime="2026-11-11T23:00:27+08:00">2026-11-11 23:00</time></a></div></footer><div class="comment-content">是，主要是我觉得有一个后端更方便管理，特别针对于小白,因为我想做一个让大部分人都用着舒服的系统，然后有人来帮助我修改，虽然仓库很乱，后续会用git调一下的，然后云服务器的话其实国内的服务器速度还是不错的，就是偶尔是会有卡死的情况，还有就是因为性能的原因，我现在选择是云服务器改好了然后下载到本地编译好一点，图片404也已经解决了，因为博客的代码还处于慢慢修改中，所以也会不可避免的有一些问题吧，希望也大佬能指导，就慢慢调整吧</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="54" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-57" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mr.Lee" src="https://gravatar.loli.net/avatar/a469f189a26a149a4f2b9f2887985954?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://leenet.xyz" target="_blank" rel="external nofollow ugc noopener">Mr.Lee</a></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@suyihang15</span></span><a href="index.html#comment-57"><time datetime="2026-11-13T00:02:04+08:00">2026-11-13 00:02</time></a></div></footer><div class="comment-content">国内再慢的服务器也比国外CDN快...这点确实。补过国内服务器要备案，备案...先不说隐私问题，光流程已经能把我劝退一半了...</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="57" data-author="Mr.Lee" aria-label="回复 Mr.Lee">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-58" class="comment"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@Mr.Lee</span></span><a href="index.html#comment-58"><time datetime="2026-11-13T12:10:47+08:00">2026-11-13 12:10</time></a></div></footer><div class="comment-content">这个确实是，因为国内网站必须备案，当时我是申请了两个月才下来，期间还整改了一次，特别是才下来一个月，还有人打电话询问，过程还是比较繁琐的，不过等到下来以后就好很多了，香港的服务器访问要好一点，国外的有被q的可能，至于像内网传透的方式，我感觉不太稳定，还是有一个自己的公网IP比较好，CDN比较算是走的公共的节点，还是不如独立的节点，所以，我个人觉得还是部署在云服务器上还是不错的，然后再在本地做一个备份就可以了，因为我们确实这么做的，nas上自动备份的话，还是省了我不少事，至于隐私的话，确实，因为是云服务商有风险，不过一般大厂的话，这方面我觉得还是会稍微收敛一点，不是那种野鸡云的话</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="58" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol></li></ol></li></ol></li><li id="comment-71" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="feiqi3" src="https://gravatar.loli.net/avatar/5a798f51b5ada676a60301e6cb950b5d?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://feiqi3.cn" target="_blank" rel="external nofollow ugc noopener">feiqi3</a></div><div class="comment-metadata"><a href="index.html#comment-71"><time datetime="2026-11-25T18:16:33+08:00">2026-11-25 18:16</time></a></div></footer><div class="comment-content">很少看到自己写前&amp;后端的博客了，工作量太大      <br />
+我自己的博客第一版除了文章显示这种基础功能以外什么都没有，还是到了26年下半年靠ai大人神力才做成一个比较现代的博客    <br />
+博主加油( •̀ ω •́ )✧</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="71" data-author="feiqi3" aria-label="回复 feiqi3">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-72" class="comment comment-by-admin"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><b class="fn">suyihang15</b><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@feiqi3</span></span><a href="index.html#comment-72"><time datetime="2026-11-25T18:19:13+08:00">2026-11-25 18:19</time></a></div></footer><div class="comment-content">谢谢，你也一样</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="72" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li><li id="comment-73" class="comment"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@feiqi3</span></span><a href="index.html#comment-73"><time datetime="2026-11-25T18:23:43+08:00">2026-11-25 18:23</time></a></div></footer><div class="comment-content">其实我最开始也是用ai做的，后面自己慢慢改的</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="73" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol></li></ol>    
+            <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
+    <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
+        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform">
+        <input type="hidden" name="_csrf" value="ef4fa4e79c0b43e819dac63fd9b8df1f7b53127ab48f428b03794ea2a26123f7">        <input type="hidden" name="post_id" value="1635">
+        <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
+        <p class="comment-reply-notice" id="comment-reply-notice" hidden>
+            <span>正在回复 <strong id="comment-reply-target"></strong></span>
+            <button type="button" class="comment-reply-cancel" id="comment-reply-cancel">取消回复</button>
+        </p>
+        <p class="comment-form-author">
+            <label for="author">昵称 <span class="required">*</span></label>
+            <input id="author" name="author" type="text" value="" size="30" maxlength="245" autocomplete="name" required>
+        </p>
+        <p class="comment-form-email">
+            <label for="email">邮箱 <span class="required">*</span></label>
+            <input id="email" name="email" type="email" value="" size="30" maxlength="100" autocomplete="email" required>
+        </p>
+        <p class="comment-form-url">
+            <label for="url">网站 <span class="optional">可选</span></label>
+            <input id="url" name="url" type="text" inputmode="url" value="" size="30" maxlength="200" placeholder="https://example.com" autocomplete="url">
+        </p>
+        <p class="comment-form-comment">
+            <label for="comment">评论内容</label>
+            <textarea id="comment" name="comment" cols="45" rows="6" required maxlength="5000"></textarea>
+        </p>
+        <p class="comment-form-honeypot" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;">
+            <label for="comment_hp">请勿填写</label>
+            <input type="text" id="comment_hp" name="comment_hp" tabindex="-1" autocomplete="new-password">
+        </p>
+        <p class="form-submit">
+            <button type="submit" class="submit">提交评论</button>
+        </p>
+    </form>
+    <script>
+    (function () {
+        var form = document.getElementById('commentform');
+        if (!form) return;
+        var parentInput = document.getElementById('comment-parent-id');
+        var textarea = document.getElementById('comment');
+        var title = document.getElementById('reply-title');
+        var notice = document.getElementById('comment-reply-notice');
+        var target = document.getElementById('comment-reply-target');
+        var cancel = document.getElementById('comment-reply-cancel');
+        var defaultTitle = title ? title.textContent : '';
+
+        function setReply(id, author) {
+            if (!parentInput) return;
+            var replying = id && id !== '0';
+            parentInput.value = replying ? id : '0';
+            if (notice) notice.hidden = !replying;
+            if (target) target.textContent = replying ? (author || '') : '';
+            if (title) title.textContent = replying ? '回复 ' + (author || '') + '：' : defaultTitle;
+        }
+
+        document.querySelectorAll('.comment-reply-link').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setReply(btn.getAttribute('data-comment-id'), btn.getAttribute('data-author'));
+                if (textarea) {
+                    // 先聚焦再滚动：手机软键盘弹出会改变可视区域，顺序反了会把表单顶出屏幕
+                    try { textarea.focus({ preventScroll: true }); } catch (e) { textarea.focus(); }
+                }
+                form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        if (cancel) {
+            cancel.addEventListener('click', function () {
+                setReply('0', '');
+                if (textarea) {
+                    try { textarea.focus({ preventScroll: true }); } catch (e) { textarea.focus(); }
+                }
+            });
+        }
+
+        if (title) {
+            title.addEventListener('click', function () {
+                if (parentInput && parentInput.value !== '0') setReply('0', '');
+            });
+        }
+    })();
+    </script>
+    </div>
+                    </div>
+    </div>
+</main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-actions-grid">
+                <div class="footer-actions">
+            <details class="donate-details">
+                <summary>
+                    <span class="donate-summary-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    </span>
+                    <span class="donate-summary-text">打赏支持</span>
+                    <span class="donate-chevron" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                </summary>
+                <div class="donate-box">
+                    <p class="donate-desc">如果你觉得不错，可以打赏作者，谢谢，好人一生平安</p>                    <div class="donate-methods">
+                                                                                <figure class="donate-method">
+                                                                <span class="donate-qr-wrap"><img class="donation-qr" src="../wp-content/uploads/2026/04/73d4848a2772e142157e5deb26b789fe.jpg" alt="微信打赏二维码" loading="lazy" decoding="async" width="150" height="150"></span>
+                                                                <figcaption>
+                                    <span class="donate-badge donate-badge--wechat">微信</span>
+                                    <span class="donate-hint">扫码打赏</span>                                </figcaption>
+                            </figure>
+                                                                                <figure class="donate-method">
+                                                                <span class="donate-qr-wrap"><img class="donation-qr" src="../wp-content/uploads/2026/04/64e9162ef196cdd4ce52c71c827ae72e.jpg" alt="支付宝打赏二维码" loading="lazy" decoding="async" width="150" height="150"></span>
+                                                                <figcaption>
+                                    <span class="donate-badge donate-badge--alipay">支付宝</span>
+                                    <span class="donate-hint">扫码打赏</span>                                </figcaption>
+                            </figure>
+                                            </div>
+                </div>
+            </details>
+        </div>
+        
+                <div class="footer-links-showcase">
+            <h3 class="footer-links-showcase-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                友情链接
+                <span class="footer-links-count">18</span>
+            </h3>
+            <div class="footer-links-groups">
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">组织<span class="footer-links-group-count">8</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" class="footer-link-mini" title="访问 开往">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.travellings.cn/assets/travelling.png" alt="开往" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(25, 60%, 55%), hsl(65, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">开</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">开往</span>
+                        </a>
+                                                                        <a href="https://bloghui.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客汇">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://bloghui.com/assets/brand/mark-128.png" alt="博客汇" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(131, 60%, 55%), hsl(171, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客汇</span>
+                        </a>
+                                                                        <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener" class="footer-link-mini" title="访问 十年之约">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="十年之约" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(314, 60%, 55%), hsl(354, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">十</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">十年之约</span>
+                        </a>
+                                                                        <a href="https://bf.zzxworld.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 BlogFinder">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://bf.zzxworld.com/images/favicon.png" alt="BlogFinder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(292, 60%, 55%), hsl(332, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">B</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">BlogFinder</span>
+                        </a>
+                                                                        <a href="https://www.blogsclub.org/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客俱乐部">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://leenet.xyz/blogsclub.png" alt="博客俱乐部" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(332, 60%, 55%), hsl(12, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客俱乐部</span>
+                        </a>
+                                                                        <a href="https://bo.ke/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客大联盟">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://mmcl.net/usr/uploads/2026/11/1479516325.png" alt="博客大联盟" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(9, 60%, 55%), hsl(49, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客大联盟</span>
+                        </a>
+                                                                        <a href="https://www.bokelianmeng.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客联盟">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.bokelianmeng.com/images/logo.svg" alt="博客联盟" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(77, 60%, 55%), hsl(117, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客联盟</span>
+                        </a>
+                                                                        <a href="https://icp.gov.moe/?keyword=20265731" target="_blank" rel="noopener" class="footer-link-mini" title="访问 萌ICP备20265731号">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://icp.gov.moe/images/gov.svg" alt="萌ICP备20265731号" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(40, 60%, 55%), hsl(80, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">萌</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">萌ICP备20265731号</span>
+                        </a>
+                                            </div>
+                </section>
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">好友<span class="footer-links-group-count">10</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://www.pldduck.com" target="_blank" rel="noopener" class="footer-link-mini" title="访问 跑路的duck">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.pldduck.com/logo.png" alt="跑路的duck" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(61, 60%, 55%), hsl(101, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">跑</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">跑路的duck</span>
+                        </a>
+                                                                        <a href="http://rainzt.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 朝朝听雨">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://rainzt.cn/zzty.gif" alt="朝朝听雨" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(254, 60%, 55%), hsl(294, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">朝</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">朝朝听雨</span>
+                        </a>
+                                                                        <a href="https://flashj.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 闪界">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://cdn.mousebomb.org/BombOnBoard258.gif" alt="闪界" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(281, 60%, 55%), hsl(321, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">闪</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">闪界</span>
+                        </a>
+                                                                        <a href="https://yxgoa.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 云奚小屋">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://img.imgla.net/free/69db4353977d9.jpg" alt="云奚小屋" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(340, 60%, 55%), hsl(20, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">云</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">云奚小屋</span>
+                        </a>
+                                                                        <a href="https://python-abc.xyz/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 python运维开发">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://python-abc.xyz/static/img/logo-large.png" alt="python运维开发" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(232, 60%, 55%), hsl(272, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">p</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">python运维开发</span>
+                        </a>
+                                                                        <a href="https://leenet.xyz" target="_blank" rel="noopener" class="footer-link-mini" title="访问 里世界">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://leenet.xyz/avatar.png" alt="里世界" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(107, 60%, 55%), hsl(147, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">里</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">里世界</span>
+                        </a>
+                                                                        <a href="https://www.io.hk.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 牢废物的博客">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://weavatar.com/avatar/a41cf00f35de0918d7bba5e50e399acb?d=mp" alt="牢废物的博客" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(127, 60%, 55%), hsl(167, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">牢</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">牢废物的博客</span>
+                        </a>
+                                                                        <a href="https://www.linexic.top" target="_blank" rel="noopener" class="footer-link-mini" title="访问 LineXic&#039;s website">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://github.com/LineXic.png" alt="LineXic&#039;s website" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(33, 60%, 55%), hsl(73, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">L</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">LineXic&#039;s website</span>
+                        </a>
+                                                                        <a href="https://www.ikuyu.com" target="_blank" rel="noopener" class="footer-link-mini" title="访问 爱酷语">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://oss.ikuyu.com/site/avatars/biming.png" alt="爱酷语" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(95, 60%, 55%), hsl(135, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">爱</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">爱酷语</span>
+                        </a>
+                                                                        <a href="https://goblincwl.site/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 微光集">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://goblincwl.site/static/Profile_compressed.png" alt="微光集" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(173, 60%, 55%), hsl(213, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">微</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">微光集</span>
+                        </a>
+                                            </div>
+                </section>
+                            </div>
+                        <a href="../友链/index.html" class="footer-links-more">查看全部友链
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+                    </div>
+            </div>
+    
+    <div class="footer-meta">
+        <p>© 2026 <a href="../index.html" rel="home">苏的小站</a> · <a href="https://suyihang15.com/" rel="author">suyihang15</a> · MIT License</p>
+        <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
+            <span class="site-uptime-dot" aria-hidden="true"></span>
+            已稳定运行
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796310386496">
+                <span class="site-uptime-num" data-unit="d">259</span> 天
+                <span class="site-uptime-num" data-unit="h">23</span> 时
+                <span class="site-uptime-num" data-unit="m">06</span> 分
+                <span class="site-uptime-num" data-unit="s">26</span> 秒
+            </span>
+        </p>
+        <p>
+            <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener nofollow">黔ICP备2025059479号-1</a>             ·             <a href="https://beian.mps.gov.cn" target="_blank" rel="noopener nofollow">贵公网安备52062402000238号</a>        </p>
+        <p><a href="../友链/index.html">友链</a></p>                        <p class="site-credit">看板娘：DeepSeek-chan（大肥鱼） · 原画 神宫凉子 · Live2D 建模 霓虹猫_NeonNeko</p>
+            </div>
+    </div>
+</footer>
+</div><!-- /.site-content -->
+</div><!-- /.site-wrapper -->
+<button class="back-to-top" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+<button class="reading-mode-toggle" aria-label="阅读模式" title="阅读模式">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+    </svg>
+</button>
+<aside id="mascot" class="mascot mascot-size-medium" aria-label="看板娘"
+       data-size="medium"
+       data-mobile="0"
+       data-bubble="1"
+       data-greeting="欢迎来到我主人的博客网站～"
+       data-lines="写博客辛苦啦，喝口水吧～
+这个页面是我在守着哦。
+慢慢看，不着急。
+有问题可以留言给我主人。
+今天也要好好生活呀。">
+    <div class="mascot-live" data-live2d-root
+         data-model="/assets/live2d/model/deepseek-chan/%E5%A4%A7%E8%82%A5%E9%B1%BC.model3.json"
+         data-lib="/assets/live2d/lib"
+         data-preview="/assets/live2d/model/deepseek-chan/preview.webp">
+                <img class="mascot-preview" src="../assets/live2d/model/deepseek-chan/preview.webp" alt="" aria-hidden="true" decoding="async" width="512" height="512">
+            </div>
+        <p class="mascot-bubble" role="status" aria-live="polite"></p>
+        <div class="mascot-tools">
+        <button type="button" data-mascot="form" aria-label="切换看板娘形态" title="切换形态">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M7 7h9.6l-2.3-2.3 1.4-1.4L20.4 8l-4.7 4.7-1.4-1.4L16.6 9H7a2 2 0 0 0-2 2v2H3v-2a4 4 0 0 1 4-4zm10 10H7.4l2.3 2.3-1.4 1.4L3.6 16l4.7-4.7 1.4 1.4L8.4 15H17a2 2 0 0 0 2-2v-2h2v2a4 4 0 0 1-4 4z"/>
+            </svg>
+        </button>
+        <button type="button" data-mascot="toggle" aria-label="折叠看板娘">–</button>
+        <button type="button" data-mascot="close" aria-label="关闭看板娘">×</button>
+    </div>
+    <button type="button" class="mascot-handle" data-mascot="toggle" aria-label="展开看板娘">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M3.2 13.4c0-3.6 2.9-6.5 6.5-6.5c2.5 0 4.6 1.4 5.7 3.4l3.1-.1c1.6 0 2.9 1.2 2.9 2.7c0 1.9-1.6 2.9-3.4 2.9h-1.1c-1 2-3.1 3.4-5.5 3.4c-1.6 0-3-.6-4.1-1.6l-2.3 1.1l.6-2.5c-.5-.7-.8-1.6-.8-2.5zm3.2 1.1a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/>
+        </svg>
+    </button>
+    <button type="button" class="mascot-restore" data-mascot="restore" aria-label="恢复看板娘">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M3.2 13.4c0-3.6 2.9-6.5 6.5-6.5c2.5 0 4.6 1.4 5.7 3.4l3.1-.1c1.6 0 2.9 1.2 2.9 2.7c0 1.9-1.6 2.9-3.4 2.9h-1.1c-1 2-3.1 3.4-5.5 3.4c-1.6 0-3-.6-4.1-1.6l-2.3 1.1l.6-2.5c-.5-.7-.8-1.6-.8-2.5zm3.2 1.1a1 1 0 1 0 0-2a1 1 0 0 0 0 2z"/>
+        </svg>
+    </button>
+</aside>
+<script src="../assets/mascot.js%3Fv=1794650447" defer></script>
+<script src="../assets/live2d.js%3Fv=1794383083" defer></script>
+<script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":1635};</script>
+<script src="../assets/site.js%3Fv=1795577113"></script>
+</body>
+</html>
