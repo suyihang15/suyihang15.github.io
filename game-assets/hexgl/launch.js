@@ -46,7 +46,7 @@
 
   defaultControls = bkcore.Utils.isTouchDevice() ? 1 : 0;
 
-  s = [['controlType', ['KEYBOARD', 'TOUCH', 'LEAP MOTION CONTROLLER', 'GAMEPAD'], defaultControls, defaultControls, 'Controls: '], ['quality', ['LOW', 'MID', 'HIGH', 'VERY HIGH'], 3, 3, 'Quality: '], ['hud', ['OFF', 'ON'], 1, 1, 'HUD: '], ['godmode', ['OFF', 'ON'], 0, 1, 'Godmode: ']];
+  s = [['controlType', ['键盘', '触屏', '体感', '手柄'], defaultControls, defaultControls, '操作：'], ['quality', ['低', '中', '高', '极高'], 3, 3, '画质：'], ['hud', ['关', '开'], 1, 1, '界面：'], ['godmode', ['关', '开'], 0, 1, '无敌：']];
 
   _fn = function(a) {
     var e, f, _ref;
