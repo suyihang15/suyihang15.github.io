@@ -187,15 +187,21 @@ cd element &amp;&amp; python3 -m http.server 8080 --bind :: &amp;</code></div><d
 .comment-pin-btn{border:0;background:transparent;color:var(--text-muted);font:inherit;
   font-size:.75rem;cursor:pointer;padding:0;margin-left:.35rem;transition:color .15s}
 .comment-pin-btn:hover{color:var(--primary)}
+.comment-image{margin:.6rem 0 0}
+.comment-image img{max-width:min(100%,420px);max-height:320px;border-radius:10px;border:1px solid var(--border);display:block}
+.comment-form-image{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.comment-form-image label{flex:0 0 100%}
+.comment-image-hint{flex:1 1 100%;font-size:.76rem;color:var(--text-muted)}
+#comment-image-preview{max-width:180px;max-height:140px;border-radius:8px;border:1px solid var(--border)}
 </style>
 <div id="comments" class="comments-area">
     
         <h2 class="comments-title">2 条评论</h2>
-    <ol class="comment-list"><li id="comment-74" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mr.Lee" src="https://gravatar.loli.net/avatar/a469f189a26a149a4f2b9f2887985954?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://leenet.xyz" target="_blank" rel="external nofollow ugc noopener">Mr.Lee</a><span class="comment-friend-badge">好友</span></div><div class="comment-metadata"><a href="index.html#comment-74"><time datetime="2026-12-01T14:45:45+08:00">2026-12-01 14:45</time></a></div></footer><div class="comment-content">看文章名字感觉是你，打开果真是你</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="74" data-author="Mr.Lee" aria-label="回复 Mr.Lee">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-75" class="comment comment-by-admin"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com/" target="_blank" rel="external nofollow ugc noopener">suyihang15</a><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@Mr.Lee</span></span><a href="index.html#comment-75"><time datetime="2026-12-01T14:48:29+08:00">2026-12-01 14:48</time></a></div></footer><div class="comment-content">哈哈，毕竟搭建这个玩意费了我不少事，相当于水篇博客嘛，还是有点内容荒的，有了就写</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="75" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol></li></ol>    
+    <ol class="comment-list"><li id="comment-74" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mr.Lee" src="https://gravatar.loli.net/avatar/a469f189a26a149a4f2b9f2887985954?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://leenet.xyz" target="_blank" rel="external nofollow ugc noopener">Mr.Lee</a></div><div class="comment-metadata"><a href="index.html#comment-74"><time datetime="2026-12-01T14:45:45+08:00">2026-12-01 14:45</time></a></div></footer><div class="comment-content">看文章名字感觉是你，打开果真是你</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="74" data-author="Mr.Lee" aria-label="回复 Mr.Lee">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-75" class="comment"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com/" target="_blank" rel="external nofollow ugc noopener">suyihang15</a></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@Mr.Lee</span></span><a href="index.html#comment-75"><time datetime="2026-12-01T14:48:29+08:00">2026-12-01 14:48</time></a></div></footer><div class="comment-content">哈哈，毕竟搭建这个玩意费了我不少事，相当于水篇博客嘛，还是有点内容荒的，有了就写</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="75" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol></li></ol>    
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
-        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform">
-        <input type="hidden" name="_csrf" value="68a3108524c65ce196f69a441311ae8191f843cf260e04d2458dc27b1210f75a">        <input type="hidden" name="post_id" value="1642">
+        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="d28d46faf780f8e1ee06abe9b8afb36c3dc25fad84a4ae05e036c223551e1c5f">        <input type="hidden" name="post_id" value="1642">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -221,12 +227,35 @@ cd element &amp;&amp; python3 -m http.server 8080 --bind :: &amp;</code></div><d
             <label for="comment_hp">请勿填写</label>
             <input type="text" id="comment_hp" name="comment_hp" tabindex="-1" autocomplete="new-password">
         </p>
+        <p class="comment-form-image">
+            <label for="comment-image">配图 <span class="optional">可选，最大 3MB</span></label>
+            <input id="comment-image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+            <span class="comment-image-hint">上传后会自动去掉照片里的拍摄地点等信息。</span>
+            <img id="comment-image-preview" alt="" hidden>
+        </p>
         <p class="form-submit">
             <button type="submit" class="submit">提交评论</button>
         </p>
     </form>
     <script>
     (function () {
+        // 选图后本地预览一下（不传服务器，纯预览）
+        var fileInput = document.getElementById('comment-image');
+        var preview = document.getElementById('comment-image-preview');
+        if (fileInput && preview) {
+            fileInput.addEventListener('change', function () {
+                var f = fileInput.files && fileInput.files[0];
+                if (!f) { preview.hidden = true; preview.removeAttribute('src'); return; }
+                if (f.size > 3 * 1024 * 1024) {
+                    alert('图片超过 3MB，换一张小一点的吧');
+                    fileInput.value = '';
+                    preview.hidden = true;
+                    return;
+                }
+                preview.src = URL.createObjectURL(f);
+                preview.hidden = false;
+            });
+        }
         var form = document.getElementById('commentform');
         if (!form) return;
         var parentInput = document.getElementById('comment-parent-id');
@@ -477,11 +506,11 @@ cd element &amp;&amp; python3 -m http.server 8080 --bind :: &amp;</code></div><d
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796638391014">
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796639764217">
                 <span class="site-uptime-num" data-unit="d">263</span> 天
                 <span class="site-uptime-num" data-unit="h">18</span> 时
-                <span class="site-uptime-num" data-unit="m">13</span> 分
-                <span class="site-uptime-num" data-unit="s">11</span> 秒
+                <span class="site-uptime-num" data-unit="m">36</span> 分
+                <span class="site-uptime-num" data-unit="s">04</span> 秒
             </span>
         </p>
         <p>

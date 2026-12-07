@@ -141,6 +141,38 @@ html.dark-mode .game-frame iframe{background:#141416}
   .game-frame iframe{min-height:290px}
   .game-bar a{font-size:.74rem;padding:.3rem .6rem}
 }
+
+/* —— 排行榜：默认折叠，放在游戏框下面，不抢游戏的视觉 —— */
+.game-rank{margin-top:1rem;border:1px solid var(--border);border-radius:12px;
+  background:var(--bg-secondary);transition:background .25s ease,border-color .25s ease}
+.game-rank>summary{cursor:pointer;padding:.7rem 1rem;font-size:.88rem;color:var(--text-secondary);
+  list-style:none;display:flex;align-items:center;gap:.4rem;user-select:none}
+.game-rank>summary::-webkit-details-marker{display:none}
+.game-rank>summary:before{content:"▸";color:var(--text-muted);transition:transform .15s}
+.game-rank[open]>summary:before{transform:rotate(90deg)}
+.rank-list{margin:0;padding:0 1rem .4rem;list-style:none;font-size:.85rem}
+.rank-list li{display:flex;align-items:center;gap:.75rem;padding:.32rem 0;border-top:1px dashed var(--border)}
+.rank-no{width:1.4em;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.rank-list li:first-child .rank-no{color:var(--primary);font-weight:700}
+.rank-score{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.rank-date{margin-left:auto;color:var(--text-muted);font-size:.78rem}
+.rank-empty{margin:0;padding:0 1rem .6rem;font-size:.85rem;color:var(--text-muted)}
+.rank-form{padding:.2rem 1rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.rank-hint{flex:1 1 100%;margin:0 0 .2rem;font-size:.76rem;line-height:1.7;color:var(--text-muted)}
+.shot-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem;padding:.4rem 1rem 1rem}
+.shot-item{margin:0;text-align:center}
+.shot-item img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;border:1px solid var(--border);display:block}
+.shot-item figcaption{margin-top:.25rem;font-size:.72rem;color:var(--text-muted)}
+.rank-file{display:inline-flex;align-items:center;gap:.5rem;padding:.42rem .9rem;border:1px solid var(--border);
+  border-radius:999px;font-size:.82rem;color:var(--text-secondary);cursor:pointer;transition:.15s}
+.rank-file:hover{border-color:var(--primary);color:var(--primary)}
+.rank-file input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.rank-input{width:9rem;padding:.4rem .6rem;border:1px solid var(--border);border-radius:8px;
+  background:var(--bg-card);color:var(--text);font:inherit;font-size:.85rem}
+.rank-submit{padding:.42rem .9rem;border:1px solid var(--border);border-radius:999px;background:transparent;
+  color:var(--text-secondary);font:inherit;font-size:.82rem;cursor:pointer;transition:.15s}
+.rank-submit:hover{border-color:var(--primary);color:var(--primary)}
+@media (max-width:640px){ .rank-input{width:7rem} .rank-date{display:none} }
 </style>
 <style>
 @media (min-width:641px){ .game-frame iframe{ height:min(92vh, 900px) } }
@@ -176,6 +208,22 @@ html.dark-mode .game-frame iframe{background:#141416}
                         </span>
                     </div>
                 </div>
+                                <details id="rank" class="game-rank">
+                    <summary>成绩墙</summary>
+                                        <p class="rank-empty">还没有人晒图，你可以是第一个。</p>
+                                        <form class="rank-form" action="http://suyihang15.com/game-score/" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="_csrf" value="467fa717c74f8737002534955e611da6ef6c281f805b39746ad410e0d585dab3">                        <input type="hidden" name="game" value="hextris">
+                        <p class="rank-hint">玩完截个图传上来就行，不用填分数。只保存这张图和日期，不记录 IP、昵称或任何账号信息；照片里的拍摄位置会被自动去掉。最多 3MB。</p>
+                        <label class="rank-file">
+                            <input type="file" name="shot" accept="image/png,image/jpeg,image/gif,image/webp" required>
+                            <span>选择截图</span>
+                        </label>
+                        <button type="submit" class="rank-submit">匿名上传</button>
+                        <!-- 蜜罐 -->
+                        <input type="text" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true"
+                               style="position:absolute;left:-9999px;top:-9999px;">
+                    </form>
+                </details>
                                     <div class="entry-content game-note"><p>Tetris 的六边形变种：方块从六个方向往里掉，左右方向键旋转六边形，让同色方块连成三个以上就能消掉。</p><p>上手很快，节奏越快越容易堆满，适合摸鱼来一局。</p></div>
                                                                     <div class="game-credit">
                         <div class="gc-head">
@@ -207,14 +255,20 @@ html.dark-mode .game-frame iframe{background:#141416}
 .comment-pin-btn{border:0;background:transparent;color:var(--text-muted);font:inherit;
   font-size:.75rem;cursor:pointer;padding:0;margin-left:.35rem;transition:color .15s}
 .comment-pin-btn:hover{color:var(--primary)}
+.comment-image{margin:.6rem 0 0}
+.comment-image img{max-width:min(100%,420px);max-height:320px;border-radius:10px;border:1px solid var(--border);display:block}
+.comment-form-image{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.comment-form-image label{flex:0 0 100%}
+.comment-image-hint{flex:1 1 100%;font-size:.76rem;color:var(--text-muted)}
+#comment-image-preview{max-width:180px;max-height:140px;border-radius:8px;border:1px solid var(--border)}
 </style>
 <div id="comments" class="comments-area">
     
     
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
-        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform">
-        <input type="hidden" name="_csrf" value="cd0198f98f6197a958fab1892d35f2c3a8777e1048f5e6fff62785e0276956b5">        <input type="hidden" name="post_id" value="1652">
+        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="467fa717c74f8737002534955e611da6ef6c281f805b39746ad410e0d585dab3">        <input type="hidden" name="post_id" value="1652">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -240,12 +294,35 @@ html.dark-mode .game-frame iframe{background:#141416}
             <label for="comment_hp">请勿填写</label>
             <input type="text" id="comment_hp" name="comment_hp" tabindex="-1" autocomplete="new-password">
         </p>
+        <p class="comment-form-image">
+            <label for="comment-image">配图 <span class="optional">可选，最大 3MB</span></label>
+            <input id="comment-image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+            <span class="comment-image-hint">上传后会自动去掉照片里的拍摄地点等信息。</span>
+            <img id="comment-image-preview" alt="" hidden>
+        </p>
         <p class="form-submit">
             <button type="submit" class="submit">提交评论</button>
         </p>
     </form>
     <script>
     (function () {
+        // 选图后本地预览一下（不传服务器，纯预览）
+        var fileInput = document.getElementById('comment-image');
+        var preview = document.getElementById('comment-image-preview');
+        if (fileInput && preview) {
+            fileInput.addEventListener('change', function () {
+                var f = fileInput.files && fileInput.files[0];
+                if (!f) { preview.hidden = true; preview.removeAttribute('src'); return; }
+                if (f.size > 3 * 1024 * 1024) {
+                    alert('图片超过 3MB，换一张小一点的吧');
+                    fileInput.value = '';
+                    preview.hidden = true;
+                    return;
+                }
+                preview.src = URL.createObjectURL(f);
+                preview.hidden = false;
+            });
+        }
         var form = document.getElementById('commentform');
         if (!form) return;
         var parentInput = document.getElementById('comment-parent-id');
@@ -541,11 +618,11 @@ html.dark-mode .game-frame iframe{background:#141416}
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796638421101">
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796639794826">
                 <span class="site-uptime-num" data-unit="d">263</span> 天
                 <span class="site-uptime-num" data-unit="h">18</span> 时
-                <span class="site-uptime-num" data-unit="m">13</span> 分
-                <span class="site-uptime-num" data-unit="s">41</span> 秒
+                <span class="site-uptime-num" data-unit="m">36</span> 分
+                <span class="site-uptime-num" data-unit="s">34</span> 秒
             </span>
         </p>
         <p>

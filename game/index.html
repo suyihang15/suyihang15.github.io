@@ -139,6 +139,11 @@ html.dark-mode .post.game-item{background:var(--bg-card-solid);border-color:rgba
   .game-item:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,.10);border-color:var(--border-hover)}
   html.dark-mode .game-item:hover{box-shadow:0 16px 34px rgba(0,0,0,.55)}
 }
+.game-cat{margin:1.6rem 0 .7rem;font-size:.95rem;font-weight:600;color:var(--text-secondary);
+  display:flex;align-items:center;gap:.5rem}
+.game-cat:first-child{margin-top:.2rem}
+.game-cat:before{content:"";width:3px;height:1em;border-radius:2px;background:var(--primary)}
+.game-cat:after{content:"";flex:1;height:1px;background:var(--border)}
 </style>
 <main class="site-main" id="content">
     <div class="content-with-sidebar">
@@ -152,24 +157,14 @@ html.dark-mode .post.game-item{background:var(--bg-card-solid);border-color:rgba
                 <h1 class="archive-title">小游戏</h1>
             </header>
             <p class="game-intro">纯前端的小东西，打开就能玩，不联网、不登录、不存数据。手机上也能玩。</p>
-            <div class="game-list">
-                                                                        <article class="post game-item">
+            <div class="game-cats">
+                                <div class="game-cat">益智</div><div class="game-list">                                        <article class="post game-item">
                         <a class="game-thumb" href="catch-the-cat/index.html" tabindex="-1" aria-hidden="true">
                                                             <img src="../wp-content/uploads/2026/12/catch-the-cat-cover.png" alt="围住小猫" loading="lazy">
                                                     </a>
                         <div class="game-body">
                             <h2><a href="catch-the-cat/index.html">围住小猫</a></h2>
                             <p>点格子把小猫围起来，一局一分钟。</p>
-                            <div class="game-meta"><span>H5 小游戏</span></div>
-                        </div>
-                    </article>
-                                                        <article class="post game-item">
-                        <a class="game-thumb" href="watch-yongchang/index.html" tabindex="-1" aria-hidden="true">
-                                                            <img src="../wp-content/uploads/2026/12/watch-yongchang-cover.png" alt="守望·永昌" loading="lazy">
-                                                    </a>
-                        <div class="game-body">
-                            <h2><a href="watch-yongchang/index.html">守望·永昌</a></h2>
-                            <p>明代海防城堡的塔防小游戏，守一夜灯火，撑到天明。</p>
                             <div class="game-meta"><span>H5 小游戏</span></div>
                         </div>
                     </article>
@@ -194,6 +189,176 @@ html.dark-mode .post.game-item{background:var(--bg-card-solid);border-color:rgba
                         </div>
                     </article>
                                                         <article class="post game-item">
+                        <a class="game-thumb" href="hextris/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/hextris-cover.png" alt="Hextris 六边形消除" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="hextris/index.html">Hextris 六边形消除</a></h2>
+                            <p>六边形版的俄罗斯方块，左右旋转接住落块。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="sudoku/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/sudoku-cover.png" alt="数独" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="sudoku/index.html">数独</a></h2>
+                            <p>9×9 数独，带计时、提示和难度切换。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="minesweeper/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/minesweeper-cover.png" alt="扫雷" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="minesweeper/index.html">扫雷</a></h2>
+                            <p>经典扫雷，三档难度。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="sokoban/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/sokoban-cover.png" alt="推箱子" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="sokoban/index.html">推箱子</a></h2>
+                            <p>把箱子推到目标点上。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="nonogram/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/nonogram-cover.png" alt="数织" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="nonogram/index.html">数织</a></h2>
+                            <p>按行列数字涂格子，拼出图案。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="akari/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/akari-cover.png" alt="点灯" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="akari/index.html">点灯</a></h2>
+                            <p>放灯照亮所有格子。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="slide-15/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/slide-15-cover.png" alt="数字华容道" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="slide-15/index.html">数字华容道</a></h2>
+                            <p>滑动数字拼回 1-15 的顺序。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="lights-out/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/lights-out-cover.png" alt="灭灯" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="lights-out/index.html">灭灯</a></h2>
+                            <p>点一格连带上下左右一起翻转。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                </div><div class="game-cat">棋牌</div><div class="game-list">                                        <article class="post game-item">
+                        <a class="game-thumb" href="gomoku/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/gomoku-cover.png" alt="五子棋" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="gomoku/index.html">五子棋</a></h2>
+                            <p>和电脑下五子棋，连成五子就赢。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="connect-four/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/connect-four-cover.png" alt="四子棋" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="connect-four/index.html">四子棋</a></h2>
+                            <p>四子连珠，先连上的赢。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="reversi/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/reversi-cover.png" alt="黑白棋" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="reversi/index.html">黑白棋</a></h2>
+                            <p>夹住对方棋子翻色，最后子多者胜。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="chess/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/chess-cover.png" alt="国际象棋" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="chess/index.html">国际象棋</a></h2>
+                            <p>标准规则的国际象棋，人机对战。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="checkers/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/checkers-cover.png" alt="跳棋" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="checkers/index.html">跳棋</a></h2>
+                            <p>吃子跳棋，把对方吃光就赢。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="spider/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/spider-cover.png" alt="蜘蛛纸牌" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="spider/index.html">蜘蛛纸牌</a></h2>
+                            <p>经典蜘蛛纸牌，三档难度。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="freecell/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/freecell-cover.png" alt="空当接龙" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="freecell/index.html">空当接龙</a></h2>
+                            <p>经典空当接龙，靠推理翻盘。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="klondike/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/klondike-cover.png" alt="经典纸牌" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="klondike/index.html">经典纸牌</a></h2>
+                            <p>Windows 里那个纸牌，原汁原味。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                </div><div class="game-cat">动作</div><div class="game-list">                                        <article class="post game-item">
+                        <a class="game-thumb" href="watch-yongchang/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/watch-yongchang-cover.png" alt="守望·永昌" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="watch-yongchang/index.html">守望·永昌</a></h2>
+                            <p>明代海防城堡的塔防小游戏，守一夜灯火，撑到天明。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                                                        <article class="post game-item">
                         <a class="game-thumb" href="tetris/index.html" tabindex="-1" aria-hidden="true">
                                                             <img src="../wp-content/uploads/2026/12/tetris-cover.png" alt="俄罗斯方块" loading="lazy">
                                                     </a>
@@ -214,36 +379,56 @@ html.dark-mode .post.game-item{background:var(--bg-card-solid);border-color:rgba
                         </div>
                     </article>
                                                         <article class="post game-item">
-                        <a class="game-thumb" href="hextris/index.html" tabindex="-1" aria-hidden="true">
-                                                            <img src="../wp-content/uploads/2026/12/hextris-cover.png" alt="Hextris 六边形消除" loading="lazy">
+                        <a class="game-thumb" href="snake/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/snake-cover.png" alt="贪吃蛇" loading="lazy">
                                                     </a>
                         <div class="game-body">
-                            <h2><a href="hextris/index.html">Hextris 六边形消除</a></h2>
-                            <p>六边形版的俄罗斯方块，左右旋转接住落块。</p>
+                            <h2><a href="snake/index.html">贪吃蛇</a></h2>
+                            <p>吃到食物变长，别撞墙也别咬自己。</p>
                             <div class="game-meta"><span>H5 小游戏</span></div>
                         </div>
                     </article>
                                                         <article class="post game-item">
-                        <a class="game-thumb" href="hexgl/index.html" tabindex="-1" aria-hidden="true">
-                                                            <img src="../wp-content/uploads/2026/12/hexgl-cover.png" alt="HexGL 未来赛车" loading="lazy">
+                        <a class="game-thumb" href="breakout/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/breakout-cover.png" alt="打砖块" loading="lazy">
                                                     </a>
                         <div class="game-body">
-                            <h2><a href="hexgl/index.html">HexGL 未来赛车</a></h2>
-                            <p>WebGL 做的未来飞行赛车，画面很能打。</p>
+                            <h2><a href="breakout/index.html">打砖块</a></h2>
+                            <p>挡板接球，把砖全部打光。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                </div><div class="game-cat">休闲</div><div class="game-list">                                        <article class="post game-item">
+                        <a class="game-thumb" href="memory/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/memory-cover.png" alt="翻牌记忆" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="memory/index.html">翻牌记忆</a></h2>
+                            <p>翻开两张一样的牌就消除。</p>
                             <div class="game-meta"><span>H5 小游戏</span></div>
                         </div>
                     </article>
                                                         <article class="post game-item">
-                        <a class="game-thumb" href="sudoku/index.html" tabindex="-1" aria-hidden="true">
-                                                            <img src="../wp-content/uploads/2026/12/sudoku-cover.png" alt="数独" loading="lazy">
+                        <a class="game-thumb" href="code-breaker/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/code-breaker-cover.png" alt="猜数字" loading="lazy">
                                                     </a>
                         <div class="game-body">
-                            <h2><a href="sudoku/index.html">数独</a></h2>
-                            <p>9×9 数独，带计时、提示和难度切换。</p>
+                            <h2><a href="code-breaker/index.html">猜数字</a></h2>
+                            <p>靠提示猜出四位数字。</p>
                             <div class="game-meta"><span>H5 小游戏</span></div>
                         </div>
                     </article>
-                            </div>
+                                                        <article class="post game-item">
+                        <a class="game-thumb" href="dots-and-boxes/index.html" tabindex="-1" aria-hidden="true">
+                                                            <img src="../wp-content/uploads/2026/12/dots-and-boxes-cover.png" alt="点格游戏" loading="lazy">
+                                                    </a>
+                        <div class="game-body">
+                            <h2><a href="dots-and-boxes/index.html">点格游戏</a></h2>
+                            <p>连成方格的最后一笔就得分。</p>
+                            <div class="game-meta"><span>H5 小游戏</span></div>
+                        </div>
+                    </article>
+                </div>            </div>
 
                             <style>
 .comment-pin-badge{flex-shrink:0;padding:1px 7px;border-radius:var(--radius-full,999px);
@@ -254,17 +439,23 @@ html.dark-mode .post.game-item{background:var(--bg-card-solid);border-color:rgba
 .comment-pin-btn{border:0;background:transparent;color:var(--text-muted);font:inherit;
   font-size:.75rem;cursor:pointer;padding:0;margin-left:.35rem;transition:color .15s}
 .comment-pin-btn:hover{color:var(--primary)}
+.comment-image{margin:.6rem 0 0}
+.comment-image img{max-width:min(100%,420px);max-height:320px;border-radius:10px;border:1px solid var(--border);display:block}
+.comment-form-image{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.comment-form-image label{flex:0 0 100%}
+.comment-image-hint{flex:1 1 100%;font-size:.76rem;color:var(--text-muted)}
+#comment-image-preview{max-width:180px;max-height:140px;border-radius:8px;border:1px solid var(--border)}
 </style>
 <div id="comments" class="comments-area">
     
         <h2 class="comments-title">6 条评论</h2>
-    <ol class="comment-list"><li id="comment-122" class="comment comment-by-admin is-pinned"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a><span class="comment-pin-badge">置顶</span><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><a href="index.html#comment-122"><time datetime="2026-12-07T11:03:57+08:00">2026-12-07 11:03</time></a></div></footer><div class="comment-content">免责声明<br />
+    <ol class="comment-list"><li id="comment-111" class="comment"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a></div><div class="comment-metadata"><a href="index.html#comment-111"><time datetime="2026-12-06T23:48:28+08:00">2026-12-06 23:48</time></a></div></footer><div class="comment-content">如果有想投稿游戏的朋友可以留言加上去，只要你有好玩游戏的想法本人都会收录</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="111" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li><li id="comment-118" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mayx" src="https://gravatar.loli.net/avatar/cc8e26cef305d6d33afa8404e7bc9f9e?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://mabbs.github.io" target="_blank" rel="external nofollow ugc noopener">Mayx</a></div><div class="comment-metadata"><a href="index.html#comment-118"><time datetime="2026-12-07T10:50:08+08:00">2026-12-07 10:50</time></a></div></footer><div class="comment-content">猜麻将游戏：https://mabbs.github.io/riichi-mahjong-wordle/</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="118" data-author="Mayx" aria-label="回复 Mayx">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-119" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@Mayx</span></span><a href="index.html#comment-119"><time datetime="2026-12-07T10:59:08+08:00">2026-12-07 10:59</time></a></div></footer><div class="comment-content">谢谢，欢迎投稿，如果github上有源码的话，可以像上面一样部署到我的网站上，会署名的</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="119" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-133" class="comment"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mayx" src="https://gravatar.loli.net/avatar/cc8e26cef305d6d33afa8404e7bc9f9e?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://mabbs.github.io" target="_blank" rel="external nofollow ugc noopener">Mayx</a></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@suyihang15</span></span><a href="index.html#comment-133"><time datetime="2026-12-07T13:02:20+08:00">2026-12-07 13:02</time></a></div></footer><div class="comment-content">https://github.com/Mabbs/riichi-mahjong-wordle</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="133" data-author="Mayx" aria-label="回复 Mayx">回复</button></div></article></li></ol></li><li id="comment-134" class="comment"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@Mayx</span></span><a href="index.html#comment-134"><time datetime="2026-12-07T13:14:45+08:00">2026-12-07 13:14</time></a></div></footer><div class="comment-content">已添加，谢谢支持</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="134" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol></li><li id="comment-122" class="comment is-pinned"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a><span class="comment-pin-badge">置顶</span></div><div class="comment-metadata"><a href="index.html#comment-122"><time datetime="2026-12-07T11:03:57+08:00">2026-12-07 11:03</time></a></div></footer><div class="comment-content">免责声明<br />
 本网站已做好备案，只收录健康积极向上的游戏，带有博彩，或者任何赌博，危害国家安全的，带有不良政治倾向的游戏，一概不收录，而且必须公开源码，本人会遵守开源协议，为的是防止有恶意代码的收集，欢迎各位提出好的想法，如有违规请向2748874596@qq.com<br />
-这个邮箱举报，或者投评论稿留言申请，谢谢</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="122" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li><li id="comment-111" class="comment comment-by-admin"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><a href="index.html#comment-111"><time datetime="2026-12-06T23:48:28+08:00">2026-12-06 23:48</time></a></div></footer><div class="comment-content">如果有想投稿游戏的朋友可以留言加上去，只要你有好玩游戏的想法本人都会收录</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="111" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li><li id="comment-118" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mayx" src="https://gravatar.loli.net/avatar/cc8e26cef305d6d33afa8404e7bc9f9e?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://mabbs.github.io" target="_blank" rel="external nofollow ugc noopener">Mayx</a></div><div class="comment-metadata"><a href="index.html#comment-118"><time datetime="2026-12-07T10:50:08+08:00">2026-12-07 10:50</time></a></div></footer><div class="comment-content">猜麻将游戏：https://mabbs.github.io/riichi-mahjong-wordle/</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="118" data-author="Mayx" aria-label="回复 Mayx">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-119" class="comment parent comment-by-admin"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@Mayx</span></span><a href="index.html#comment-119"><time datetime="2026-12-07T10:59:08+08:00">2026-12-07 10:59</time></a></div></footer><div class="comment-content">谢谢，欢迎投稿，如果github上有源码的话，可以像上面一样部署到我的网站上，会署名的</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="119" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-133" class="comment"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mayx" src="https://gravatar.loli.net/avatar/cc8e26cef305d6d33afa8404e7bc9f9e?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://mabbs.github.io" target="_blank" rel="external nofollow ugc noopener">Mayx</a></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@suyihang15</span></span><a href="index.html#comment-133"><time datetime="2026-12-07T13:02:20+08:00">2026-12-07 13:02</time></a></div></footer><div class="comment-content">https://github.com/Mabbs/riichi-mahjong-wordle</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="133" data-author="Mayx" aria-label="回复 Mayx">回复</button></div></article></li></ol></li><li id="comment-134" class="comment comment-by-admin"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@Mayx</span></span><a href="index.html#comment-134"><time datetime="2026-12-07T13:14:45+08:00">2026-12-07 13:14</time></a></div></footer><div class="comment-content">已添加，谢谢支持</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="134" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol></li></ol>    
+这个邮箱举报，或者投评论稿留言申请，谢谢</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="122" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol>    
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
-        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform">
-        <input type="hidden" name="_csrf" value="e22a00e33150b1e95dfb40e1c9f672f95f31ed5cc23b2e0da54f9fb5d272181f">        <input type="hidden" name="post_id" value="1646">
+        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="ca0a3cdc037c6800e41ced1b8a2ab8356131e7d6ec005a47bf7d4caeceaf9c05">        <input type="hidden" name="post_id" value="1646">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -290,12 +481,35 @@ html.dark-mode .post.game-item{background:var(--bg-card-solid);border-color:rgba
             <label for="comment_hp">请勿填写</label>
             <input type="text" id="comment_hp" name="comment_hp" tabindex="-1" autocomplete="new-password">
         </p>
+        <p class="comment-form-image">
+            <label for="comment-image">配图 <span class="optional">可选，最大 3MB</span></label>
+            <input id="comment-image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+            <span class="comment-image-hint">上传后会自动去掉照片里的拍摄地点等信息。</span>
+            <img id="comment-image-preview" alt="" hidden>
+        </p>
         <p class="form-submit">
             <button type="submit" class="submit">提交评论</button>
         </p>
     </form>
     <script>
     (function () {
+        // 选图后本地预览一下（不传服务器，纯预览）
+        var fileInput = document.getElementById('comment-image');
+        var preview = document.getElementById('comment-image-preview');
+        if (fileInput && preview) {
+            fileInput.addEventListener('change', function () {
+                var f = fileInput.files && fileInput.files[0];
+                if (!f) { preview.hidden = true; preview.removeAttribute('src'); return; }
+                if (f.size > 3 * 1024 * 1024) {
+                    alert('图片超过 3MB，换一张小一点的吧');
+                    fileInput.value = '';
+                    preview.hidden = true;
+                    return;
+                }
+                preview.src = URL.createObjectURL(f);
+                preview.hidden = false;
+            });
+        }
         var form = document.getElementById('commentform');
         if (!form) return;
         var parentInput = document.getElementById('comment-parent-id');
@@ -546,11 +760,11 @@ html.dark-mode .post.game-item{background:var(--bg-card-solid);border-color:rgba
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796638389170">
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796639762562">
                 <span class="site-uptime-num" data-unit="d">263</span> 天
                 <span class="site-uptime-num" data-unit="h">18</span> 时
-                <span class="site-uptime-num" data-unit="m">13</span> 分
-                <span class="site-uptime-num" data-unit="s">09</span> 秒
+                <span class="site-uptime-num" data-unit="m">36</span> 分
+                <span class="site-uptime-num" data-unit="s">02</span> 秒
             </span>
         </p>
         <p>

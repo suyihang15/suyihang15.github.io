@@ -280,14 +280,20 @@
 .comment-pin-btn{border:0;background:transparent;color:var(--text-muted);font:inherit;
   font-size:.75rem;cursor:pointer;padding:0;margin-left:.35rem;transition:color .15s}
 .comment-pin-btn:hover{color:var(--primary)}
+.comment-image{margin:.6rem 0 0}
+.comment-image img{max-width:min(100%,420px);max-height:320px;border-radius:10px;border:1px solid var(--border);display:block}
+.comment-form-image{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.comment-form-image label{flex:0 0 100%}
+.comment-image-hint{flex:1 1 100%;font-size:.76rem;color:var(--text-muted)}
+#comment-image-preview{max-width:180px;max-height:140px;border-radius:8px;border:1px solid var(--border)}
 </style>
 <div id="comments" class="comments-area">
     
     
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
-        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform">
-        <input type="hidden" name="_csrf" value="34251a1c8969fa564459eb7e7e6d512244675242f5852f53afb875da90ffc5ff">        <input type="hidden" name="post_id" value="425">
+        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="ac2841608fd05a627fda4319de12426f3c5dd57ce179e050593b44344a9852de">        <input type="hidden" name="post_id" value="425">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -313,12 +319,35 @@
             <label for="comment_hp">请勿填写</label>
             <input type="text" id="comment_hp" name="comment_hp" tabindex="-1" autocomplete="new-password">
         </p>
+        <p class="comment-form-image">
+            <label for="comment-image">配图 <span class="optional">可选，最大 3MB</span></label>
+            <input id="comment-image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+            <span class="comment-image-hint">上传后会自动去掉照片里的拍摄地点等信息。</span>
+            <img id="comment-image-preview" alt="" hidden>
+        </p>
         <p class="form-submit">
             <button type="submit" class="submit">提交评论</button>
         </p>
     </form>
     <script>
     (function () {
+        // 选图后本地预览一下（不传服务器，纯预览）
+        var fileInput = document.getElementById('comment-image');
+        var preview = document.getElementById('comment-image-preview');
+        if (fileInput && preview) {
+            fileInput.addEventListener('change', function () {
+                var f = fileInput.files && fileInput.files[0];
+                if (!f) { preview.hidden = true; preview.removeAttribute('src'); return; }
+                if (f.size > 3 * 1024 * 1024) {
+                    alert('图片超过 3MB，换一张小一点的吧');
+                    fileInput.value = '';
+                    preview.hidden = true;
+                    return;
+                }
+                preview.src = URL.createObjectURL(f);
+                preview.hidden = false;
+            });
+        }
         var form = document.getElementById('commentform');
         if (!form) return;
         var parentInput = document.getElementById('comment-parent-id');
@@ -569,11 +598,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796638401305">
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796639774608">
                 <span class="site-uptime-num" data-unit="d">263</span> 天
                 <span class="site-uptime-num" data-unit="h">18</span> 时
-                <span class="site-uptime-num" data-unit="m">13</span> 分
-                <span class="site-uptime-num" data-unit="s">21</span> 秒
+                <span class="site-uptime-num" data-unit="m">36</span> 分
+                <span class="site-uptime-num" data-unit="s">14</span> 秒
             </span>
         </p>
         <p>

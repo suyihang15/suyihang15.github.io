@@ -238,11 +238,17 @@
 .comment-pin-btn{border:0;background:transparent;color:var(--text-muted);font:inherit;
   font-size:.75rem;cursor:pointer;padding:0;margin-left:.35rem;transition:color .15s}
 .comment-pin-btn:hover{color:var(--primary)}
+.comment-image{margin:.6rem 0 0}
+.comment-image img{max-width:min(100%,420px);max-height:320px;border-radius:10px;border:1px solid var(--border);display:block}
+.comment-form-image{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.comment-form-image label{flex:0 0 100%}
+.comment-image-hint{flex:1 1 100%;font-size:.76rem;color:var(--text-muted)}
+#comment-image-preview{max-width:180px;max-height:140px;border-radius:8px;border:1px solid var(--border)}
 </style>
 <div id="comments" class="comments-area">
     
         <h2 class="comments-title">2 条评论</h2>
-    <ol class="comment-list"><li id="comment-50" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mr.Lee" src="https://gravatar.loli.net/avatar/a469f189a26a149a4f2b9f2887985954?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://leenet.xyz" target="_blank" rel="external nofollow ugc noopener">Mr.Lee</a><span class="comment-friend-badge">好友</span></div><div class="comment-metadata"><a href="index.html#comment-50"><time datetime="2026-11-07T11:35:25+08:00">2026-11-07 11:35</time></a></div></footer><div class="comment-content">我小学低年级好像也很喜欢打小报告的样子...当时我是听话的乖宝宝，父母说要听老师话，老师说要遵守规则...那不遵守规则的小朋友就是坏的，我维护了秩序，我是乖宝宝...<br />
+    <ol class="comment-list"><li id="comment-50" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mr.Lee" src="https://gravatar.loli.net/avatar/a469f189a26a149a4f2b9f2887985954?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://leenet.xyz" target="_blank" rel="external nofollow ugc noopener">Mr.Lee</a></div><div class="comment-metadata"><a href="index.html#comment-50"><time datetime="2026-11-07T11:35:25+08:00">2026-11-07 11:35</time></a></div></footer><div class="comment-content">我小学低年级好像也很喜欢打小报告的样子...当时我是听话的乖宝宝，父母说要听老师话，老师说要遵守规则...那不遵守规则的小朋友就是坏的，我维护了秩序，我是乖宝宝...<br />
 <br />
 成绩嘛...<br />
 小学考80-90% 中等偏后...<br />
@@ -253,8 +259,8 @@
 我现在能写博客真的很感谢小学打游戏的我，我好像3年级就开始接触学用压缩包了，可以说电脑知识是那时候开始学的。相对于我们高中老师——都到人生巅峰时期了，还不会用压缩包，已经赢麻了...</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="50" data-author="Mr.Lee" aria-label="回复 Mr.Lee">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-51" class="comment comment-by-admin"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@Mr.Lee</span></span><a href="index.html#comment-51"><time datetime="2026-11-07T12:39:54+08:00">2026-11-07 12:39</time></a></div></footer><div class="comment-content">我小学时成绩真的很差，然后到了初中才慢慢好起来的，所以我真的觉得小学成绩确实不算什么，只要不是什么都不懂就行了，后续会慢慢好起来的，更多的应该是开心吧，我也觉得挺庆幸的，很小就接触到了电脑，和表哥一起玩4399玩的是很开心的，虽然也没少被打，也算痛并快乐着吧，而且我发现有的低年级的学生有的已经不知道2020年的疫情了，所以很感慨的，听见他们说我才发现现在已经是2026年了，他们当时有的还小几乎没什么记忆的，都是看网上的才了解的，突然发现自己已经21了，感慨啊</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="51" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol></li></ol>    
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
-        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform">
-        <input type="hidden" name="_csrf" value="984e48a63f755b4f1204c82a6bf9528200ca451deee238119d0a4dea6231e200">        <input type="hidden" name="post_id" value="1608">
+        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="913275439e55e666744dc40ef2567244b635d7a0e35415e64c536639c32bd43d">        <input type="hidden" name="post_id" value="1608">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -280,12 +286,35 @@
             <label for="comment_hp">请勿填写</label>
             <input type="text" id="comment_hp" name="comment_hp" tabindex="-1" autocomplete="new-password">
         </p>
+        <p class="comment-form-image">
+            <label for="comment-image">配图 <span class="optional">可选，最大 3MB</span></label>
+            <input id="comment-image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+            <span class="comment-image-hint">上传后会自动去掉照片里的拍摄地点等信息。</span>
+            <img id="comment-image-preview" alt="" hidden>
+        </p>
         <p class="form-submit">
             <button type="submit" class="submit">提交评论</button>
         </p>
     </form>
     <script>
     (function () {
+        // 选图后本地预览一下（不传服务器，纯预览）
+        var fileInput = document.getElementById('comment-image');
+        var preview = document.getElementById('comment-image-preview');
+        if (fileInput && preview) {
+            fileInput.addEventListener('change', function () {
+                var f = fileInput.files && fileInput.files[0];
+                if (!f) { preview.hidden = true; preview.removeAttribute('src'); return; }
+                if (f.size > 3 * 1024 * 1024) {
+                    alert('图片超过 3MB，换一张小一点的吧');
+                    fileInput.value = '';
+                    preview.hidden = true;
+                    return;
+                }
+                preview.src = URL.createObjectURL(f);
+                preview.hidden = false;
+            });
+        }
         var form = document.getElementById('commentform');
         if (!form) return;
         var parentInput = document.getElementById('comment-parent-id');
@@ -536,11 +565,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796638418475">
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796639792698">
                 <span class="site-uptime-num" data-unit="d">263</span> 天
                 <span class="site-uptime-num" data-unit="h">18</span> 时
-                <span class="site-uptime-num" data-unit="m">13</span> 分
-                <span class="site-uptime-num" data-unit="s">38</span> 秒
+                <span class="site-uptime-num" data-unit="m">36</span> 分
+                <span class="site-uptime-num" data-unit="s">32</span> 秒
             </span>
         </p>
         <p>

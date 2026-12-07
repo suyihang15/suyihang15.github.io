@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>扫雷</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Minesweeper: reveal safe cells, flag the mines.">
+<link rel="canonical" href="https://wavde.github.io/games/minesweeper/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wavde.github.io/games/minesweeper/">
+<meta property="og:title" content="minesweeper · games">
+<meta property="og:description" content="Minesweeper: reveal safe cells, flag the mines.">
+<meta property="og:image" content="https://wavde.github.io/games/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../eg-shared/favicon.svg">
+<link rel="apple-touch-icon" href="../eg-shared/icons/apple-touch-icon.png">
+<link rel="manifest" href="../eg-shared/manifest.json">
+<link rel="preload" href="../eg-shared/fonts/fira-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../eg-shared/shared.css">
+<link rel="stylesheet" href="../eg-shared/manpage.css">
+<link rel="stylesheet" href="../eg-shared/soft.css">
+<style>
+  /* Board theme (moved from soft.css) */
+  body.g-minesweeper .panel .ms {
+    background: var(--bg);
+    border: none;
+    border-radius: 14px;
+    padding: 6px;
+    gap: 3px;
+  }
+  body.g-minesweeper .panel .c {
+    background: #3a3428;
+    border: none;
+    color: var(--fg);
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+  body.g-minesweeper .panel .c:hover {
+    background: #4a4038;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  }
+  body.g-minesweeper .panel .c.open {
+    background: var(--bg-2);
+    box-shadow: none;
+  }
+  body.g-minesweeper .panel .c.open:hover {
+    background: var(--bg-2);
+    box-shadow: none;
+  }
+  body.g-minesweeper .panel .c.flag {
+    background: rgba(245,184,0,0.12);
+    color: var(--sun);
+    box-shadow: none;
+  }
+  body.g-minesweeper .panel .c.mine {
+    background: rgba(255,107,107,0.15);
+    color: var(--coral);
+    box-shadow: none;
+  }
+  body.g-minesweeper .panel .n1 { color: #6aa8e8; }
+  body.g-minesweeper .panel .n2 { color: var(--forest); }
+  body.g-minesweeper .panel .n3 { color: var(--coral); }
+  body.g-minesweeper .panel .n4 { color: var(--grape); }
+  body.g-minesweeper .panel .n5 { color: #e8885a; }
+  body.g-minesweeper .panel .n6 { color: var(--teal); }
+  body.g-minesweeper .panel .n7 { color: var(--fg); }
+  body.g-minesweeper .panel .n8 { color: #e85a5a; }
+  .ms {
+    display: grid;
+    gap: 2px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: var(--r-md);
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: auto;
+    touch-action: manipulation;
+  }
+  .c {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: inherit;
+    cursor: pointer;
+    user-select: none;
+    font-family: var(--font-mono);
+    color: var(--fg);
+    transition: background 0.08s, border-color 0.08s;
+  }
+  .c:hover { background: var(--panel); border-color: var(--border-hi); }
+  .c.open {
+    background: var(--bg);
+    border-color: var(--border);
+    cursor: default;
+  }
+  .c.open:hover { background: var(--bg); }
+  .c.flag { background: rgba(245, 197, 66, 0.12); color: var(--accent); border-color: rgba(245, 197, 66, 0.4); }
+  .c.mine { background: rgba(255, 107, 107, 0.18); color: var(--danger); border-color: var(--danger); }
+  /* Amber-scale number colors */
+  .n1 { color: #8ec9ff; }
+  .n2 { color: var(--accent-2); }
+  .n3 { color: var(--warn); }
+  .n4 { color: var(--accent); }
+  .n5 { color: #e08aff; }
+  .n6 { color: #5fe0d2; }
+  .n7 { color: var(--fg); }
+  .n8 { color: var(--danger); }
+  .ms-stats > span { white-space: nowrap; }
+
+</style>
+</head>
+<body class="g-minesweeper">
+<main class="wrap">
+  <div class="topbar">
+    <h1>扫雷</h1>
+    <a class="back" href="http://suyihang15.com/game-assets/">← all games</a>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <p class="status" id="status" aria-live="polite">Tap to reveal. Long-press (or right-click) to flag.</p>
+      <p class="status ms-stats"><span>Mines: <span id="mines">0</span></span> <span>· Time: <span id="time">0:00</span></span> <span>· Best: <span id="best">-</span></span> <span>· Won: <span id="record">0/0</span></span></p>
+      <button class="btn ghost tool-btn man-trigger" data-man="minesweeper" data-man-title="MINESWEEPER(1)" type="button">
+        <span class="q">?</span> man
+      </button>
+    </div>
+    <div class="game-controls">
+      <div class="chips" id="chips" role="group" aria-label="Difficulty">
+        <button class="chip" data-diff="easy" type="button">Easy</button>
+        <button class="chip" data-diff="medium" type="button">Medium</button>
+        <button class="chip" data-diff="hard" type="button">Hard</button>
+      </div>
+    </div>
+    <div id="board" class="ms" role="group" aria-label="Minefield"></div>
+    <div class="toolbar">
+      <button class="btn primary" id="new-btn" type="button">↻ new game</button>
+    </div>
+  </div>
+</main>
+
+<template id="man-minesweeper">
+  <h2>Name</h2>
+  <p>minesweeper: clear the board without setting off a mine.</p>
+
+  <h2>Rules</h2>
+  <ul>
+    <li>Each cell is either empty or contains a hidden mine.</li>
+    <li>Revealing a numbered cell tells you how many mines touch it (8 neighbors).</li>
+    <li>Revealing a blank (zero) cell auto-opens its neighbors in a flood.</li>
+    <li>Reveal <strong>every</strong> non-mine cell to win. Reveal a mine to lose.</li>
+    <li>Your first click is always safe.</li>
+  </ul>
+
+  <h2>Controls</h2>
+  <ul>
+    <li><strong>Tap / left-click</strong> a cell to reveal it.</li>
+    <li><strong>Long-press (400ms)</strong> or <strong>right-click</strong> to place / remove a flag.</li>
+    <li>The <code>Easy</code> / <code>Medium</code> / <code>Hard</code> chips pick the board: 9×9 with 10 mines, 16×16 with 40, or 20×20 with 80. On a phone the first visit starts on Easy. Bigger boards scroll inside their frame when they don't fit the screen.</li>
+    <li><code>↻ new game</code> re-deals the current board.</li>
+    <li>The stats line shows mines left (mines minus flags), the clock, your <strong>Best</strong> winning time and <strong>Won</strong> (games won / games played) for the current level, kept on this device. A game counts as played once you open your first cell.</li>
+    <li><strong>Keyboard</strong>: Tab to the board, arrow keys move, Enter or Space reveals, <span class="kbd">F</span> flags.</li>
+  </ul>
+
+  <h2>Strategy</h2>
+  <p class="muted">If a number equals the count of flagged neighbors, all remaining neighbors are safe. If a number equals the count of unknown neighbors, they're all mines.</p>
+</template>
+
+<script src="../eg-shared/gamekit.js"></script>
+<script src="game.js"></script>
+<script defer src="../eg-shared/manpage.js"></script>
+
+
+<!-- ============ 本站加的界面汉化（只换通用词，不改游戏逻辑） ============ -->
+<script>
+(function () {
+  var MAP = {"new game": "新游戏", "New game": "新局", "↻ new game": "↻ 新游戏", "← all games": "← 全部游戏", "all games": "全部游戏", "Difficulty": "难度", "easy": "简单", "medium": "中等", "hard": "困难", "Easy": "简单", "Medium": "中等", "Hard": "困难", "Mines": "雷数", "Time": "用时", "Best": "最好", "Won": "胜场", "man": "说明", "Undo": "撤销", "Restart": "重新开始", "Restart game": "重新开始", "Resign": "认输", "Pass": "虚手", "Hint": "提示", "Undo move": "撤销一步", "Play again": "再来一局", "New": "新局", "1 suit": "单花色", "2 suits": "双花色", "4 suits": "四花色", "Score": "分数", "Score:": "分数：", "Moves": "步数", "Moves:": "步数：", "You win": "你赢了", "You win!": "你赢了！", "Game over": "游戏结束", "Solved": "已完成", "Level": "关卡", "Next": "下一关", "Prev": "上一关", "Reset": "重置", "Start": "开始", "Pause": "暂停", "Resume": "继续", "Save": "保存", "Load": "读取", "menu": "菜单", "new": "新局", "undo": "撤销", "restart": "重新开始", "hint": "提示", "deal": "发牌", "auto": "自动", "clear": "清空", "close": "关闭", "start over": "重来"};
+  function tr(s) {
+    var t = s.trim();
+    return Object.prototype.hasOwnProperty.call(MAP, t) ? s.replace(t, MAP[t]) : s;
+  }
+  function walk(root) {
+    var it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, out = [];
+    while ((n = it.nextNode())) { out.push(n); }
+    out.forEach(function (node) {
+      if (!node.nodeValue || !node.nodeValue.trim()) return;
+      var v = subs(tr(node.nodeValue));
+      if (v !== node.nodeValue) node.nodeValue = v;
+    });
+    root.querySelectorAll('[title],[aria-label],[placeholder]').forEach(function (el) {
+      ['title', 'aria-label', 'placeholder'].forEach(function (k) {
+        var v = el.getAttribute(k);
+        if (v) { var nv = tr(v); if (nv !== v) el.setAttribute(k, nv); }
+      });
+    });
+    root.querySelectorAll('button').forEach(function (b) {
+      if (b.textContent && b.textContent.trim()) { var v = tr(b.textContent); if (v !== b.textContent) b.textContent = v; }
+    });
+  }
+  // 混排文本（如 "Mines: 40 · Time: 0:00"）用子串替换
+  var SUB = {"Tap to reveal. Long-press (or right-click) to flag.": "点开格子；长按（或右键）插旗标记。", "Mines:": "雷数：", "Time:": "用时：", "Best:": "最好：", "Won:": "胜场：", "Moves:": "步数：", "Score:": "分数：", "Level:": "关卡：", "Difficulty:": "难度：", "Player:": "你：", "Turn:": "轮到：", "Your move": "该你走", "Thinking": "思考中"};
+  function subs(s) {
+    Object.keys(SUB).forEach(function (k) { if (s.indexOf(k) !== -1) s = s.split(k).join(SUB[k]); });
+    return s;
+  }
+  var _walk = walk;
+  walk = function (root) {
+    _walk(root);
+    root.querySelectorAll('p,span,td,div,button,li').forEach(function (el) {
+      if (el.children.length) return;
+      var v = el.textContent;
+      if (!v) return;
+      var nv = subs(v);
+      if (nv !== v) el.textContent = nv;
+    });
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    walk(document.body);
+    // 游戏状态文字是脚本随时改的，用观察器补译一次（防抖 200ms，改完就停，不会互相触发循环）
+    var t = null;
+    new MutationObserver(function () {
+      if (t) return;
+      t = setTimeout(function () { t = null; walk(document.body); }, 200);
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
+})();
+</script>
+</body>
+</html>
