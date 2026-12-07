@@ -158,14 +158,16 @@ html.dark-mode .game-frame iframe{background:#141416}
                 </header>
                 <div class="game-wrap">
                     <div class="game-frame">
-                        <iframe id="syh-game" src="../../game-assets/watch-yongchang/index.html%3Fv=1796608213.html" title="守望·永昌"
+                        <iframe id="syh-game" title="守望·永昌"
+                                data-local="/game-assets/watch-yongchang/" data-mirror="https://suyihang15.github.io/game-assets/watch-yongchang/"
+                                data-ver="1796608213"
                                 allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
                     </div>
                     <div class="game-bar">
                         <span class="hint-text">可以直接在上面玩，也可以全屏打开</span>
                         <span class="acts">
                                                             <a href="https://github.com/xingwangzhe/watch-yongchang" target="_blank" rel="noopener">开源项目</a>
-                                                        <a href="../../game-assets/watch-yongchang/index.html%3Fv=1796608213.html" target="_blank" rel="noopener">新窗口打开</a>
+                                                        <a id="syh-game-open" href="../../game-assets/watch-yongchang/index.html%3Fv=1796608213.html" target="_blank" rel="noopener">新窗口打开</a>
                             <a href="../index.html">← 全部小游戏</a>
                         </span>
                     </div>
@@ -200,7 +202,7 @@ html.dark-mode .game-frame iframe{background:#141416}
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
         <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform">
-        <input type="hidden" name="_csrf" value="56c3582405440abc80a61a436234e032c8fa5d2dd6c063d1f5c29dfb9e6af412">        <input type="hidden" name="post_id" value="1647">
+        <input type="hidden" name="_csrf" value="5cd22e50eb74d90378336d3b9d995797334a06c9f2cfb150f26148f9614e0a47">        <input type="hidden" name="post_id" value="1647">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -290,6 +292,35 @@ html.dark-mode .game-frame iframe{background:#141416}
   function sync() {
     try { frame.contentWindow.postMessage({ type: 'syh-theme', dark: isDark() }, '*'); } catch (e) {}
   }
+  // —— 选线路：本地(源站带宽紧) vs GitHub Pages CDN，各探 128KB 比速度 ——
+  var localUrl = frame.getAttribute('data-local');
+  var mirrorUrl = frame.getAttribute('data-mirror');
+  var ver = frame.getAttribute('data-ver') || '1';
+  function probe(base) {
+    if (!base) return Promise.resolve(0);
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 2000);
+    var t0 = performance.now();
+    return fetch(base + 'index.js?probe=' + Date.now(), {
+      signal: ctrl.signal, cache: 'no-store', mode: 'cors',
+      headers: { 'Range': 'bytes=0-131071' }
+    }).then(function (r) {
+      if (!r.ok) return 0;
+      return r.arrayBuffer().then(function (b) {
+        return b.byteLength / Math.max(1, performance.now() - t0);
+      });
+    }).catch(function () { return 0; }).then(function (v) {
+      clearTimeout(timer); return v;
+    });
+  }
+  Promise.all([probe(mirrorUrl), probe(localUrl)]).then(function (s) {
+    var useMirror = (s[0] > s[1] * 1.15 && s[0] > 0);
+    var target = useMirror ? (mirrorUrl + 'index.html') : (localUrl + 'index.html?v=' + ver);
+    frame.src = target;
+    var openLink = document.getElementById('syh-game-open');
+    if (openLink) openLink.href = target;
+  });
+
   frame.addEventListener('load', sync);
   // 站点切换主题时会改 <html> 的 class，这里跟着同步给游戏 iframe
   new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
@@ -498,11 +529,11 @@ html.dark-mode .game-frame iframe{background:#141416}
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796608858165">
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796609335195">
                 <span class="site-uptime-num" data-unit="d">263</span> 天
                 <span class="site-uptime-num" data-unit="h">10</span> 时
-                <span class="site-uptime-num" data-unit="m">00</span> 分
-                <span class="site-uptime-num" data-unit="s">58</span> 秒
+                <span class="site-uptime-num" data-unit="m">08</span> 分
+                <span class="site-uptime-num" data-unit="s">55</span> 秒
             </span>
         </p>
         <p>
