@@ -1,0 +1,7 @@
+立直麻将 Wordle / riichi-mahjong-wordle
+Copyright (c) 2026 Mayx (Mabbs)
+Source: https://github.com/Mabbs/riichi-mahjong-wordle
+License: MIT
+
+本站托管的是该项目的原版单文件页面（未修改逻辑与样式），
+按 MIT 许可保留原始版权与许可声明，全文见同目录 LICENSE。
