@@ -1,0 +1,8 @@
+《守望·永昌》/ Watch of Yongchang
+Copyright © 2026 xingwangzhe
+Source: https://github.com/xingwangzhe/watch-yongchang
+License: AGPL-3.0-or-later (code) + CC BY 4.0 (original non-code assets)
+
+本站托管的是该项目的官方网页构建（未修改游戏逻辑与资源），
+按 AGPL-3.0 第 13 条要求提供上游源码地址：见上 Source。
+许可全文见同目录 LICENSE、NOTICE。

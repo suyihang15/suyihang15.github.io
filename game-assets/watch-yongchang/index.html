@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+<link rel="preload" href="index.wasm.part-0-2ad9b194f25e7f1b1471cd988cc417be47d06bef9a13de56b2a5b3ec6ffb3977.wasm" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="index.wasm.part-1-381be3b960e16b04d889d6be08c3f20f7afbb7023326eaf636c31b3cf852a0be.wasm" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="index.wasm.part-2-bee928a8e337e34a4e666bb90b71ce8a54aeaa3594c5099e09343a0ec93cbcd3.wasm" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="index.wasm.part-3-2a79da9e1abb412b78f3451d58d14015c0e39821808993dda18903016546bc7a.wasm" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="index.wasm.part-4-4a4c00d3803e9707a9cae753432220d4df02589e89d691645819a06daa913d1c.wasm" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="index.pck.part-0-555fe6ec88ab4722406e31e4066a30bdd1be5c30ee42c5ff50a157c2014b828c.pck" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="index.pck.part-1-02af7f3d550f62e32d8f62e94f564875633fc5d79a359521d5c556c8ad8502b2.pck" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="index.pck.part-2-45acbedbbe7a6f85ab7104789024fb97b2a2b1ad73b81de22368bf0d7733dc80.pck" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="index.pck.part-3-b7270cef8b616d349daea20516e533f458cef59facb8622d7def55af8685223b.pck" as="fetch" crossorigin="anonymous">
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>守望·永昌 / WATCH · YONGCHANG</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #242424;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+		
+#status {
+  box-sizing: border-box;
+  overflow: auto;
+  padding: max(env(safe-area-inset-top),44px) max(env(safe-area-inset-right),20px)
+    max(env(safe-area-inset-bottom),86px) max(env(safe-area-inset-left),20px);
+  background: radial-gradient(ellipse at 50% 10%, #344638, #121c1e 66%);
+  color: #f8eed9;
+  visibility: visible;
+}
+#startup-guide { max-width: 28rem; margin: auto; font: 16px/1.55 serif; }
+#startup-guide h1 { color: #f1c575; font-size: clamp(27px, 7vw, 40px); margin: 0 0 .35rem; }
+#startup-guide p { margin: 0 0 .65rem; }
+#status-progress { position: static; margin: .3rem 0 0; width: 100%; accent-color: #d4a85b; }
+#status-notice { margin: 0; }
+#status[data-mode="notice"] #startup-guide { display: none; }
+</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<link rel="manifest" href="index.manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	
+		<meta name="description" content="《守望·永昌》是一款以明代沿海卫所文化为背景的 2D 割草生存 Roguelite，参加 2026 OSGJ 开源游戏开发大赛。">
+		<meta name="author" content="xingwangzhe">
+		<meta name="copyright" content="Code AGPL-3.0-or-later; original assets CC BY 4.0; third-party assets retain original licenses">
+		<meta name="application-name" content="守望·永昌">
+		<meta name="theme-color" content="#081014">
+		<meta name="robots" content="index,follow">
+		<link rel="canonical" href="index.html">
+		<link rel="manifest" href="site.webmanifest">
+		<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="守望·永昌">
+		<meta property="og:title" content="守望·永昌 / WATCH · YONGCHANG">
+		<meta property="og:description" content="《守望·永昌》是一款以明代沿海卫所文化为背景的 2D 割草生存 Roguelite，参加 2026 OSGJ 开源游戏开发大赛。">
+		<meta property="og:url" content="https://2026shouwang.needhelp.icu/">
+		<meta property="og:image" content="https://2026shouwang.needhelp.icu/social-card.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:locale" content="zh_CN">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="守望·永昌 / WATCH · YONGCHANG">
+		<meta name="twitter:description" content="《守望·永昌》是一款以明代沿海卫所文化为背景的 2D 割草生存 Roguelite，参加 2026 OSGJ 开源游戏开发大赛。">
+		<meta name="twitter:image" content="https://2026shouwang.needhelp.icu/social-card.png">
+		<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"守望·永昌","alternateName":"WATCH · YONGCHANG","description":"《守望·永昌》是一款以明代沿海卫所文化为背景的 2D 割草生存 Roguelite，参加 2026 OSGJ 开源游戏开发大赛。","url":"https://2026shouwang.needhelp.icu","image":"https://2026shouwang.needhelp.icu/social-card.png","softwareVersion":"1.18.20","applicationCategory":"Game","operatingSystem":"Web, Linux, Windows, macOS","author":{"@type":"Person","name":"xingwangzhe","email":"xingwangzhe@outlook.com","url":"https://github.com/xingwangzhe/watch-yongchang"},"codeRepository":"https://github.com/xingwangzhe/watch-yongchang","license":"https://github.com/xingwangzhe/watch-yongchang/blob/main/LICENSE","copyrightNotice":"Code AGPL-3.0-or-later; original assets CC BY 4.0; third-party assets retain original licenses"}</script>
+	
+<style id="mobile-orientation-style">
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body, canvas { touch-action: none; }
+canvas { max-width: 100vw; max-height: 100dvh; }
+</style>
+</head>
+	<body>
+		<canvas id="canvas">
+			您的浏览器不支持 Canvas，无法加载游戏。
+		</canvas>
+
+		<noscript>
+			您的浏览器未启用 JavaScript，无法加载游戏。
+		</noscript>
+
+		<div id="status">
+			<section id="startup-guide" aria-label="游戏玩法与加载进度">
+  <h1>守望·永昌</h1>
+  <p>守住灯火，在永昌堡撑过十六分钟。击败首领，即可迎来黎明。</p>
+  <p>触屏用左侧摇杆走位，右侧按键攻击或冲刺。键盘用 WASD 移动。</p>
+  <p>升级时从三张卡中选一张。灯油耗尽后，视野缩小，敌人加速。</p>
+  <p>正在准备战场，加载完成后自动进入主菜单。</p>
+  <progress id="status-progress" aria-label="战场加载进度"></progress>
+</section>
+			<div id="status-notice"></div>
+		</div>
+
+		<script>
+  (() => {
+    const payloads = {"index.wasm":{"mime":"application/wasm","bytes":20538860,"parts":[{"file":"index.wasm.part-0-2ad9b194f25e7f1b1471cd988cc417be47d06bef9a13de56b2a5b3ec6ffb3977.wasm","bytes":4194304},{"file":"index.wasm.part-1-381be3b960e16b04d889d6be08c3f20f7afbb7023326eaf636c31b3cf852a0be.wasm","bytes":4194304},{"file":"index.wasm.part-2-bee928a8e337e34a4e666bb90b71ce8a54aeaa3594c5099e09343a0ec93cbcd3.wasm","bytes":4194304},{"file":"index.wasm.part-3-2a79da9e1abb412b78f3451d58d14015c0e39821808993dda18903016546bc7a.wasm","bytes":4194304},{"file":"index.wasm.part-4-4a4c00d3803e9707a9cae753432220d4df02589e89d691645819a06daa913d1c.wasm","bytes":3761644}]},"index.pck":{"mime":"application/octet-stream","bytes":16117976,"parts":[{"file":"index.pck.part-0-555fe6ec88ab4722406e31e4066a30bdd1be5c30ee42c5ff50a157c2014b828c.pck","bytes":4194304},{"file":"index.pck.part-1-02af7f3d550f62e32d8f62e94f564875633fc5d79a359521d5c556c8ad8502b2.pck","bytes":4194304},{"file":"index.pck.part-2-45acbedbbe7a6f85ab7104789024fb97b2a2b1ad73b81de22368bf0d7733dc80.pck","bytes":4194304},{"file":"index.pck.part-3-b7270cef8b616d349daea20516e533f458cef59facb8622d7def55af8685223b.pck","bytes":3535064}]}};
+    const originalFetch = window.fetch.bind(window);
+    const byUrl = new Map(Object.entries(payloads).map(([file, entry]) => [
+      new URL(file, document.baseURI).href, entry,
+    ]));
+    window.fetch = async (resource, options) => {
+      const url = new URL(typeof resource === "string" || resource instanceof URL ? resource : resource.url, document.baseURI);
+      const payload = byUrl.get(url.href);
+      const method = options?.method ?? resource?.method ?? "GET";
+      if (!payload || method.toUpperCase() !== "GET") return originalFetch(resource, options);
+      const controller = new AbortController();
+      const signal = options?.signal ?? resource?.signal;
+      const abort = () => controller.abort(signal.reason);
+      if (signal?.aborted) abort();
+      else signal?.addEventListener("abort", abort, { once: true });
+      const stop = (reason) => {
+        signal?.removeEventListener("abort", abort);
+        if (reason !== undefined) controller.abort(reason);
+      };
+      // Start every request now, but publish decoded chunks in manifest order.
+      // WASM can compile during download, without assembling all shards into a Blob first.
+      const requests = payload.parts.map(({ file }) => originalFetch(new URL(file, document.baseURI), {
+        ...options, signal: controller.signal,
+      }).then((response) => ({ response }), (error) => ({ error })));
+      const chunks = (async function* () {
+        for (const [index, { file, bytes }] of payload.parts.entries()) {
+          const { response, error } = await requests[index];
+          if (!response) throw error;
+          if (!response.ok || !response.body) throw new Error(`Failed loading ${file}: HTTP ${response.status}`);
+          const reader = response.body.getReader();
+          let received = 0;
+          try {
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              received += value.byteLength;
+              if (received > bytes) throw new Error(`Oversized Web payload: ${file}`);
+              yield value;
+            }
+          } finally {
+            reader.releaseLock();
+          }
+          if (received !== bytes) throw new Error(`Truncated Web payload: ${file}`);
+        }
+      })();
+      const body = new ReadableStream({
+        async pull(output) {
+          try {
+            const { done, value } = await chunks.next();
+            if (done) {
+              stop();
+              output.close();
+            } else {
+              output.enqueue(value);
+            }
+          } catch (error) {
+            stop(error);
+            // Godot's progress wrapper can leave startup pending if a stream fails mid-read.
+            window.dispatchEvent(new CustomEvent("watch-payload-error", { detail: error }));
+            output.error(error);
+          }
+        },
+        cancel(reason) {
+          stop(reason ?? new DOMException("Web payload canceled", "AbortError"));
+          return chunks.return();
+        },
+      });
+      return new Response(body, { headers: {
+        "Content-Type": payload.mime,
+        "Content-Length": String(payload.bytes),
+      } });
+    };
+  })();
+</script>
+<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":16117976,"index.wasm":20538860},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.dataset.mode = mode;
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice('加载失败：\n' + err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice('加载失败：\n' + err);
+		} else {
+			setStatusNotice('发生未知错误，请刷新页面重试。');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	window.addEventListener("watch-payload-error", (event) => displayFailureNotice(event.detail), { once: true });
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = '错误\n当前浏览器缺少运行本游戏（网页版）所需的功能：\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
+
