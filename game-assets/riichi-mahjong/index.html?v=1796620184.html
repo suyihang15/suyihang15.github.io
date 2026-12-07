@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>立直麻将 Wordle</title>
+    <style>
+        @font-face {
+            font-family: 'Riichi Mahjong Colorful';
+            src: url('Riichi-Mahjong-Colorful.woff2');
+        }
+
+        :root {
+            --green: #538d4e;
+            --yellow: #b59f3b;
+            --gray: #3a3a3c;
+            --dark-gray: #5a5a5c;
+            --light-gray: #818384;
+            --bg: #121213;
+            --text: #ffffff;
+            --tile-bg: #ffffff;
+            --cell-border: #3a3a3c;
+            --panel-bg: #1e1e1e;
+            --panel-border: #444;
+            --accent: #e6c34a;
+            --emoji-font: "Riichi Mahjong Colorful", "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Noto Emoji", sans-serif;
+        }
+
+        [data-theme="light"] {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --tile-bg: #f0f0f0;
+            --cell-border: #d0d0d0;
+            --panel-bg: #f5f5f5;
+            --panel-border: #ccc;
+            --gray: #b0b0b0;
+            --light-gray: #d3d6da;
+            --dark-gray: #666;
+            --accent: #b8860b;
+            --green: #6aaa64;
+            --yellow: #c9b458;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 16px 8px;
+            min-height: 100vh;
+            font-family: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            max-width: 620px;
+            margin-bottom: 8px;
+        }
+
+        .topbar-side {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 110px;
+        }
+
+        .topbar-side:first-child {
+            visibility: hidden;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+            line-height: 1;
+        }
+
+        .icon-btn:hover {
+            background-color: var(--panel-border);
+        }
+
+        .mode-switch {
+            display: flex;
+            gap: 0;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--panel-border);
+        }
+
+        .mode-btn {
+            padding: 6px 18px;
+            border: none;
+            background: var(--panel-bg);
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-family: inherit;
+        }
+
+        .mode-btn.active {
+            background: var(--green);
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: var(--dark-gray);
+            margin-bottom: 4px;
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .subtitle .highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .hint-bar {
+            color: var(--dark-gray);
+            font-size: 12px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+
+        .hint-bar .key-hint {
+            display: inline-block;
+            background: var(--panel-bg);
+            color: var(--accent);
+            padding: 2px 7px;
+            border-radius: 3px;
+            margin: 0 2px;
+            font-weight: bold;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--panel-border);
+        }
+
+        [data-theme="light"] .hint-bar .key-hint {
+            color: #8b6914;
+            border: 1px solid #d0d0d0;
+        }
+
+        #game-info {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            padding: 8px 18px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        #game-info span {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        #hard-mode-info {
+            display: none;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 12px;
+            text-align: center;
+            margin-top: -8px;
+        }
+
+        #board {
+            display: grid;
+            grid-template-rows: repeat(6, 1fr);
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(14, 1fr);
+            gap: 4px;
+        }
+
+        .cell {
+            width: 42px;
+            height: 56px;
+            border: 2px solid var(--cell-border);
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-family: var(--emoji-font);
+            user-select: none;
+            transition: background-color 0.15s, border-color 0.15s, transform 0.2s;
+        }
+
+        .cell:nth-child(14) {
+            margin-left: 10px;
+            border-left: 3px dashed #666;
+        }
+
+        .cell.filled {
+            background-color: var(--tile-bg);
+            color: #000;
+            border-color: #999;
+        }
+
+        .cell.pending-number {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            color: var(--dark-gray);
+            border-color: var(--dark-gray);
+            border-style: dashed;
+            background-color: rgba(255, 255, 255, 0.04);
+            font-size: 28px;
+            font-weight: bold;
+            animation: pulse-pending 1.2s ease-in-out infinite;
+        }
+
+        [data-theme="light"] .cell.pending-number {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        @keyframes pulse-pending {
+
+            0%,
+            100% {
+                border-color: var(--dark-gray);
+            }
+
+            50% {
+                border-color: #b0b0b0;
+            }
+        }
+
+        .cell.correct {
+            background-color: var(--green);
+            border-color: var(--green);
+            color: white;
+        }
+
+        .cell.present {
+            background-color: var(--yellow);
+            border-color: var(--yellow);
+            color: white;
+        }
+
+        .cell.absent {
+            background-color: var(--gray);
+            border-color: var(--gray);
+            color: white;
+        }
+
+        .cell.flip {
+            animation: flip 0.5s ease;
+        }
+
+        @keyframes flip {
+
+            0%,
+            100% {
+                transform: rotateX(0);
+            }
+
+            50% {
+                transform: rotateX(90deg);
+            }
+        }
+
+        #keyboard {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            max-width: 620px;
+            width: 100%;
+        }
+
+        .key-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .key {
+            padding: 5px 9px;
+            border-radius: 5px;
+            background-color: var(--light-gray);
+            border: none;
+            color: white;
+            font-size: 30px;
+            font-family: var(--emoji-font);
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s, transform 0.05s;
+            min-width: 36px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        [data-theme="light"] .key {
+            color: #1a1a1a;
+            background-color: #d3d6da;
+        }
+
+        .key:hover {
+            filter: brightness(1.25);
+        }
+
+        .key:active {
+            filter: brightness(0.85);
+            transform: scale(0.94);
+        }
+
+        .key.action {
+            font-size: 15px;
+            font-weight: bold;
+            padding: 14px 18px;
+            font-family: inherit;
+            min-width: 70px;
+            letter-spacing: 1px;
+            background-color: #555;
+        }
+
+        [data-theme="light"] .key.action {
+            color: #fff;
+            background-color: #6b6b6b;
+        }
+
+        .key.action:hover {
+            background-color: #777;
+        }
+
+        [data-theme="light"] .key.action:hover {
+            background-color: #555;
+        }
+
+        .key.action.submit-btn {
+            background-color: #4a7c4f;
+        }
+
+        .key.action.submit-btn:hover {
+            background-color: #5d9e63;
+        }
+
+        .key.action.hint-btn {
+            background-color: #b07d3b;
+        }
+
+        .key.action.hint-btn:hover {
+            background-color: #c88e44;
+        }
+
+        .key.action.refresh-btn {
+            background-color: #4a4a6a;
+        }
+
+        .key.action.refresh-btn:hover {
+            background-color: #6a6a8a;
+        }
+
+        .key.key-correct {
+            background-color: var(--green);
+            border: 1px solid #6ab464;
+        }
+
+        [data-theme="light"] .key.key-correct {
+            border: 1px solid #5a9a54;
+        }
+
+        .key.key-present {
+            background-color: var(--yellow);
+            border: 1px solid #d4b840;
+        }
+
+        [data-theme="light"] .key.key-present {
+            border: 1px solid #b89e36;
+        }
+
+        .key.key-absent {
+            background-color: var(--gray);
+            border: 1px solid #444;
+            color: #666;
+        }
+
+        [data-theme="light"] .key.key-absent {
+            background-color: #b0b0b0;
+            border: 1px solid #999;
+            color: #fff;
+        }
+
+        #message {
+            position: fixed;
+            top: 18%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #000;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 400;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            white-space: pre-line;
+            max-width: 90vw;
+        }
+
+        .show-message {
+            opacity: 1 !important;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 300;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal h2 {
+            margin: 0 0 16px 0;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .modal .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 22px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .stat-cell .num {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .stat-cell .label {
+            font-size: 11px;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .dist-title {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .dist-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .dist-row .guess-num {
+            font-size: 12px;
+            font-weight: bold;
+            width: 14px;
+            text-align: center;
+        }
+
+        .dist-bar {
+            height: 22px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            min-width: 24px;
+        }
+
+        .dist-bar.green {
+            background: var(--green);
+        }
+
+        .dist-bar.gray {
+            background: var(--gray);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            gap: 12px;
+        }
+
+        .countdown {
+            font-size: 12px;
+            color: var(--dark-gray);
+            text-align: center;
+            flex: 1;
+        }
+
+        .share-btn {
+            background: var(--green);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .share-btn:hover {
+            filter: brightness(1.15);
+        }
+
+        .modal-text {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .modal-text .example-cell {
+            display: inline-flex;
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--emoji-font);
+            font-size: 18px;
+            margin: 2px;
+            vertical-align: middle;
+        }
+
+        .modal-text .ex-correct {
+            background: var(--green);
+            color: white;
+        }
+
+        .modal-text .ex-present {
+            background: var(--yellow);
+            color: white;
+        }
+
+        .modal-text .ex-absent {
+            background: var(--gray);
+            color: white;
+        }
+
+        @media (max-width: 580px) {
+            .mode-btn {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+
+            .cell {
+                width: 22px;
+                height: 32px;
+                font-size: 22px;
+                border-width: 1.5px;
+                border-radius: 3px;
+            }
+
+            .cell:nth-child(14) {
+                margin-left: 4px;
+                border-left-width: 2px;
+            }
+
+            .cell.pending-number {
+                font-size: 15px;
+            }
+
+            .key {
+                font-size: 18px;
+                padding: 5px 6px;
+                min-width: 26px;
+                border-radius: 3px;
+            }
+
+            .key.action {
+                font-size: 13px;
+                padding: 10px 12px;
+                min-width: 56px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .subtitle {
+                font-size: 11px;
+            }
+
+            .hint-bar {
+                font-size: 10px;
+            }
+
+            .hint-bar .key-hint {
+                font-size: 10px;
+                padding: 1px 5px;
+            }
+
+            .row {
+                gap: 2px;
+            }
+
+            #board {
+                gap: 4px;
+            }
+
+            #game-info {
+                font-size: 13px;
+                padding: 6px 12px;
+                gap: 12px;
+            }
+
+            .stat-cell .num {
+                font-size: 22px;
+            }
+
+            .icon-btn {
+                font-size: 18px;
+                padding: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="topbar-side"></div>
+        <h1>🀫 立直麻将 Wordle</h1>
+        <div class="topbar-side">
+            <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" title="切换主题">☀️</button>
+            <button class="icon-btn" onclick="openModal('info')" title="玩法说明">❓</button>
+            <button class="icon-btn" onclick="openModal('stats')" title="统计" id="stats-icon">📊</button>
+        </div>
+    </div>
+
+    <div class="mode-switch">
+        <button class="mode-btn active" id="mode-daily" onclick="switchMode('daily')">📅 每日挑战</button>
+        <button class="mode-btn" id="mode-practice" onclick="switchMode('practice')">♾️ 无限练习</button>
+        <button class="mode-btn" id="mode-hard" onclick="switchMode('hard')">🔥 困难模式</button>
+    </div>
+
+    <div class="subtitle">
+        猜出14张牌的<span class="highlight">有役和牌型</span>（最后一张为和牌）<br>
+        前13张按 <span class="highlight">万→筒→索→字</span> 排序 · 共6次机会
+    </div>
+    <div class="hint-bar">
+        💡 键盘快捷输入：<span class="key-hint">数字</span> + <span class="key-hint">M/P/S/Z</span>
+        &nbsp;可连续输入如 <span class="key-hint">1</span><span class="key-hint">2</span><span class="key-hint">3</span><span
+            class="key-hint">M</span> = 1万2万3万
+    </div>
+
+    <div id="game-info">
+        场风：<span id="field-wind-display"></span>
+        自风：<span id="self-wind-display"></span>
+        · 和牌方式：<span id="win-method-display"></span>
+    </div>
+
+    <div id="hard-mode-info"></div>
+
+    <div id="board"></div>
+
+    <div id="keyboard">
+        <div class="key-row" id="row-man"></div>
+        <div class="key-row" id="row-pin"></div>
+        <div class="key-row" id="row-sou"></div>
+        <div class="key-row" id="row-ji"></div>
+        <div class="key-row" style="margin-top:4px;">
+            <button class="key action" onclick="deleteTile()">⌫ 删除</button>
+            <button class="key action submit-btn" onclick="submitGuess()">✓ 提交</button>
+            <button class="key action hint-btn" id="btn-hint" onclick="showHint()">💡 提示</button>
+            <button class="key action refresh-btn" id="btn-new-game" onclick="newGame()">🔄 新局</button>
+        </div>
+    </div>
+
+    <div id="message"></div>
+
+    <div class="modal-overlay" id="modal-info">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal('info')">×</button>
+            <h2>🀄 玩法说明</h2>
+            <div class="modal-text">
+                <p>猜出目标的 14 张牌（13张+1张和牌），共 6 次机会。</p>
+                <p>每次提交后，牌会变色：</p>
+                <p>
+                    <span class="example-cell ex-correct">🀇</span> 绿色 = 这张牌在正确位置<br>
+                    <span class="example-cell ex-present">🀇</span> 黄色 = 牌在答案中但位置不对<br>
+                    <span class="example-cell ex-absent">🀇</span> 灰色 = 牌不在答案中
+                </p>
+                <p><b>输入方式：</b><br>
+                    键盘：数字+花色（如 <b>1m</b>=1万，<b>5z</b>=白）<br>
+                    可连续输入：<b>123m</b> 一次输入1万2万3万<br>
+                    也可以直接点击屏幕键盘上的牌</p>
+                <p><b>模式：</b><br>
+                    📅 每日挑战 — 全球同一题，可分享成绩<br>
+                    ♾️ 无限练习 — 随机出题，不计入统计<br>
+                    🔥 困难模式 — 无限练习进阶版，猜测时必须包含目标的所有役种（如果仅门清自摸则不得包含其他役种）
+                </p>
+                <p> <a href="https://github.com/Mabbs/riichi-mahjong-wordle" style="color:var(--text);"
+                        target="_blank">项目地址</a> </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-stats">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal('stats')">×</button>
+            <h2 id="stats-title">📊 统计</h2>
+            <div id="stats-content">
+                <div class="stat-grid">
+                    <div class="stat-cell">
+                        <div class="num" id="stat-played">0</div>
+                        <div class="label">已玩</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="num" id="stat-winrate">0</div>
+                        <div class="label">胜率%</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="num" id="stat-streak">0</div>
+                        <div class="label">连胜</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="num" id="stat-maxstreak">0</div>
+                        <div class="label">最大连胜</div>
+                    </div>
+                </div>
+                <div class="dist-title">猜对所用次数分布</div>
+                <div id="dist-container"></div>
+                <div class="modal-footer">
+                    <div class="countdown" id="countdown"></div>
+                    <button class="share-btn" onclick="shareResult()">📋 分享成绩</button>
+                </div>
+            </div>
+            <div id="practice-stats"
+                style="display:none;text-align:center;color:var(--dark-gray);font-size:14px;padding:20px 0;">
+                练习模式不计入统计<br>本局用了 <span id="practice-tries">0</span> 次猜测
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 常量与全局设定
+        // ============================================================
+        const TILES = ['🀇', '🀈', '🀉', '🀊', '🀋', '🀌', '🀍', '🀎', '🀏', '🀙', '🀚', '🀛', '🀜', '🀝', '🀞', '🀟', '🀠', '🀡', '🀐', '🀑', '🀒', '🀓', '🀔', '🀕', '🀖', '🀗', '🀘', '🀀', '🀁', '🀂', '🀃', '🀆', '🀅', '🀄'];
+        const TOTAL_TILE_TYPES = 34, GUESS_LENGTH = 14, MAX_ROWS = 6;
+        const KOKUSHI_INDICES = [0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33];
+        const YAOCHU_INDICES = new Set(KOKUSHI_INDICES);
+        const WIND_NAMES = ['东', '南', '西', '北'];
+
+        const game = {
+            mode: 'daily', targetHand: [], currentGuess: [], pendingNumbers: [],
+            currentRow: 0, gameOver: false, gameWon: false, keyColors: new Array(TOTAL_TILE_TYPES).fill(''),
+            fieldWind: 0, selfWind: 0, isTsumo: true, guessHistory: [], theme: 'dark', dailyDate: '', targetYaku: []
+        };
+
+        const LS = {
+            get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+            set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } }
+        };
+
+        // 核心辅助方法
+        const getCounts = arr => arr.reduce((acc, val) => { acc[val]++; return acc; }, new Array(TOTAL_TILE_TYPES).fill(0));
+        const getTileName = i => i < 27 ? `${(i % 9) + 1}${['万', '筒', '索'][Math.floor(i / 9)]}` : WIND_NAMES.concat(['白', '发', '中'])[i - 27];
+        const sortGuessLikeTarget = guess => [...guess.slice(0, 13).sort((a, b) => a - b), guess[13]];
+
+        function mulberry32(seed) {
+            return () => {
+                seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+                let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+                t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+        }
+
+        function getTodaySeed() {
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            let hash = 0;
+            for (let i = 0; i < dateStr.length; i++) hash = ((hash << 5) - hash) + dateStr.charCodeAt(i) | 0;
+            return { seed: Math.abs(hash), dateStr };
+        }
+
+        // ============================================================
+        // 游戏状态与 UI 渲染
+        // ============================================================
+        function toggleTheme() {
+            game.theme = game.theme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', game.theme);
+            document.getElementById('theme-btn').innerText = game.theme === 'dark' ? '☀️' : '🌙';
+            LS.set('mw_theme', game.theme);
+        }
+
+        function switchMode(mode) {
+            if (mode === game.mode) return;
+            game.mode = mode;
+            document.getElementById('mode-daily').classList.toggle('active', mode === 'daily');
+            document.getElementById('mode-practice').classList.toggle('active', mode === 'practice');
+            document.getElementById('mode-hard').classList.toggle('active', mode === 'hard');
+            newGame();
+        }
+
+        function showMessage(msg, duration = 2000) {
+            const msgBox = document.getElementById('message');
+            msgBox.innerText = msg;
+            msgBox.classList.add('show-message');
+            clearTimeout(msgBox._timeout);
+            msgBox._timeout = setTimeout(() => msgBox.classList.remove('show-message'), duration);
+        }
+
+        function openModal(name) { if (name === 'stats') renderStats(); document.getElementById('modal-' + name).classList.add('show'); }
+        function closeModal(name) { document.getElementById('modal-' + name).classList.remove('show'); }
+        document.querySelectorAll('.modal-overlay').forEach(el => el.addEventListener('click', e => { if (e.target === el) el.classList.remove('show'); }));
+
+        function createBoard() {
+            const board = document.getElementById('board');
+            board.innerHTML = Array.from({ length: MAX_ROWS }, (_, r) =>
+                `<div class="row" id="row-${r}">` + Array.from({ length: GUESS_LENGTH }, (_, c) =>
+                    `<div class="cell" id="cell-${r}-${c}" ${c === 13 ? 'title="和牌（第14张）"' : ''}></div>`).join('') + `</div>`
+            ).join('');
+        }
+
+        function createKeyboard() {
+            const bounds = [0, 9, 18, 27, 34];
+            ['row-man', 'row-pin', 'row-sou', 'row-ji'].forEach((id, g) => {
+                const container = document.getElementById(id);
+                container.innerHTML = '';
+                for (let i = bounds[g]; i < bounds[g + 1]; i++) {
+                    const btn = document.createElement('button');
+                    btn.className = 'key'; btn.id = `key-${i}`;
+                    btn.innerText = TILES[i]; btn.title = getTileName(i);
+                    btn.onclick = () => addTile(i);
+                    container.appendChild(btn);
+                }
+            });
+        }
+
+        function updateGrid() {
+            for (let i = 0; i < GUESS_LENGTH; i++) {
+                const cell = document.getElementById(`cell-${game.currentRow}-${i}`);
+                cell.className = 'cell'; cell.innerText = ''; cell.title = i === 13 ? '和牌（第14张）' : '';
+                if (i < game.currentGuess.length) {
+                    cell.innerText = TILES[game.currentGuess[i]]; cell.classList.add('filled');
+                } else if (i - game.currentGuess.length < game.pendingNumbers.length) {
+                    cell.innerText = game.pendingNumbers[i - game.currentGuess.length];
+                    cell.classList.add('pending-number'); cell.title = '等待输入花色（按 M/P/S/Z）';
+                }
+            }
+        }
+
+        function applyKeyColors() {
+            for (let i = 0; i < TOTAL_TILE_TYPES; i++) {
+                const btn = document.getElementById(`key-${i}`);
+                if (btn) {
+                    btn.classList.remove('key-correct', 'key-present', 'key-absent');
+                    if (game.keyColors[i]) btn.classList.add(`key-${game.keyColors[i]}`);
+                }
+            }
+        }
+
+        function updateKeyboardColors(guess, colors) {
+            const rank = { '': 0, 'absent': 1, 'present': 2, 'correct': 3 };
+            guess.forEach((ti, i) => { if (rank[colors[i]] > rank[game.keyColors[ti] || '']) game.keyColors[ti] = colors[i]; });
+            applyKeyColors();
+        }
+
+        function renderBoardFromHistory() {
+            game.guessHistory.forEach((row, r) => row.forEach((cellData, i) => {
+                const cell = document.getElementById(`cell-${r}-${i}`);
+                if (cell) { cell.innerText = TILES[cellData.tile]; cell.className = `cell ${cellData.color}`; }
+            }));
+        }
+
+        // ============================================================
+        // 麻将生成与校验逻辑
+        // ============================================================
+        function generateTargetHand(rng = Math.random) {
+            let valid = false, counts = new Array(TOTAL_TILE_TYPES).fill(0), attempts = 0;
+            while (!valid && attempts++ < 8000) {
+                counts.fill(0);
+                const rand = rng();
+                if (rand < 0.02) { counts[KOKUSHI_INDICES[Math.floor(rng() * KOKUSHI_INDICES.length)]] = 2; KOKUSHI_INDICES.forEach(i => counts[i] = Math.max(counts[i], 1)); valid = true; }
+                else if (rand < 0.1) {
+                    const avail = Array.from({ length: TOTAL_TILE_TYPES }, (_, i) => i).sort(() => rng() - 0.5).slice(0, 7);
+                    avail.forEach(i => counts[i] = 2); valid = true;
+                } else valid = tryGenerateStandardHand(counts, rng);
+
+                if (valid = valid && counts.every(c => c <= 4)) {
+                    const allTiles = counts.flatMap((c, i) => Array(c).fill(i));
+                    const winningTile = allTiles.splice(Math.floor(rng() * allTiles.length), 1)[0];
+                    const fullHand = [...allTiles.sort((a, b) => a - b), winningTile];
+                    if (valid = checkHandValidity(counts, winningTile).valid) game.targetHand = fullHand;
+                }
+            }
+            if (!valid) game.targetHand = [1, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15, 19, 19, 6];
+        }
+
+        function tryGenerateStandardHand(counts, rng) {
+            counts[Math.floor(rng() * TOTAL_TILE_TYPES)] += 2;
+            for (let m = 0; m < 4; m++) {
+                if (rng() < 0.3) counts[rng() < 0.5 ? Math.floor(rng() * 3) * 9 + Math.floor(rng() * 7) + 1 : Math.floor(rng() * TOTAL_TILE_TYPES)] += 3;
+                else { const base = Math.floor(rng() * 3) * 9 + Math.floor(rng() * 7); counts[base]++; counts[base + 1]++; counts[base + 2]++; }
+            }
+            return counts.every(c => c <= 4);
+        }
+
+        function checkHandValidity(counts, winningTile) {
+            if (!counts.every(c => c <= 4)) return { valid: false, reason: '存在超过4张的同种牌' };
+            if (isKokushiShape(counts)) return { valid: true };
+            if (isSevenPairs(counts)) return { valid: true };
+            const decompositions = findAllDecompositions(counts);
+            if (decompositions.length > 0) {
+                if (!game.isTsumo && !hasYakuForRon(counts, winningTile))
+                    return { valid: false, reason: '无役！荣和必须至少有一个役' };
+                return { valid: true };
+            }
+            return { valid: false, reason: '无法构成有效的和牌型' };
+        }
+
+        function hasYakuForRon(counts, winningTile) {
+            const yakuList = getAllYakuFromCounts(counts, winningTile);
+            return yakuList.length > 0 && !(yakuList.length === 1 && yakuList[0] === '门清（无其他役）');
+        }
+
+        function getAllYakuFromCounts(counts, winningTile) {
+            if (isKokushiShape(counts)) return [counts[winningTile] === 2 ? '国士无双十三面' : '国士无双'];
+
+            const activeTiles = [];
+            for (let i = 0; i < TOTAL_TILE_TYPES; i++) if (counts[i] > 0) activeTiles.push(i);
+
+            const isTan = activeTiles.every(i => !YAOCHU_INDICES.has(i));
+            const isAllYaochu = activeTiles.every(i => YAOCHU_INDICES.has(i));
+            const hasJi = activeTiles.some(i => i >= 27);
+            const suitSet = new Set(activeTiles.filter(i => i < 27).map(i => i / 9 | 0));
+            const isChin = suitSet.size === 1 && !hasJi;
+            const isHon = suitSet.size === 1 && hasJi;
+
+            const meta = { activeTiles, isTan, isAllYaochu, hasJi, isChin, isHon };
+
+            const bestYaku = findAllDecompositions(counts)
+                .map(decomp => detectYakuFromDecomposition(counts, decomp, winningTile, meta))
+                .reduce((best, curr) => curr.length > best.length ? curr : best, []);
+
+            const yakumanList = ['四暗刻单骑', '四暗刻', '大三元', '大四喜', '小四喜', '字一色', '清老头', '绿一色', '九莲宝灯', '纯正九莲宝灯'];
+            const foundYakuman = bestYaku.filter(y => yakumanList.includes(y));
+            if (foundYakuman.length) return foundYakuman;
+            if (bestYaku.length) return bestYaku;
+
+            if (isSevenPairs(counts)) {
+                if (!suitSet.size) return ['字一色']; // 全是字牌
+                const qdYaku = ['七对子'];
+                if (isAllYaochu) qdYaku.push('混老头');
+                else if (isTan) qdYaku.push('断幺九');
+
+                if (isChin) qdYaku.push('清一色');
+                else if (isHon) qdYaku.push('混一色');
+                return qdYaku;
+            }
+
+            return [game.isTsumo ? '门清自摸' : '门清（无其他役）'];
+        }
+
+        function detectYakuFromDecomposition(counts, decomp, winningTile, meta) {
+            const yaku = [];
+            const { melds, pair } = decomp;
+            const { activeTiles, isTan, isAllYaochu, hasJi, isChin, isHon } = meta;
+
+            if (isChin) yaku.push('清一色');
+            else if (isHon) yaku.push('混一色');
+            if (isTan) yaku.push('断幺九');
+
+            if (counts[27 + game.selfWind] >= 3) yaku.push('役牌(自风)');
+            if (counts[27 + game.fieldWind] >= 3) yaku.push('役牌(场风)');
+            if (counts[31] >= 3) yaku.push('役牌(白)');
+            if (counts[32] >= 3) yaku.push('役牌(发)');
+            if (counts[33] >= 3) yaku.push('役牌(中)');
+
+            const sequences = melds.filter(m => m.type === 'sequence');
+            const triplets = melds.filter(m => m.type === 'triplet');
+
+            const isYakuhaiPair = pair >= 31 || pair === 27 + game.selfWind || pair === 27 + game.fieldWind;
+            if (sequences.length === 4 && !isYakuhaiPair && sequences.some(({ start }) =>
+                (winningTile === start && start % 9 !== 6) || (winningTile === start + 2 && start % 9 !== 0)
+            )) yaku.push('平和');
+
+            const pairsCnt = Object.values(sequences.reduce((acc, { start }) => (acc[start] = (acc[start] || 0) + 1, acc), {})).reduce((sum, c) => sum + (c >> 1), 0);
+            if (sequences.length === 4 && pairsCnt === 2) yaku.push('二杯口');
+            else if (pairsCnt >= 1) yaku.push('一杯口');
+
+            const seqSets = [new Set(), new Set(), new Set()];
+            sequences.forEach(({ start }) => seqSets[start / 9 | 0].add(start % 9));
+            if ([...seqSets[0]].some(n => seqSets[1].has(n) && seqSets[2].has(n))) yaku.push('三色同顺');
+            if (seqSets.some(set => set.has(0) && set.has(3) && set.has(6))) yaku.push('一气通贯');
+
+            const triSets = [new Set(), new Set(), new Set()];
+            triplets.forEach(({ tile }) => tile < 27 && triSets[tile / 9 | 0].add(tile % 9));
+            if ([...triSets[0]].some(n => triSets[1].has(n) && triSets[2].has(n))) yaku.push('三色同刻');
+
+            const dTri = triplets.filter(t => t.tile >= 31).length;
+            if (dTri === 3) yaku.push('大三元');
+            else if (dTri === 2 && pair >= 31) yaku.push('小三元');
+
+            const wTri = triplets.filter(t => t.tile >= 27 && t.tile <= 30).length;
+            if (wTri === 4) yaku.push('大四喜');
+            else if (wTri === 3 && pair >= 27 && pair <= 30) yaku.push('小四喜');
+
+            if (triplets.length === 4) yaku.push('对对和');
+
+            const ankou = triplets.filter(t => game.isTsumo || t.tile !== winningTile).length;
+            if (ankou === 4) yaku.push(pair === winningTile ? '四暗刻单骑' : '四暗刻');
+            else if (ankou >= 3) yaku.push('三暗刻');
+
+            if (isAllYaochu) {
+                yaku.push(!hasJi ? '清老头' : activeTiles.every(i => i >= 27) ? '字一色' : '混老头');
+            } else if (YAOCHU_INDICES.has(pair) && melds.every(m => m.type === 'triplet' ? YAOCHU_INDICES.has(m.tile) : m.start % 9 === 0 || m.start % 9 === 6)) {
+                yaku.push(hasJi ? '混全带幺九' : '纯全带幺九');
+            }
+
+            if (activeTiles.every(i => [19, 20, 21, 23, 25, 32].includes(i))) yaku.push('绿一色');
+
+            // 九莲宝灯
+            if (isChin) {
+                const base = (activeTiles[0] / 9 | 0) * 9;
+                const req = [3, 1, 1, 1, 1, 1, 1, 1, 3];
+                if (req.every((min, k) => counts[base + k] >= min)) {
+                    yaku.push(req.every((min, k) => counts[base + k] - (base + k === winningTile) === min) ? '纯正九莲宝灯' : '九莲宝灯');
+                }
+            }
+
+            return yaku;
+        }
+
+        function findAllDecompositions(counts) {
+            const results = [], used = new Array(TOTAL_TILE_TYPES).fill(0);
+            function backtrack(melds, pairIdx) {
+                if (melds.length === 4 && pairIdx !== -1) return results.push({ melds: [...melds], pair: pairIdx });
+                if (pairIdx === -1) {
+                    for (let i = 0; i < TOTAL_TILE_TYPES; i++) if (counts[i] - used[i] >= 2) { used[i] += 2; backtrack(melds, i); used[i] -= 2; }
+                } else {
+                    for (let i = 0; i < TOTAL_TILE_TYPES; i++) if (counts[i] - used[i] >= 3) { used[i] += 3; melds.push({ type: 'triplet', tile: i }); backtrack(melds, pairIdx); melds.pop(); used[i] -= 3; }
+                    for (let s = 0; s < 3; s++) for (let n = 0; n < 7; n++) {
+                        const i = s * 9 + n;
+                        if (counts[i] - used[i] > 0 && counts[i + 1] - used[i + 1] > 0 && counts[i + 2] - used[i + 2] > 0) {
+                            used[i]++; used[i + 1]++; used[i + 2]++;
+                            melds.push({ type: 'sequence', start: i }); backtrack(melds, pairIdx); melds.pop();
+                            used[i]--; used[i + 1]--; used[i + 2]--;
+                        }
+                    }
+                }
+            }
+            backtrack([], -1);
+            const unique = new Map();
+            results.forEach(res => unique.set(JSON.stringify({ melds: res.melds.map(m => m.type + (m.start ?? m.tile)).sort(), pair: res.pair }), res));
+            return [...unique.values()];
+        }
+
+        const isKokushiShape = counts => KOKUSHI_INDICES.every(i => counts[i] >= 1) && KOKUSHI_INDICES.reduce((s, i) => s + counts[i], 0) === 14;
+        const isSevenPairs = counts => counts.filter(c => c === 2).length === 7;
+
+        // ============================================================
+        // 用户交互
+        // ============================================================
+        function addTile(ti) {
+            if (game.gameOver || game.currentGuess.length >= GUESS_LENGTH) return;
+            game.pendingNumbers = [];
+            if (game.currentGuess.filter(x => x === ti).length >= 4) return showMessage('一种牌最多只能有4张哦～');
+            game.currentGuess.push(ti); updateGrid();
+        }
+
+        function deleteTile() {
+            if (game.gameOver) return;
+            game.pendingNumbers.length ? game.pendingNumbers.pop() : game.currentGuess.pop(); updateGrid();
+        }
+
+        function submitGuess() {
+            if (game.gameOver) return;
+            if (game.pendingNumbers.length) { game.pendingNumbers = []; updateGrid(); }
+            if (game.currentGuess.length < GUESS_LENGTH) return showMessage(`牌数不足14张（当前${game.currentGuess.length}张）`);
+
+            const counts = getCounts(game.currentGuess);
+            const vr = checkHandValidity(counts, game.currentGuess[13]);
+            if (!vr.valid) return showMessage(vr.reason || '非有效和牌型');
+
+            // 困难模式校验
+            if (game.mode === 'hard') {
+                const guessYaku = getAllYakuFromCounts(counts, game.currentGuess[13]);
+                const missing = game.targetYaku.filter(y => !guessYaku.includes(y));
+                if (missing.length > 0) {
+                    return showMessage(`困难模式：猜测必须包含目标的所有役种\n缺失：${missing.join(' · ')}`, 3000);
+                }
+            }
+
+            const guessCopy = sortGuessLikeTarget(game.currentGuess), targetCopy = [...game.targetHand];
+            const cellColors = new Array(GUESS_LENGTH).fill('absent');
+
+            guessCopy.forEach((ti, i) => { if (ti === targetCopy[i]) { cellColors[i] = 'correct'; targetCopy[i] = -1; guessCopy[i] = -2; } });
+            guessCopy.forEach((ti, i) => { if (ti >= 0) { const fi = targetCopy.indexOf(ti); if (fi !== -1) { cellColors[i] = 'present'; targetCopy[fi] = -1; } } });
+
+            const finalGuess = sortGuessLikeTarget(game.currentGuess);
+            game.guessHistory.push(finalGuess.map((tile, i) => ({ tile, color: cellColors[i] })));
+
+            let allCorrect = true;
+            finalGuess.forEach((ti, i) => {
+                const cell = document.getElementById(`cell-${game.currentRow}-${i}`);
+                cell.innerText = TILES[ti]; cell.className = `cell flip ${cellColors[i]}`;
+                if (cellColors[i] !== 'correct') allCorrect = false;
+            });
+
+            updateKeyboardColors(finalGuess, cellColors);
+
+            if (allCorrect) {
+                game.currentRow++;
+                showMessage(`🎉 恭喜！你猜对了！\n役种：${getAllYakuFromCounts(counts, finalGuess[13]).join(' · ')}`, 4000);
+                game.gameOver = game.gameWon = true;
+                game.targetHand.forEach(ti => game.keyColors[ti] = 'correct'); applyKeyColors();
+                if (game.mode === 'daily') {
+                    addStat(true, game.currentRow);
+                    LS.set('mw_daily_' + game.dailyDate, { guessHistory: game.guessHistory, gameOver: game.gameOver, gameWon: game.gameWon });
+                }
+                setTimeout(() => openModal('stats'), 2000); return;
+            }
+
+            game.currentRow++; game.currentGuess = [];
+            if (game.currentRow >= MAX_ROWS) {
+                showMessage(`😢 游戏结束\n答案是: ${game.targetHand.map(i => TILES[i]).join(' ')}`, 6000);
+                game.gameOver = true;
+                if (game.mode === 'daily') {
+                    addStat(false, 0);
+                    LS.set('mw_daily_' + game.dailyDate, { guessHistory: game.guessHistory, gameOver: game.gameOver, gameWon: game.gameWon });
+                }
+                setTimeout(() => openModal('stats'), 2000);
+            }
+        }
+
+        function showHint() {
+            if (game.gameOver) return;
+            const yakuList = getAllYakuFromCounts(getCounts(game.targetHand), game.targetHand[13]);
+            showMessage(`💡 答案役种提示：\n场风: ${WIND_NAMES[game.fieldWind]}  自风: ${WIND_NAMES[game.selfWind]}\n和牌: ${game.isTsumo ? '自摸' : '荣和'}\n役种: ${yakuList.length ? yakuList.join(' · ') : '无役（仅限自摸）'}`, 6000);
+        }
+
+        // ============================================================
+        // 游戏流转控制
+        // ============================================================
+        function newGame() {
+            document.getElementById('btn-new-game').style.display = (game.mode === 'daily') ? 'none' : '';
+            document.getElementById('btn-hint').style.display = (game.mode === 'hard') ? 'none' : '';
+            Object.assign(game, { targetHand: [], currentGuess: [], pendingNumbers: [], currentRow: 0, gameOver: false, gameWon: false, keyColors: new Array(TOTAL_TILE_TYPES).fill(''), guessHistory: [], targetYaku: [] });
+
+            if (game.mode === 'daily') {
+                const { seed, dateStr } = getTodaySeed(); game.dailyDate = dateStr;
+                const rng = mulberry32(seed);
+                game.fieldWind = Math.floor(rng() * 2); game.selfWind = Math.floor(rng() * 4); game.isTsumo = rng() < 0.5;
+                generateTargetHand(rng);
+
+                const saved = LS.get('mw_daily_' + dateStr, null);
+                if (saved && saved.guessHistory) {
+                    game.guessHistory = saved.guessHistory; game.currentRow = game.guessHistory.length;
+                    if (saved.gameOver) { game.gameOver = true; game.gameWon = saved.gameWon; }
+                    const rank = { '': 0, 'absent': 1, 'present': 2, 'correct': 3 };
+                    game.guessHistory.forEach(row => row.forEach(c => { if (rank[c.color] > rank[game.keyColors[c.tile] || '']) game.keyColors[c.tile] = c.color; }));
+                }
+            } else {
+                game.fieldWind = Math.floor(Math.random() * 2); game.selfWind = Math.floor(Math.random() * 4); game.isTsumo = Math.random() < 0.5;
+                generateTargetHand(Math.random);
+            }
+
+            // 计算目标役种并展示
+            game.targetYaku = getAllYakuFromCounts(getCounts(game.targetHand), game.targetHand[13]);
+            const hardInfo = document.getElementById('hard-mode-info');
+            if (game.mode === 'hard') {
+                hardInfo.style.display = 'block';
+                hardInfo.innerText = '🎯 目标役种：' + (game.targetYaku.length ? game.targetYaku.join(' · ') : '无役');
+            } else {
+                hardInfo.style.display = 'none';
+            }
+
+            document.getElementById('field-wind-display').innerHTML = TILES[27 + game.fieldWind] + ' ' + WIND_NAMES[game.fieldWind];
+            document.getElementById('self-wind-display').innerHTML = TILES[27 + game.selfWind] + ' ' + WIND_NAMES[game.selfWind];
+            document.getElementById('win-method-display').innerHTML = game.isTsumo ? '🚀 自摸' : '🎯 荣和';
+            createBoard(); createKeyboard(); renderBoardFromHistory(); applyKeyColors(); closeModal('stats'); closeModal('info');
+        }
+
+        // ============================================================
+        // 物理键盘监听
+        // ============================================================
+        document.addEventListener('keydown', e => {
+            if (game.gameOver) return e.key === 'Enter' && closeModal('stats');
+            const k = e.key.toLowerCase();
+            if (k === 'backspace' || k === 'delete') { e.preventDefault(); deleteTile(); }
+            else if (k === 'enter') { e.preventDefault(); submitGuess(); }
+            else if (/^[1-9]$/.test(k)) {
+                e.preventDefault();
+                if (game.currentGuess.length + game.pendingNumbers.length < GUESS_LENGTH) { game.pendingNumbers.push(+k); updateGrid(); }
+            } else if (['m', 'p', 's', 'z'].includes(k) && game.pendingNumbers.length > 0) {
+                e.preventDefault();
+                if (game.currentGuess.length + game.pendingNumbers.length > GUESS_LENGTH) { game.pendingNumbers = []; return updateGrid(); }
+                const indices = game.pendingNumbers.map(n => {
+                    const base = { m: 0, p: 9, s: 18, z: 27 }[k], max = k === 'z' ? 7 : 9;
+                    return (base !== undefined && n >= 1 && n <= max) ? base + n - 1 : -1;
+                });
+                if (indices.includes(-1)) return showMessage(`无效代码: ${game.pendingNumbers[indices.indexOf(-1)]}${k}`), updateGrid();
+                const tmpCounts = getCounts(game.currentGuess);
+                for (let ti of indices) if (++tmpCounts[ti] > 4) return showMessage('一种牌最多只能有4张哦～'), updateGrid();
+                game.currentGuess.push(...indices); game.pendingNumbers = []; updateGrid();
+            }
+        });
+
+        // ============================================================
+        // 统计与分享逻辑
+        // ============================================================
+        const getStats = () => LS.get('mw_stats', { played: 0, wins: 0, currentStreak: 0, maxStreak: 0, dist: [0, 0, 0, 0, 0, 0] });
+        function addStat(won, tries) {
+            const stats = getStats(); stats.played++;
+            if (won) { stats.wins++; stats.maxStreak = Math.max(stats.maxStreak, ++stats.currentStreak); if (tries >= 1 && tries <= 6) stats.dist[tries - 1]++; }
+            else stats.currentStreak = 0;
+            LS.set('mw_stats', stats);
+        }
+
+        function renderStats() {
+            if (game.mode === 'practice' || game.mode === 'hard') {
+                document.getElementById('stats-content').style.display = 'none'; document.getElementById('practice-stats').style.display = 'block';
+                document.getElementById('practice-tries').innerText = game.guessHistory.length;
+                document.getElementById('stats-title').innerText = game.mode === 'hard' ? '🔥 困难练习' : '♾️ 练习模式';
+                return;
+            }
+            document.getElementById('stats-content').style.display = 'block'; document.getElementById('practice-stats').style.display = 'none'; document.getElementById('stats-title').innerText = '📊 每日统计';
+            const stats = getStats();
+            document.getElementById('stat-played').innerText = stats.played; document.getElementById('stat-winrate').innerText = stats.played ? Math.round(stats.wins / stats.played * 100) : 0;
+            document.getElementById('stat-streak').innerText = stats.currentStreak; document.getElementById('stat-maxstreak').innerText = stats.maxStreak;
+            const container = document.getElementById('dist-container'), maxDist = Math.max(...stats.dist, 1);
+            container.innerHTML = stats.dist.map((d, i) => `<div class="dist-row"><div class="guess-num">${i + 1}</div><div class="dist-bar ${game.gameWon && game.currentRow === i + 1 ? 'green' : 'gray'}" style="width: ${Math.max(8, d / maxDist * 100)}%">${d}</div></div>`).join('');
+        }
+
+        function shareResult() {
+            if (game.mode !== 'daily') return showMessage('练习模式无法分享');
+            if (!game.guessHistory.length) return showMessage('还没有完成的局');
+            const emoji = { correct: '🟩', present: '🟨', absent: '⬜' };
+            const text = `立直麻将Wordle ${game.dailyDate} ${game.gameWon ? game.guessHistory.length : 'X'}/${MAX_ROWS}\n${location.origin}${location.pathname}\n\n` +
+                game.guessHistory.map(row => row.map((c, i) => emoji[c.color] + (i === 12 ? ' ' : '')).join('')).join('\n');
+            navigator.clipboard.writeText(text).then(() => showMessage('已复制到剪贴板！')).catch(() => showMessage(text, 5000));
+        }
+
+        function updateCountdown() {
+            if (game.mode !== 'daily') return document.getElementById('countdown').innerText = '';
+            const now = new Date(), diff = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now;
+            const pad = n => String(Math.floor(n)).padStart(2, '0');
+            document.getElementById('countdown').innerText = `下期题目\n⏰ ${pad(diff / 3600000)}:${pad(diff % 3600000 / 60000)}:${pad(diff % 60000 / 1000)}`;
+        }
+
+        // 初始化
+        game.theme = LS.get('mw_theme', 'dark'); document.body.setAttribute('data-theme', game.theme); document.getElementById('theme-btn').innerText = game.theme === 'dark' ? '☀️' : '🌙';
+        newGame(); setInterval(updateCountdown, 1000); updateCountdown();
+    </script>
+</body>
+
+</html>
