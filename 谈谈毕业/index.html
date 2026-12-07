@@ -64,7 +64,7 @@
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
                     <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,444</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,445</dd></div>
                     <div class="sidebar-stat"><dt>运行</dt><dd>263&thinsp;天</dd></div>
                 </dl>
             </div>
@@ -194,4 +194,604 @@
 <div id="comments" class="comments-area">
     
         <h2 class="comments-title">2 条评论</h2>
-    <ol class="comment-list">
+    <ol class="comment-list"><li id="comment-76" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="刘郎" src="https://gravatar.loli.net/avatar/cd4f878f16f1c9c09ceb9e575b7eb495?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://liuz.cn/" target="_blank" rel="external nofollow ugc noopener">刘郎</a></div><div class="comment-metadata"><a href="index.html#comment-76"><time datetime="2026-12-03T09:37:00+08:00">2026-12-03 09:37</time></a></div></footer><div class="comment-content">脚踏实地 踏踏实实  过好当下 足矣</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="76" data-author="刘郎" aria-label="回复 刘郎">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-79" class="comment comment-by-admin"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@刘郎</span></span><a href="index.html#comment-79"><time datetime="2026-12-03T09:45:39+08:00">2026-12-03 09:45</time></a></div></footer><div class="comment-content">是的，只要自己过得好，每太大必要去在意别人的看法，生活是自己的，别人没资格指指点点</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="79" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol></li></ol>    
+            <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
+    <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
+        <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf" value="5b2dd7ff2c89d8ac464cc7738c829c8e3246ceb84477a18101998f2823953156">        <input type="hidden" name="post_id" value="1641">
+        <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
+        <p class="comment-reply-notice" id="comment-reply-notice" hidden>
+            <span>正在回复 <strong id="comment-reply-target"></strong></span>
+            <button type="button" class="comment-reply-cancel" id="comment-reply-cancel">取消回复</button>
+        </p>
+        <p class="comment-form-author">
+            <label for="author">昵称 <span class="required">*</span></label>
+            <input id="author" name="author" type="text" value="" size="30" maxlength="245" autocomplete="name" required>
+        </p>
+        <p class="comment-form-email">
+            <label for="email">邮箱 <span class="required">*</span></label>
+            <input id="email" name="email" type="email" value="" size="30" maxlength="100" autocomplete="email" required>
+        </p>
+        <p class="comment-form-url">
+            <label for="url">网站 <span class="optional">可选</span></label>
+            <input id="url" name="url" type="text" inputmode="url" value="" size="30" maxlength="200" placeholder="https://example.com" autocomplete="url">
+        </p>
+        <p class="comment-form-comment">
+            <label for="comment">评论内容</label>
+            <textarea id="comment" name="comment" cols="45" rows="6" required maxlength="5000"></textarea>
+        </p>
+        <p class="comment-form-honeypot" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;">
+            <label for="comment_hp">请勿填写</label>
+            <input type="text" id="comment_hp" name="comment_hp" tabindex="-1" autocomplete="new-password">
+        </p>
+        <p class="comment-form-image">
+            <label for="comment-image">配图 <span class="optional">可选，最大 3MB</span></label>
+            <input id="comment-image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+            <span class="comment-image-hint">上传后会自动去掉照片里的拍摄地点等信息。</span>
+            <img id="comment-image-preview" alt="" hidden>
+        </p>
+        <p class="form-submit">
+            <button type="submit" class="submit">提交评论</button>
+        </p>
+    </form>
+    <script>
+    (function () {
+        // 选图后本地预览（不传服务器）
+        var fileInput = document.getElementById('comment-image');
+        var preview = document.getElementById('comment-image-preview');
+        if (fileInput && preview) {
+            fileInput.addEventListener('change', function () {
+                var f = fileInput.files && fileInput.files[0];
+                if (!f) { preview.hidden = true; preview.removeAttribute('src'); return; }
+                if (f.size > 3 * 1024 * 1024) {
+                    alert('图片超过 3MB，换一张小一点的吧');
+                    fileInput.value = '';
+                    preview.hidden = true;
+                    return;
+                }
+                preview.src = URL.createObjectURL(f);
+                preview.hidden = false;
+            });
+        }
+        var form = document.getElementById('commentform');
+        if (!form) return;
+        var parentInput = document.getElementById('comment-parent-id');
+        var textarea = document.getElementById('comment');
+        var title = document.getElementById('reply-title');
+        var notice = document.getElementById('comment-reply-notice');
+        var target = document.getElementById('comment-reply-target');
+        var cancel = document.getElementById('comment-reply-cancel');
+        var defaultTitle = title ? title.textContent : '';
+
+        function setReply(id, author) {
+            if (!parentInput) return;
+            var replying = id && id !== '0';
+            parentInput.value = replying ? id : '0';
+            if (notice) notice.hidden = !replying;
+            if (target) target.textContent = replying ? (author || '') : '';
+            if (title) title.textContent = replying ? '回复 ' + (author || '') + '：' : defaultTitle;
+        }
+
+        document.querySelectorAll('.comment-reply-link').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setReply(btn.getAttribute('data-comment-id'), btn.getAttribute('data-author'));
+                if (textarea) {
+                    // 先聚焦再滚动：手机软键盘弹出会改变可视区域，顺序反了会把表单顶出屏幕
+                    try { textarea.focus({ preventScroll: true }); } catch (e) { textarea.focus(); }
+                }
+                form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        if (cancel) {
+            cancel.addEventListener('click', function () {
+                setReply('0', '');
+                if (textarea) {
+                    try { textarea.focus({ preventScroll: true }); } catch (e) { textarea.focus(); }
+                }
+            });
+        }
+
+        if (title) {
+            title.addEventListener('click', function () {
+                if (parentInput && parentInput.value !== '0') setReply('0', '');
+            });
+        }
+    })();
+    </script>
+    </div>
+                    </div>
+    </div>
+</main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-actions-grid">
+                <div class="footer-actions">
+            <details class="donate-details">
+                <summary>
+                    <span class="donate-summary-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.7-7.5 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                    </span>
+                    <span class="donate-summary-text">打赏支持</span>
+                    <span class="donate-chevron" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                </summary>
+                <div class="donate-box">
+                    <p class="donate-desc">如果你觉得不错，可以打赏作者，谢谢，好人一生平安</p>                    <div class="donate-methods">
+                                                                                <figure class="donate-method">
+                                                                <span class="donate-qr-wrap"><img class="donation-qr" src="../wp-content/uploads/2026/04/73d4848a2772e142157e5deb26b789fe.jpg" alt="微信打赏二维码" loading="lazy" decoding="async" width="150" height="150"></span>
+                                                                <figcaption>
+                                    <span class="donate-badge donate-badge--wechat">微信</span>
+                                    <span class="donate-hint">扫码打赏</span>                                </figcaption>
+                            </figure>
+                                                                                <figure class="donate-method">
+                                                                <span class="donate-qr-wrap"><img class="donation-qr" src="../wp-content/uploads/2026/04/64e9162ef196cdd4ce52c71c827ae72e.jpg" alt="支付宝打赏二维码" loading="lazy" decoding="async" width="150" height="150"></span>
+                                                                <figcaption>
+                                    <span class="donate-badge donate-badge--alipay">支付宝</span>
+                                    <span class="donate-hint">扫码打赏</span>                                </figcaption>
+                            </figure>
+                                            </div>
+                </div>
+            </details>
+        </div>
+        
+                <div class="footer-links-showcase">
+            <h3 class="footer-links-showcase-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                友情链接
+                <span class="footer-links-count">19</span>
+            </h3>
+            <div class="footer-links-groups">
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">组织<span class="footer-links-group-count">7</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" class="footer-link-mini" title="访问 开往">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.travellings.cn/assets/travelling.png" alt="开往" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(25, 60%, 55%), hsl(65, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">开</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">开往</span>
+                        </a>
+                                                                        <a href="https://bloghui.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客汇">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://bloghui.com/assets/brand/mark-128.png" alt="博客汇" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(131, 60%, 55%), hsl(171, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客汇</span>
+                        </a>
+                                                                        <a href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener" class="footer-link-mini" title="访问 十年之约">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="十年之约" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(314, 60%, 55%), hsl(354, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">十</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">十年之约</span>
+                        </a>
+                                                                        <a href="https://bf.zzxworld.com/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 BlogFinder">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://bf.zzxworld.com/images/favicon.png" alt="BlogFinder" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(292, 60%, 55%), hsl(332, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">B</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">BlogFinder</span>
+                        </a>
+                                                                        <a href="https://www.blogsclub.org/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客俱乐部">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://leenet.xyz/blogsclub.png" alt="博客俱乐部" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(332, 60%, 55%), hsl(12, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客俱乐部</span>
+                        </a>
+                                                                        <a href="https://bo.ke/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 博客大联盟">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://mmcl.net/usr/uploads/2026/11/1479516325.png" alt="博客大联盟" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(9, 60%, 55%), hsl(49, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">博</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">博客大联盟</span>
+                        </a>
+                                                                        <a href="https://icp.gov.moe/?keyword=20265731" target="_blank" rel="noopener" class="footer-link-mini" title="访问 萌ICP备20265731号">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://icp.gov.moe/images/gov.svg" alt="萌ICP备20265731号" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(40, 60%, 55%), hsl(80, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">萌</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">萌ICP备20265731号</span>
+                        </a>
+                                            </div>
+                </section>
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">好友<span class="footer-links-group-count">11</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://www.pldduck.com" target="_blank" rel="noopener" class="footer-link-mini" title="访问 跑路的duck">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://www.pldduck.com/logo.png" alt="跑路的duck" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(61, 60%, 55%), hsl(101, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">跑</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">跑路的duck</span>
+                        </a>
+                                                                        <a href="http://rainzt.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 朝朝听雨">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://rainzt.cn/zzty.gif" alt="朝朝听雨" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(254, 60%, 55%), hsl(294, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">朝</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">朝朝听雨</span>
+                        </a>
+                                                                        <a href="https://flashj.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 闪界">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://cdn.mousebomb.org/BombOnBoard258.gif" alt="闪界" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(281, 60%, 55%), hsl(321, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">闪</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">闪界</span>
+                        </a>
+                                                                        <a href="https://yxgoa.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 云奚小屋">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://img.imgla.net/free/69db4353977d9.jpg" alt="云奚小屋" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(340, 60%, 55%), hsl(20, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">云</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">云奚小屋</span>
+                        </a>
+                                                                        <a href="https://www.inspirecl.asia" target="_blank" rel="noopener" class="footer-link-mini" title="访问 沿途的风景-全栈开发笔记">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://qn.inspirecl.asia/2026/11/129161281.ico" alt="沿途的风景-全栈开发笔记" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(199, 60%, 55%), hsl(239, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">沿</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">沿途的风景-全栈开发笔记</span>
+                        </a>
+                                                                        <a href="https://python-abc.xyz/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 python运维开发">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://python-abc.xyz/static/img/logo-large.png" alt="python运维开发" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(232, 60%, 55%), hsl(272, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">p</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">python运维开发</span>
+                        </a>
+                                                                        <a href="https://leenet.xyz" target="_blank" rel="noopener" class="footer-link-mini" title="访问 里世界">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://leenet.xyz/avatar.png" alt="里世界" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(107, 60%, 55%), hsl(147, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">里</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">里世界</span>
+                        </a>
+                                                                        <a href="https://www.io.hk.cn" target="_blank" rel="noopener" class="footer-link-mini" title="访问 牢废物的博客">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://weavatar.com/avatar/a41cf00f35de0918d7bba5e50e399acb?d=mp" alt="牢废物的博客" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(127, 60%, 55%), hsl(167, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">牢</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">牢废物的博客</span>
+                        </a>
+                                                                        <a href="https://www.linexic.top" target="_blank" rel="noopener" class="footer-link-mini" title="访问 LineXic&#039;s website">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://github.com/LineXic.png" alt="LineXic&#039;s website" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(33, 60%, 55%), hsl(73, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">L</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">LineXic&#039;s website</span>
+                        </a>
+                                                                        <a href="https://www.ikuyu.com" target="_blank" rel="noopener" class="footer-link-mini" title="访问 爱酷语">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://oss.ikuyu.com/site/avatars/biming.png" alt="爱酷语" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(95, 60%, 55%), hsl(135, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">爱</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">爱酷语</span>
+                        </a>
+                                                                        <a href="https://goblincwl.site/" target="_blank" rel="noopener" class="footer-link-mini" title="访问 微光集">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="https://goblincwl.site/static/Profile_compressed.png" alt="微光集" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(173, 60%, 55%), hsl(213, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">微</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">微光集</span>
+                        </a>
+                                            </div>
+                </section>
+                                <section class="footer-links-group">
+                    <h4 class="footer-links-group-title">本站<span class="footer-links-group-count">1</span></h4>
+                    <div class="footer-links-mini-grid">
+                                                                        <a href="https://suyihang15.github.io" target="_blank" rel="noopener" class="footer-link-mini" title="访问 苏的小站（备份站点）">
+                            <div class="footer-link-mini-avatar">
+                                                                <img src="../assets/site-icon.png" alt="苏的小站（备份站点）" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('no-image');this.parentElement.style.background='linear-gradient(135deg, hsl(8, 60%, 55%), hsl(48, 65%, 45%))';this.nextElementSibling.style.display='flex';">
+                                <span class="footer-link-mini-letter" style="display:none;">苏</span>
+                                                            </div>
+                            <span class="footer-link-mini-name">苏的小站（备份站点）</span>
+                        </a>
+                                            </div>
+                </section>
+                            </div>
+                        <a href="../友链/index.html" class="footer-links-more">查看全部友链
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+                    </div>
+            </div>
+    
+    <div class="footer-meta">
+        <p>© 2026 <a href="../index.html" rel="home">苏的小站</a> · <a href="https://suyihang15.com/" rel="author">suyihang15</a> · MIT License</p>
+        <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
+            <span class="site-uptime-dot" aria-hidden="true"></span>
+            已稳定运行
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796657728650">
+                <span class="site-uptime-num" data-unit="d">263</span> 天
+                <span class="site-uptime-num" data-unit="h">23</span> 时
+                <span class="site-uptime-num" data-unit="m">35</span> 分
+                <span class="site-uptime-num" data-unit="s">28</span> 秒
+            </span>
+        </p>
+        <p>
+            <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener nofollow">黔ICP备2025059479号-1</a>             ·             <a href="https://beian.mps.gov.cn" target="_blank" rel="noopener nofollow">贵公网安备52062402000238号</a>        </p>
+        <p><a href="../友链/index.html">友链</a></p>    </div>
+    </div>
+</footer>
+</div><!-- /.site-content -->
+</div><!-- /.site-wrapper -->
+<button class="back-to-top" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+</button>
+<button class="reading-mode-toggle" aria-label="阅读模式" title="阅读模式">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+    </svg>
+</button>
+
+<link rel="stylesheet" href="../assets/whale/dsh-whale-moe.css%3Fv=1796653173.css">
+<script src="../assets/whale/whale-moe-core.js%3Fv=1796653173"></script>
+<script src="../assets/whale/dsh-whale-moe.js%3Fv=1796653173" defer></script>
+<script>
+// 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
+document.addEventListener('click', function (e) {
+  var frame = e.target.closest && e.target.closest('[data-dsh-whale-frame]');
+  if (!frame) return;
+  var fab = document.getElementById('ai-fab');
+  if (fab) fab.click();
+});
+</script>
+<!-- ============ 站内 AI 助手（后台可关；问题不落库） ============ -->
+<style>
+/* 全部用站点自己的设计变量（--primary / --radius / --shadow / --border），
+   这样换主题、切深色都会自动跟着变，不会像贴上去的野组件。 */
+#ai-fab{position:fixed;right:190px;bottom:32px;z-index:900;display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;padding:0;border-radius:var(--radius-full);border:1px solid var(--border);
+  background:var(--bg-card);color:var(--text-secondary);cursor:pointer;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:var(--shadow-sm);transition:var(--transition)}
+#ai-fab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#ai-fab:hover{color:var(--primary);border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow)}
+#ai-fab::after{content:attr(data-tip);position:absolute;right:50px;top:50%;transform:translateY(-50%) translateX(4px);
+  white-space:nowrap;font-size:.75rem;color:var(--text-secondary);background:var(--bg-card-solid);
+  border:1px solid var(--border);border-radius:var(--radius-xs);padding:.2rem .55rem;opacity:0;pointer-events:none;
+  transition:var(--transition);box-shadow:var(--shadow-sm)}
+#ai-fab:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+
+#ai-panel{position:fixed;right:14px;bottom:224px;z-index:901;width:min(92vw,320px);height:min(56vh,420px);
+  display:flex;flex-direction:column;background:var(--bg-card-solid, #fff);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s cubic-bezier(.4,0,.2,1),transform .25s cubic-bezier(.4,0,.2,1)}
+#ai-panel[data-open="1"]{opacity:1;transform:none;pointer-events:auto}
+/* 右下角收窄，像从她那边说出来的气泡 */
+#ai-panel{border-bottom-right-radius:6px}
+
+
+.ai-head{display:flex;align-items:center;gap:.55rem;padding:.7rem 1rem;border-bottom:1px solid var(--border)}
+.ai-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--bg-secondary)}
+.ai-id{flex:1;display:flex;align-items:baseline;gap:.5rem;min-width:0}
+.ai-id b{font-size:.9rem;font-weight:600;color:var(--text)}
+.ai-id span{font-size:.74rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-icobtn{border:0;background:transparent;color:var(--text-muted);cursor:pointer;padding:.3rem;border-radius:var(--radius-xs);
+  display:inline-flex;transition:var(--transition)}
+.ai-icobtn:hover{background:var(--bg-secondary);color:var(--text)}
+.ai-icobtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.ai-log{flex:1;overflow-y:auto;padding:1.05rem 1.05rem .5rem;display:flex;flex-direction:column;gap:.8rem}
+.ai-log::-webkit-scrollbar{width:6px}
+.ai-log::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.ai-row{display:flex;gap:.55rem;align-items:flex-start}
+.ai-row.user{justify-content:flex-end}
+.ai-mini{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:0 0 28px;background:var(--bg-secondary)}
+.ai-msg{max-width:74%;padding:.6rem .85rem;border-radius:var(--radius);font-size:.9rem;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.ai-row.bot .ai-msg{background:var(--bg-secondary);color:var(--text);border:1px solid var(--border)}
+.ai-row.user .ai-msg{background:var(--primary);color:#fff}
+.ai-foot{display:flex;gap:.4rem;padding:.1rem 1.05rem .3rem;flex-wrap:wrap;align-items:center}
+.ai-foot .grow{flex:1}
+.ai-chip{font:inherit;font-size:.76rem;color:var(--text-secondary);background:var(--bg-secondary);
+  border:1px solid var(--border);border-radius:var(--radius-full);padding:.28rem .65rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:var(--transition);text-decoration:none}
+.ai-chip:hover{border-color:var(--primary);color:var(--primary)}
+.ai-chips{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 1.05rem .4rem}
+.ai-chips button{font:inherit;font-size:.79rem;color:var(--text-secondary);background:var(--bg-secondary);
+  border:1px solid var(--border);border-radius:var(--radius-full);padding:.32rem .75rem;cursor:pointer;transition:var(--transition)}
+.ai-chips button:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+.ai-dots{display:inline-flex;gap:3px;align-items:center;height:20px}
+.ai-dots i{width:5px;height:5px;border-radius:50%;background:var(--text-muted);opacity:.6;animation:aiBounce 1.1s infinite}
+.ai-dots i:nth-child(2){animation-delay:.15s}
+.ai-dots i:nth-child(3){animation-delay:.3s}
+@keyframes aiBounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+
+.ai-form{display:flex;gap:.5rem;align-items:center;padding:.55rem .75rem .8rem}
+.ai-form input{flex:1;height:44px;padding:0 .95rem;border:1px solid transparent;border-radius:var(--radius-sm);
+  background:var(--bg-secondary);color:var(--text);font:inherit;font-size:.9rem;outline:none;transition:var(--transition)}
+.ai-form input::placeholder{color:var(--text-muted)}
+.ai-form input:focus{background:var(--bg-card-solid);border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.ai-send{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:var(--radius-full);background:var(--primary);color:#fff;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:var(--transition)}
+.ai-send:hover{background:var(--primary-hover)}
+.ai-send:disabled{background:var(--bg-secondary);color:var(--text-muted);cursor:default}
+.ai-send svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai-tip{font-size:.68rem;color:var(--text-muted);text-align:center;padding:0 0 .55rem}
+
+/* 让她真的“活”起来：原版只有 3px 呼吸位移，博客没有宿主事件，看着像张静图。
+   这里用自己的关键帧（呼吸 + 轻微左右摆动 + 偶尔歪头），用 !important 盖过她的规则。 */
+[data-dsh-whale-root] [data-dsh-whale-frame]{
+  transform-origin: 50% 92%;
+  animation: syhWhaleSway 7.2s ease-in-out infinite !important;
+}
+@keyframes syhWhaleSway{
+  0%   {transform: translateY(0)      rotate(-1deg)}
+  18%  {transform: translateY(-3px)   rotate(0deg)}
+  38%  {transform: translateY(-1px)   rotate(1.1deg)}
+  55%  {transform: translateY(-3.5px) rotate(1.6deg)}
+  72%  {transform: translateY(-1px)   rotate(.2deg)}
+  88%  {transform: translateY(-2px)   rotate(-.6deg)}
+  100% {transform: translateY(0)      rotate(-1deg)}
+}
+@media (prefers-reduced-motion: reduce){
+  [data-dsh-whale-root] [data-dsh-whale-frame]{animation: none !important}
+}
+
+/* 游戏页：她要盖在游戏上，直接不显示（正文里也没有遮挡） */
+body.page-template-page-game [data-dsh-whale-root],
+body.page-template-page-game #ai-fab,
+body.page-template-page-game #ai-panel { display: none !important; }
+
+/* 手机：同一个气泡，贴边显示；鲸鱼娘缩小到右下角 */
+@media (max-width: 768px){
+  #ai-fab{right:118px;bottom:26px;width:36px;height:36px}
+  #ai-panel{right:10px;left:auto;bottom:186px;width:min(94vw,340px);height:min(64vh,460px);border-radius:16px}
+  [data-dsh-whale-root]{transform:scale(.82);transform-origin:100% 100%}
+}
+</style>
+
+<button type="button" id="ai-fab" aria-expanded="false" aria-label="和鲸鱼娘聊聊" data-tip="和鲸鱼娘聊聊">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.3 9.3 0 0 1-3.6-.7L3 21l1.4-4.1A8.2 8.2 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+</button>
+
+<div id="ai-panel" role="dialog" aria-label="站内 AI 助手" data-open="0">
+  <div class="ai-head">
+    <img class="ai-avatar" src="../assets/whale/generated/dsh-whale-state-idle-cute.webp" alt="">
+    <div class="ai-id"><b>鲸鱼娘</b><span>在听</span></div>
+    <button type="button" class="ai-icobtn" id="ai-clear" aria-label="清空对话" title="清空对话">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+    </button>
+    <button type="button" class="ai-icobtn" id="ai-close" aria-label="关闭">
+      <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="ai-log" id="ai-log"></div>
+  <div class="ai-foot" id="ai-foot"></div>
+  <form class="ai-form" id="ai-form">
+    <input type="text" id="ai-input" maxlength="300" placeholder="问问鲸鱼娘…" autocomplete="off">
+    <button type="submit" class="ai-send" id="ai-send" aria-label="发送" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
+  </form>
+  <div class="ai-tip">回答可能不准 · 问题不会被保存</div>
+</div>
+
+<script>
+(function () {
+  if (/\.github\.io$/.test(location.hostname)) return;
+  var fab   = document.getElementById('ai-fab'),
+      panel = document.getElementById('ai-panel'),
+      log   = document.getElementById('ai-log'),
+      foot  = document.getElementById('ai-foot'),
+      form  = document.getElementById('ai-form'),
+      input = document.getElementById('ai-input'),
+      send  = document.getElementById('ai-send'),
+      avatar = '/assets/whale/generated/dsh-whale-state-idle-cute.webp',
+      busy = false, greeted = false;
+
+  function scroll() { log.scrollTop = log.scrollHeight; }
+
+  function row(role) {
+    var r = document.createElement('div');
+    r.className = 'ai-row ' + role;
+    if (role === 'bot') {
+      var img = document.createElement('img');
+      img.className = 'ai-mini'; img.src = avatar; img.alt = '';
+      r.appendChild(img);
+    }
+    var b = document.createElement('div');
+    b.className = 'ai-msg';
+    r.appendChild(b);
+    log.appendChild(r);
+    scroll();
+    return b;
+  }
+
+  function say(text, role) {
+    var b = row(role);
+    b.textContent = text;
+    scroll();
+    return b;
+  }
+
+  function typing() {
+    var b = row('bot');
+    b.innerHTML = '<span class="ai-dots"><i></i><i></i><i></i></span>';
+    return b.parentNode;
+  }
+
+  function setFoot(refs) {
+    foot.innerHTML = '';
+    if (refs && refs.length) {
+      refs.forEach(function (r) {
+        var a = document.createElement('a');
+        a.className = 'ai-chip'; a.href = r.url; a.textContent = '↗ ' + r.title;
+        foot.appendChild(a);
+      });
+      var g = document.createElement('span'); g.className = 'grow'; foot.appendChild(g);
+    }
+  }
+
+  function greeting() {
+    if (greeted) return;
+    greeted = true;
+    say('来了。想找什么直接问，站里写过的我基本都记得。', 'bot');
+    var chips = document.createElement('div');
+    chips.className = 'ai-chips';
+    [['站里有哪些小游戏', '站里有哪些小游戏'], ['这站怎么备份的', '这站怎么备份的'], ['博主是谁', '博主是谁']].forEach(function (c) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.textContent = c[0];
+      btn.addEventListener('click', function () { ask(c[1]); });
+      chips.appendChild(btn);
+    });
+    log.appendChild(chips);
+    setFoot([]);
+    scroll();
+  }
+
+  function open() {
+    panel.setAttribute('data-open', '1');
+    fab.setAttribute('aria-expanded', 'true');
+    greeting();
+    setTimeout(function () { input.focus(); }, 200);
+  }
+  function close() {
+    panel.setAttribute('data-open', '0');
+    fab.setAttribute('aria-expanded', 'false');
+  }
+
+  fab.addEventListener('click', function () {
+    panel.getAttribute('data-open') === '1' ? close() : open();
+  });
+  document.getElementById('ai-close').addEventListener('click', close);
+  document.getElementById('ai-clear').addEventListener('click', function () {
+    log.innerHTML = ''; foot.innerHTML = ''; greeted = false; greeting();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  input.addEventListener('input', function () { send.disabled = input.value.trim() === '' || busy; });
+
+  function ask(q) {
+    q = (q || '').trim();
+    if (!q || busy) return;
+    busy = true; send.disabled = true; input.value = '';
+    say(q, 'user');
+    var t = typing();
+    fetch('/ai/ask/', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({q: q})
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      t.remove();
+      if (!d.ok) { say(d.error || '出错了，等下再试。', 'bot'); return; }
+      say(d.answer, 'bot');
+      setFoot(d.refs || []);
+    }).catch(function () {
+      t.remove();
+      say('网络不太好，再试一次？', 'bot');
+    }).then(function () {
+      busy = false;
+      send.disabled = input.value.trim() === '';
+    });
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+})();
+</script>
+<script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":1641};</script>
+<script src="../assets/site.js%3Fv=1795577113"></script>
+</body>
+</html>

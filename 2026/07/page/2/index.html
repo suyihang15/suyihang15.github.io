@@ -64,7 +64,7 @@
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
                     <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,444</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,445</dd></div>
                     <div class="sidebar-stat"><dt>运行</dt><dd>263&thinsp;天</dd></div>
                 </dl>
             </div>
@@ -441,11 +441,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796654808725">
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796657709415">
                 <span class="site-uptime-num" data-unit="d">263</span> 天
-                <span class="site-uptime-num" data-unit="h">22</span> 时
-                <span class="site-uptime-num" data-unit="m">46</span> 分
-                <span class="site-uptime-num" data-unit="s">48</span> 秒
+                <span class="site-uptime-num" data-unit="h">23</span> 时
+                <span class="site-uptime-num" data-unit="m">35</span> 分
+                <span class="site-uptime-num" data-unit="s">09</span> 秒
             </span>
         </p>
         <p>
@@ -490,12 +490,14 @@ document.addEventListener('click', function (e) {
   transition:var(--transition);box-shadow:var(--shadow-sm)}
 #ai-fab:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
 
-#ai-panel{position:fixed;right:24px;bottom:24px;z-index:901;width:min(92vw,640px);height:min(70vh,540px);
-  display:flex;flex-direction:column;background:var(--bg-card);border:1px solid var(--border);
+#ai-panel{position:fixed;right:14px;bottom:224px;z-index:901;width:min(92vw,320px);height:min(56vh,420px);
+  display:flex;flex-direction:column;background:var(--bg-card-solid, #fff);border:1px solid var(--border);
   border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);
-  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
   opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s cubic-bezier(.4,0,.2,1),transform .25s cubic-bezier(.4,0,.2,1)}
 #ai-panel[data-open="1"]{opacity:1;transform:none;pointer-events:auto}
+/* 右下角收窄，像从她那边说出来的气泡 */
+#ai-panel{border-bottom-right-radius:6px}
+
 
 .ai-head{display:flex;align-items:center;gap:.55rem;padding:.7rem 1rem;border-bottom:1px solid var(--border)}
 .ai-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--bg-secondary)}
@@ -544,26 +546,35 @@ document.addEventListener('click', function (e) {
 .ai-send svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ai-tip{font-size:.68rem;color:var(--text-muted);text-align:center;padding:0 0 .55rem}
 
-/* 让她真的“活”起来：她有呼吸动画，但博客没有宿主事件，姿态图不会变。
-   这里补一层很轻的摆动 + 偶尔歪头，肉眼能看出在动，又不至于晃得烦。 */
+/* 让她真的“活”起来：原版只有 3px 呼吸位移，博客没有宿主事件，看着像张静图。
+   这里用自己的关键帧（呼吸 + 轻微左右摆动 + 偶尔歪头），用 !important 盖过她的规则。 */
 [data-dsh-whale-root] [data-dsh-whale-frame]{
   transform-origin: 50% 92%;
-  animation: syhWhaleSway 7.5s ease-in-out infinite;
+  animation: syhWhaleSway 7.2s ease-in-out infinite !important;
 }
 @keyframes syhWhaleSway{
-  0%   {transform: rotate(-1.1deg) translateY(0)}
-  25%  {transform: rotate(0deg)   translateY(-1.5px)}
-  50%  {transform: rotate(1.2deg) translateY(0)}
-  75%  {transform: rotate(0.2deg) translateY(-1px)}
-  100% {transform: rotate(-1.1deg) translateY(0)}
+  0%   {transform: translateY(0)      rotate(-1deg)}
+  18%  {transform: translateY(-3px)   rotate(0deg)}
+  38%  {transform: translateY(-1px)   rotate(1.1deg)}
+  55%  {transform: translateY(-3.5px) rotate(1.6deg)}
+  72%  {transform: translateY(-1px)   rotate(.2deg)}
+  88%  {transform: translateY(-2px)   rotate(-.6deg)}
+  100% {transform: translateY(0)      rotate(-1deg)}
 }
 @media (prefers-reduced-motion: reduce){
-  [data-dsh-whale-root] [data-dsh-whale-frame]{animation:none}
+  [data-dsh-whale-root] [data-dsh-whale-frame]{animation: none !important}
 }
 
-/* 手机上不显示：阅读优先 */
+/* 游戏页：她要盖在游戏上，直接不显示（正文里也没有遮挡） */
+body.page-template-page-game [data-dsh-whale-root],
+body.page-template-page-game #ai-fab,
+body.page-template-page-game #ai-panel { display: none !important; }
+
+/* 手机：同一个气泡，贴边显示；鲸鱼娘缩小到右下角 */
 @media (max-width: 768px){
-  #ai-fab, #ai-panel, [data-dsh-whale-root]{display:none !important}
+  #ai-fab{right:118px;bottom:26px;width:36px;height:36px}
+  #ai-panel{right:10px;left:auto;bottom:186px;width:min(94vw,340px);height:min(64vh,460px);border-radius:16px}
+  [data-dsh-whale-root]{transform:scale(.82);transform-origin:100% 100%}
 }
 </style>
 
@@ -574,7 +585,7 @@ document.addEventListener('click', function (e) {
 <div id="ai-panel" role="dialog" aria-label="站内 AI 助手" data-open="0">
   <div class="ai-head">
     <img class="ai-avatar" src="https://suyihang15.com/assets/whale/generated/dsh-whale-state-idle-cute.webp" alt="">
-    <div class="ai-id"><b>鲸鱼娘</b><span>只聊这个博客里写过的东西</span></div>
+    <div class="ai-id"><b>鲸鱼娘</b><span>在听</span></div>
     <button type="button" class="ai-icobtn" id="ai-clear" aria-label="清空对话" title="清空对话">
       <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
     </button>
@@ -647,19 +658,15 @@ document.addEventListener('click', function (e) {
       });
       var g = document.createElement('span'); g.className = 'grow'; foot.appendChild(g);
     }
-    var page = document.createElement('a');
-    page.className = 'ai-chip';
-    page.href = '/'; page.textContent = '⌂ 首页';
-    foot.appendChild(page);
   }
 
   function greeting() {
     if (greeted) return;
     greeted = true;
-    say('你好呀，我是鲸鱼娘。这个博客里写过的东西都可以问我——「有哪些小游戏」「博客怎么备份」之类的。', 'bot');
+    say('来了。想找什么直接问，站里写过的我基本都记得。', 'bot');
     var chips = document.createElement('div');
     chips.className = 'ai-chips';
-    [['站里有哪些小游戏', '站里有哪些小游戏'], ['博客怎么备份的', '博客怎么备份的'], ['怎么联系博主', '怎么联系博主']].forEach(function (c) {
+    [['站里有哪些小游戏', '站里有哪些小游戏'], ['这站怎么备份的', '这站怎么备份的'], ['博主是谁', '博主是谁']].forEach(function (c) {
       var btn = document.createElement('button');
       btn.type = 'button'; btn.textContent = c[0];
       btn.addEventListener('click', function () { ask(c[1]); });
