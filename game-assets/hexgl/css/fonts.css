@@ -5,7 +5,7 @@
 @font-face {
     font-family: 'BebasNeueRegular';
     src: url('BebasNeue-webfont.eot');
-    src: url('BebasNeue-webfont.eot%3F') format('embedded-opentype'),
+    src: url('BebasNeue-webfont.eot?') format('embedded-opentype'),
          url('BebasNeue-webfont.woff') format('woff'),
          url('BebasNeue-webfont.ttf') format('truetype'),
          url('BebasNeue-webfont.svg') format('svg');
