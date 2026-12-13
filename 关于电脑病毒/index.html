@@ -934,5 +934,17 @@ body.page-template-page-game #ai-panel { display: none !important; }
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":1278};</script>
 <script src="../assets/site.js%3Fv=1797089364"></script>
+
+<script>/* 静态镜像专用：纪念日到期自动解除黑白，避免快照永久变灰 */
+(function(){
+  var dates = ["12-13"], d = new Date();
+  var md = ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
+  if (dates.indexOf(md) === -1) {
+    document.body.classList.remove('memorial-mode');
+    var m = document.getElementById('memorial-modal');
+    if (m && m.parentNode) m.parentNode.removeChild(m);
+  }
+})();
+</script>
 </body>
 </html>
