@@ -27,11 +27,41 @@
             <link rel="icon" href="../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="home blog">
+<body class="home blog memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -100,134 +130,134 @@
         <div class="content-area">
             
                         <div class="post-list">
-                <article id="post-455" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-13T17:04:36+08:00">2026年4月13日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../wsl介绍/index.html">WSL介绍</a></h2>
-    <div class="entry-excerpt"><p>注：本人介绍的只是一些基础功能，因为用的并不多。 1、作用 用于模拟一个linux环境，用来跑一些只能在linux的程序，所以在使用时需要电脑开启虚拟化。 其分为wsl1和wsl2，现在基本上都是用wsl2了2、使用 本…</p></div>
+                <article id="post-163" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:54:09+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/开源项目/index.html">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../私人书库搭建（komga）docker部署/index.html">私人书库搭建（komga）docker部署</a></h2>
+        <div class="entry-excerpt"><p>注：此项目一般用于nas服务器搭建自己的图书管理系统，本人用过还不错，不建议部署在自己的主力机上，而且图书要自己导入。 1、前期准备 docker下载 方式一：使用 docker-compose（推荐） 拉取镜像 doc…</p></div>
     </div>
 </article>
-<article id="post-445" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T20:18:06+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/website/index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../图书管理系统（已在本人github仓库开源）/index.html">图书管理系统（已在本人GitHub仓库开源）</a></h2>
-    <div class="entry-excerpt"><p>项目地址：suyihang15/BookStack: 基于python的图书管理系统 文件下载：https://github.com/suyihang15/BookStack/releases/download/1.0.…</p></div>
+<article id="post-174" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:53:29+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/游戏/index.html">游戏</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../安卓游戏拆包/index.html">安卓游戏拆包</a></h2>
+        <div class="entry-excerpt"><p>注：本教程只是很简单的流程，具体问题还要具体分析 1、准备情况 java下载（必要环境） apktool下载（用于拆包和反向编译的工具） mt管理器（用于apk文件的签名） 要拆的apk 2、拆包 将apk和apktoo…</p></div>
     </div>
 </article>
-<article id="post-432" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T20:32:52+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/security/index.html">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../内网穿透普通windows用户使用me-frp启动隧道教程/index.html">[内网穿透]普通Windows用户使用ME Frp启动隧道教程</a></h2>
-    <div class="entry-excerpt"><p>1.下载客户端 打开 文件下载 页面，下载源选择蓝奏云（看个人），系统选择Windows，64 位系统用户请下载 amd64 架构，32 位系统请下载 386 架构。 注意！兼容性要求 若您是 Windows 10 以下…</p></div>
+<article id="post-159" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:52:36+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/ai/index.html">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../openclaw部署指南/index.html">OpenClaw部署指南</a></h2>
+        <div class="entry-excerpt"><p>前情提要 本人觉得，部署这个就只是好玩就行，其本身对于不是专门从事这个行业的其作用并不算大，没必要，纯个人看法。 1、环境准备 Node.js ollama（可选，用于运行本地模型） ollama下载好后安装模型（这里选…</p></div>
     </div>
 </article>
-<article id="post-427" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-11T11:29:21+08:00">2026年4月11日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/日记/index.html">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../关于学习和教育/index.html">关于学习和教育</a></h2>
-    <div class="entry-excerpt"><p>注：以下观点仅代表个人的看法和想法，不代表任何其他的东西。 我个人理解的学习不是考试什么的，而是真正可以用到的东西，有的人可能觉得学习什么高等数学什么的基本上用不到，但是我个人觉得，我们学习的不仅仅只是这里面的东西，为了…</p></div>
+<article id="post-117" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:51:05+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../电脑adb连接模拟器/index.html">电脑adb连接模拟器</a></h2>
+        <div class="entry-excerpt"><p>在一般要测试一些脚本时可以用这种方式在电脑上跑命令 1、前提条件 adb下载 windwos端下载 https://dl.google.com/android/repository/platform-tools-late…</p></div>
     </div>
 </article>
-<article id="post-425" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-10T23:37:19+08:00">2026年4月10日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/index.html">编程开发</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../编程语言介绍/index.html">编程语言介绍</a></h2>
-    <div class="entry-excerpt"><p>注：按照我个人的理解就是设定好一系列的命令，让人或者物去执行。 那么什么是编程语言，就是给电脑下指令的语言，对就这么简单。 我们知道电脑就只认识0和1 因为电脑内部全是电路，所以只有两种状态： 通电 → 记为 1 断电 …</p></div>
+<article id="post-110" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:50:20+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/游戏/index.html">游戏</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../mc服务器搭建/index.html">mc服务器搭建</a></h2>
+        <div class="entry-excerpt"><p>1、前期准备 部署服务器的电脑（可以是本地的或云服务器） 一个公网IP或用内网穿透也可以 安装好java 11 apt update（更新库） apt install -y openjdk-17-jdk（安装java11…</p></div>
     </div>
 </article>
-<article id="post-422" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-09T19:25:11+08:00">2026年4月9日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/日记/index.html">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../一套完整的产品的组成/index.html">一套完整的产品的组成</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人理解的一套完整产品的大致组成 前端（商场的前台） 就是你打开软件第一眼看到的所有东西：页面长啥样、按钮在哪、点了会跳去哪。它只负责好看、好点、好操作，做前端的通常叫切片仔，当然只是调侃。 基本上前端用这些写 …</p></div>
+<article id="post-41" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:49:03+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../如何重装系统/index.html">如何重装系统</a></h2>
+        <div class="entry-excerpt"><p>1、电脑直接恢复 在电脑上打开设置，搜索恢复，点击重置此电脑就行。 2、用微软提供的重装件 下载 Windows 11 下载这个以后启动，可以无U盘安装，直接选择本地或者安装到U盘（U盘建议8G以上）里，记得U盘里的数据…</p></div>
     </div>
 </article>
-<article id="post-419" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-08T23:31:27+08:00">2026年4月8日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/日记/index.html">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../一些感想/index.html">一些感想</a></h2>
-    <div class="entry-excerpt"><p>这里就当写个日记把，没啥内容好写的，就只是养成个写博客的习惯。想写点自己想说的，这个板块仅代表个人观点。 就发表一下自己的感想吧，感觉就是你做一些自己喜欢的事情就感觉不会累，这是一个很享受的过程，我不知道我对这些爱好会坚…</p></div>
+<article id="post-12" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:47:58+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/website/index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../hexo加github搭建博客网站/index.html">hexo加github搭建博客网站</a></h2>
+        <div class="entry-excerpt"><p>环境准备 下载node.js(https://nodejs.org/en/) 下载git(https://git-scm.com/downloads) 验证下载（cmd中运行） node -v npm -v（这个是nod…</p></div>
     </div>
 </article>
-<article id="post-407" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T20:14:57+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/手机知识/index.html">手机知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../手机投屏到电脑（adb加python）/index.html">手机投屏到电脑（adb加python）</a></h2>
-    <div class="entry-excerpt"><p>注:这是本人用adb连接手机用python写的图像界面，使用前请先用adb连接好要控制的手机如果不知道怎么连接的可以看我这篇文章电脑adb连接模拟器，本项目以上传到本人Github仓库，但因为是python的原因可能会有…</p></div>
+<article id="post-120" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:46:41+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/手机知识/index.html">手机知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../苹果手机安装ipa文件（免越狱）/index.html">苹果手机安装ipa文件（免越狱）</a></h2>
+        <div class="entry-excerpt"><p>1、前期准备 要安装的苹果手机 要导入的ipa文件 一台电脑，安装好爱思助手 一根数据线 2、软件签名 网上一版都可以找到的或者可以找到证书的只是很容易失效，可以去网上买的一般几块钱。 如果不想买就用苹果账号签也可以就是…</p></div>
     </div>
 </article>
-<article id="post-400" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:59:37+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/website/index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../wordpress文章转markdown/index.html">wordpress文章转markdown</a></h2>
-    <div class="entry-excerpt"><p>1、环境准备 下载node.js 2、这里提取出.xml文章文件 重命名为export.xml（很重要） 在存在export.xml的文件夹里打开cmd输入 npx wordpress-export-to-markdow…</p></div>
+<article id="post-108" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:32:51+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/开源项目/index.html">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../部署一个自己的网盘搜索引擎（pansou）/index.html">部署一个自己的网盘搜索引擎（pansou）</a></h2>
+        <div class="entry-excerpt"><p>项目地址 https://github.com/fish2018/pansou 用docker可以直接一键部署（开箱即用） docker run -d --name pansou -p 80:80 ghcr.io/fis…</p></div>
     </div>
 </article>
-<article id="post-364" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T20:11:00+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../如何定制一个自己的windows镜像/index.html">如何定制一个自己的Windows镜像</a></h2>
-    <div class="entry-excerpt"><p>注意：如果你已经厌倦了Windows自带的一些你可能这一辈子都不会用的内置软件或一些功能，可以试试自己定制一款自己的Windows镜像，在原版的基础上进行魔改，这是本人根据前面自己操作和别人分享的资料以后写下了这些流程，…</p></div>
+<article id="post-39" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:31:06+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/security/index.html">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../frpc的使用（用于穿透家里的设备）/index.html">frpc的使用（用于穿透家里的设备）</a></h2>
+        <div class="entry-excerpt"><p>1、前提条件 有一台有公网IP的云服务器。（建议国外的服务器，国内则必须备案） 本地的服务已经准备好并知道其端口 一个域名国内域名要备案，国外的服务器则不管 2、服务器端操作 远程ssh连接输入账号和密码（我直接用的是X…</p></div>
     </div>
 </article>
             </div>
@@ -434,11 +464,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905214165">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">20</span> 分
-                <span class="site-uptime-num" data-unit="s">14</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126935912">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">55</span> 分
+                <span class="site-uptime-num" data-unit="s">35</span> 秒
             </span>
         </p>
         <p>
@@ -454,9 +484,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -739,6 +769,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../assets/site.js?v=1795577113"></script>
+<script src="../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

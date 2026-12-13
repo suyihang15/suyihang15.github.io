@@ -27,11 +27,41 @@
             <link rel="icon" href="https://suyihang15.com/assets/site-icon.png">
     <link rel="apple-touch-icon" href="https://suyihang15.com/assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1796299871">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1797089364">
         <style id="syh-theme-inline-css">:root{--bg-image:url("https://suyihang15.com/wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive date">
+<body class="archive date memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -107,43 +137,43 @@
                 <h1 class="archive-title">日期：2026 年 3 月</h1>
                             </header>
             <div id="post-list" class="post-list">
-                                    <article id="post-25" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-19T22:35:37+08:00">2026年3月19日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/python%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/">python基础语法</a></h2>
-    <div class="entry-excerpt"><p>基础语法 1. 变量名规则    只能是字母或者下划线 _ 开头；特别注意不能使用数字开头    区分大小写    可以用中文 2. 注释    单行注释：使用 # 号进行注释    多行注释：使用三引号 &#039;&#039;&#039; 或者 …</p></div>
+                                    <article id="post-36" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-21T11:47:14+08:00">2026年3月21日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/website/">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E7%BD%91%E9%A1%B5%E5%A6%82%E4%BD%95%E6%89%93%E5%8C%85%E6%88%90%E6%89%93%E5%8C%85exe%EF%BC%88%E5%BE%88%E5%9F%BA%E7%A1%80%E7%9A%84%EF%BC%89/">网页如何打包成打包exe（很基础的）</a></h2>
+        <div class="entry-excerpt"><p>1、环境准备 安装Node.js和npm 2、验证是否安装好 在cmd中输入node -v和npm -v 看能不能输出版本号可以就装好了 3、下载要的包 npm install -g nativefier 4、验证包的安…</p></div>
     </div>
 </article>
-<article id="post-19" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-            <span class="post-sticky-badge">置顶</span>            <time class="meta-date" datetime="2026-12-05T09:09:29+08:00">2026年12月5日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/%E6%97%A5%E8%AE%B0/">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E7%BD%91%E7%AB%99%E5%85%AC%E5%91%8A%E5%BF%85%E7%9C%8B/">网站公告（必看）</a></h2>
-    <div class="entry-excerpt"><p>本网站是只用于科技交流的个人博客网站，无任何盈利目的和商业行为，赞赏码只是希望各位大佬觉得还行希望打赏一些，本身无任何商业目的和行为，如有违规或侵权行为请联系本站站主删除。本人坚决维护好一个健康安全的上网环境，遵守网络法…</p></div>
+<article id="post-27" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-19T22:39:35+08:00">2026年3月19日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/linux%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C%E6%8C%87%E4%BB%A4/">Linux基本操作指令</a></h2>
+        <div class="entry-excerpt"><p>Linux是一种强大的操作系统，提供了许多常用的命令行工具，可以帮助我们管理文件、目录、进程、网络和系统配置等。以下是一些常用的Linux命令及其用法： 文件和目录操作 ls： 列出当前目录中的文件和子目录 pwd： 显…</p></div>
     </div>
 </article>
-<article id="post-12" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:47:58+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/website/">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/hexo%E5%8A%A0github%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99/">hexo加github搭建博客网站</a></h2>
-    <div class="entry-excerpt"><p>环境准备 下载node.js(https://nodejs.org/en/) 下载git(https://git-scm.com/downloads) 验证下载（cmd中运行） node -v npm -v（这个是nod…</p></div>
+<article id="post-25" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-19T22:35:37+08:00">2026年3月19日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/python%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95/">python基础语法</a></h2>
+        <div class="entry-excerpt"><p>基础语法 1. 变量名规则    只能是字母或者下划线 _ 开头；特别注意不能使用数字开头    区分大小写    可以用中文 2. 注释    单行注释：使用 # 号进行注释    多行注释：使用三引号 &#039;&#039;&#039; 或者 …</p></div>
     </div>
 </article>
                             </div>
@@ -350,11 +380,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905093699">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">13</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126836043">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">53</span> 分
+                <span class="site-uptime-num" data-unit="s">56</span> 秒
             </span>
         </p>
         <p>
@@ -370,9 +400,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1796653173">
-<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1797089364">
+<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1797089364"></script>
+<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -655,6 +685,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="https://suyihang15.com/assets/site.js?v=1795577113"></script>
+<script src="https://suyihang15.com/assets/site.js?v=1797089364"></script>
 </body>
 </html>

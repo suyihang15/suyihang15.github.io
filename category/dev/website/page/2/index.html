@@ -27,11 +27,41 @@
             <link rel="icon" href="../../../../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../../../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../../../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../../../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../../../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../../../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../../../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive category term-33">
+<body class="archive category term-33 memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -108,81 +138,81 @@
                             </header>
             <div id="post-list" class="post-list">
                                     <article id="post-554" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T22:10:37+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../rss订阅简单介绍/index.html">RSS订阅简单介绍</a></h2>
-    <div class="entry-excerpt"><p>注：本人因为别人的推荐最近使用了这个，发现确实好用，才写了这篇文章。主要介绍订阅文章和BT种子资源下载，实现无缝下载资源（这里下载链接自行寻找，本人不提供任何网址）和咨询，摆脱大数据的推送。 他是干什么的：RSS就是一个…</p></div>
-    </div>
-</article>
-<article id="post-461" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-14T21:17:53+08:00">2026年4月14日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../网页的大致框架/index.html">网页的大致框架</a></h2>
-    <div class="entry-excerpt"><p>注：网页大致组成框架是html、css、js，以下是基于我个人的理解写的 1、html（网站的框架骨骼） 用来写文字标题和挂图片的，排好版的，把网站比作房子，这玩意就和装房子的砖头一样，个人觉得他就是核心，用来显示出你网…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T22:10:37+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../rss订阅简单介绍/index.html">RSS订阅简单介绍</a></h2>
+        <div class="entry-excerpt"><p>注：本人因为别人的推荐最近使用了这个，发现确实好用，才写了这篇文章。主要介绍订阅文章和BT种子资源下载，实现无缝下载资源（这里下载链接自行寻找，本人不提供任何网址）和咨询，摆脱大数据的推送。 他是干什么的：RSS就是一个…</p></div>
     </div>
 </article>
 <article id="post-445" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T20:18:06+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../图书管理系统（已在本人github仓库开源）/index.html">图书管理系统（已在本人GitHub仓库开源）</a></h2>
-    <div class="entry-excerpt"><p>项目地址：suyihang15/BookStack: 基于python的图书管理系统 文件下载：https://github.com/suyihang15/BookStack/releases/download/1.0.…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T20:18:06+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../图书管理系统（已在本人github仓库开源）/index.html">图书管理系统（已在本人GitHub仓库开源）</a></h2>
+        <div class="entry-excerpt"><p>项目地址：suyihang15/BookStack: 基于python的图书管理系统 文件下载：https://github.com/suyihang15/BookStack/releases/download/1.0.…</p></div>
     </div>
 </article>
 <article id="post-400" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:59:37+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../wordpress文章转markdown/index.html">wordpress文章转markdown</a></h2>
-    <div class="entry-excerpt"><p>1、环境准备 下载node.js 2、这里提取出.xml文章文件 重命名为export.xml（很重要） 在存在export.xml的文件夹里打开cmd输入 npx wordpress-export-to-markdow…</p></div>
-    </div>
-</article>
-<article id="post-36" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-21T11:47:14+08:00">2026年3月21日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../网页如何打包成打包exe（很基础的）/index.html">网页如何打包成打包exe（很基础的）</a></h2>
-    <div class="entry-excerpt"><p>1、环境准备 安装Node.js和npm 2、验证是否安装好 在cmd中输入node -v和npm -v 看能不能输出版本号可以就装好了 3、下载要的包 npm install -g nativefier 4、验证包的安…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:59:37+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../wordpress文章转markdown/index.html">wordpress文章转markdown</a></h2>
+        <div class="entry-excerpt"><p>1、环境准备 下载node.js 2、这里提取出.xml文章文件 重命名为export.xml（很重要） 在存在export.xml的文件夹里打开cmd输入 npx wordpress-export-to-markdow…</p></div>
     </div>
 </article>
 <article id="post-12" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:47:58+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../hexo加github搭建博客网站/index.html">hexo加github搭建博客网站</a></h2>
-    <div class="entry-excerpt"><p>环境准备 下载node.js(https://nodejs.org/en/) 下载git(https://git-scm.com/downloads) 验证下载（cmd中运行） node -v npm -v（这个是nod…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:47:58+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../hexo加github搭建博客网站/index.html">hexo加github搭建博客网站</a></h2>
+        <div class="entry-excerpt"><p>环境准备 下载node.js(https://nodejs.org/en/) 下载git(https://git-scm.com/downloads) 验证下载（cmd中运行） node -v npm -v（这个是nod…</p></div>
+    </div>
+</article>
+<article id="post-461" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-14T21:17:53+08:00">2026年4月14日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../网页的大致框架/index.html">网页的大致框架</a></h2>
+        <div class="entry-excerpt"><p>注：网页大致组成框架是html、css、js，以下是基于我个人的理解写的 1、html（网站的框架骨骼） 用来写文字标题和挂图片的，排好版的，把网站比作房子，这玩意就和装房子的砖头一样，个人觉得他就是核心，用来显示出你网…</p></div>
+    </div>
+</article>
+<article id="post-36" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-21T11:47:14+08:00">2026年3月21日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../网页如何打包成打包exe（很基础的）/index.html">网页如何打包成打包exe（很基础的）</a></h2>
+        <div class="entry-excerpt"><p>1、环境准备 安装Node.js和npm 2、验证是否安装好 在cmd中输入node -v和npm -v 看能不能输出版本号可以就装好了 3、下载要的包 npm install -g nativefier 4、验证包的安…</p></div>
     </div>
 </article>
                             </div>
@@ -389,11 +419,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905117428">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">37</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126853983">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">54</span> 分
+                <span class="site-uptime-num" data-unit="s">13</span> 秒
             </span>
         </p>
         <p>
@@ -409,9 +439,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../../../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../../../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../../../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../../../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../../../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../../../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -694,6 +724,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../../../../assets/site.js?v=1795577113"></script>
+<script src="../../../../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

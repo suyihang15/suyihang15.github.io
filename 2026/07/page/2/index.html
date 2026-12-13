@@ -27,11 +27,41 @@
             <link rel="icon" href="https://suyihang15.com/assets/site-icon.png">
     <link rel="apple-touch-icon" href="https://suyihang15.com/assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1796299871">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1797089364">
         <style id="syh-theme-inline-css">:root{--bg-image:url("https://suyihang15.com/wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive date">
+<body class="archive date memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -108,133 +138,133 @@
                             </header>
             <div id="post-list" class="post-list">
                                     <article id="post-1332" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-05T08:38:02+08:00">2026年7月5日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/%E6%B8%B8%E6%88%8F/">游戏</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%85%B3%E4%BA%8E%E7%A7%81%E6%9C%8D/">关于私服</a></h2>
-    <div class="entry-excerpt"><p>注：私服有法律风险，请谨慎看待 1、什么是私服 私服，指的是网络游戏中的私服服务器，即由第三方未经官方授权私自搭建的游戏服务器。 这类服务器往往复制了官方游戏的客户端和部分数据，但由私人或小团队运营，提供与官方相似但仍有…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-05T08:38:02+08:00">2026年7月5日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/%E6%B8%B8%E6%88%8F/">游戏</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%85%B3%E4%BA%8E%E7%A7%81%E6%9C%8D/">关于私服</a></h2>
+        <div class="entry-excerpt"><p>注：私服有法律风险，请谨慎看待 1、什么是私服 私服，指的是网络游戏中的私服服务器，即由第三方未经官方授权私自搭建的游戏服务器。 这类服务器往往复制了官方游戏的客户端和部分数据，但由私人或小团队运营，提供与官方相似但仍有…</p></div>
     </div>
 </article>
 <article id="post-1329" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-05T08:21:55+08:00">2026年7月5日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/%E6%B8%B8%E6%88%8F/">游戏</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E6%B8%B8%E6%88%8F%E7%9A%84%E7%B1%BB%E5%9E%8B/">游戏的类型</a></h2>
-    <div class="entry-excerpt"><p>注：本人是一位网瘾很大的人，本文章主要是介绍我们说的游戏类型 游戏可分为 1、ACT 动作游戏 ACT是一种以实时操作、快速反应和战斗系统为核心的游戏类型，玩家通常需要控制角色进行攻击、防御、闪避等动作，通过精准的输入和…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-05T08:21:55+08:00">2026年7月5日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/%E6%B8%B8%E6%88%8F/">游戏</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E6%B8%B8%E6%88%8F%E7%9A%84%E7%B1%BB%E5%9E%8B/">游戏的类型</a></h2>
+        <div class="entry-excerpt"><p>注：本人是一位网瘾很大的人，本文章主要是介绍我们说的游戏类型 游戏可分为 1、ACT 动作游戏 ACT是一种以实时操作、快速反应和战斗系统为核心的游戏类型，玩家通常需要控制角色进行攻击、防御、闪避等动作，通过精准的输入和…</p></div>
     </div>
 </article>
 <article id="post-1326" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-04T09:59:29+08:00">2026年7月4日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/website/">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%A6%82%E4%BD%95%E5%9C%A8%E8%87%AA%E5%B7%B1%E7%9A%84%E7%BD%91%E7%AB%99%E4%B8%8A%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA%E8%AE%A1%E6%95%B0%E5%99%A8/">如何在自己的网站上添加一个计数器</a></h2>
-    <div class="entry-excerpt"><p>注：这是一个添加计数器的代码解释的代码 1、首先先写一个容器给他框起来 &amp;lt;!-- 页面用于展示运行时长的容器 --&gt; &amp;lt;div class=&quot;runtime&quot; style=&quot;text-align:center…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-04T09:59:29+08:00">2026年7月4日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/website/">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%A6%82%E4%BD%95%E5%9C%A8%E8%87%AA%E5%B7%B1%E7%9A%84%E7%BD%91%E7%AB%99%E4%B8%8A%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA%E8%AE%A1%E6%95%B0%E5%99%A8/">如何在自己的网站上添加一个计数器</a></h2>
+        <div class="entry-excerpt"><p>注：这是一个添加计数器的代码解释的代码 1、首先先写一个容器给他框起来 &amp;lt;!-- 页面用于展示运行时长的容器 --&gt; &amp;lt;div class=&quot;runtime&quot; style=&quot;text-align:center…</p></div>
     </div>
 </article>
 <article id="post-1322" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-04T07:59:17+08:00">2026年7月4日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ai/">AI</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/ai%E5%8E%BB%E5%AD%97%E5%B9%95%E6%B0%B4%E5%8D%B0%E5%B7%A5%E5%85%B7/">ai去字幕水印工具</a></h2>
-    <div class="entry-excerpt"><p>项目地址：YaoFANGUK/video-subtitle-remover: 基于AI的图片/视频硬字幕去除、文本水印去除，无损分辨率生成去字幕、去水印后的图片/视频文件。无需申请第三方API，本地实现。AI-based…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-04T07:59:17+08:00">2026年7月4日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/ai/">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/ai%E5%8E%BB%E5%AD%97%E5%B9%95%E6%B0%B4%E5%8D%B0%E5%B7%A5%E5%85%B7/">ai去字幕水印工具</a></h2>
+        <div class="entry-excerpt"><p>项目地址：YaoFANGUK/video-subtitle-remover: 基于AI的图片/视频硬字幕去除、文本水印去除，无损分辨率生成去字幕、去水印后的图片/视频文件。无需申请第三方API，本地实现。AI-based…</p></div>
     </div>
 </article>
 <article id="post-1318" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-03T21:23:36+08:00">2026年7月3日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%AB%99%E8%A7%86%E9%A2%91/">下载网站视频</a></h2>
-    <div class="entry-excerpt"><p>注：如果你经常在各大视频网站下载视频，可以试试这个 项目地址:lxw15337674/galaxy-downloader: Bilibili、抖音、小红书等平台下载视频和音频。 1、环境准备 node.js pnpm g…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-03T21:23:36+08:00">2026年7月3日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%AB%99%E8%A7%86%E9%A2%91/">下载网站视频</a></h2>
+        <div class="entry-excerpt"><p>注：如果你经常在各大视频网站下载视频，可以试试这个 项目地址:lxw15337674/galaxy-downloader: Bilibili、抖音、小红书等平台下载视频和音频。 1、环境准备 node.js pnpm g…</p></div>
     </div>
 </article>
 <article id="post-1313" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-03T21:03:29+08:00">2026年7月3日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/">编程开发</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%A6%82%E4%BD%95%E6%9F%A5%E8%AF%A2github%E6%B3%A8%E5%86%8C%E6%97%B6%E9%97%B4/">如何查询github注册时间</a></h2>
-    <div class="entry-excerpt"><p>注：如果你想看看你是什么时候注册的github，就来看看吧 1、复制你的用户名 2、在搜索api.github.com/users/你上面的用户名 如我的这个，在倒数第二行 就是在2025-11-29注册的。 我们同样可…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-03T21:03:29+08:00">2026年7月3日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/">编程开发</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%A6%82%E4%BD%95%E6%9F%A5%E8%AF%A2github%E6%B3%A8%E5%86%8C%E6%97%B6%E9%97%B4/">如何查询github注册时间</a></h2>
+        <div class="entry-excerpt"><p>注：如果你想看看你是什么时候注册的github，就来看看吧 1、复制你的用户名 2、在搜索api.github.com/users/你上面的用户名 如我的这个，在倒数第二行 就是在2025-11-29注册的。 我们同样可…</p></div>
     </div>
 </article>
 <article id="post-1304" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-02T22:17:25+08:00">2026年7月2日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%85%B3%E9%97%ADwindows%E8%87%AA%E5%8A%A8%E6%9B%B4%E6%96%B0/">关闭windows自动更新</a></h2>
-    <div class="entry-excerpt"><p>注：如果你也很讨厌window自带的系统更新，那么你可以看看怎么永久关闭 我们知道windows电脑是可以关闭一段时间的自动更新的 但是能关闭的时间很端，我们要延长这个时间就需要修改注册表了 修改注册表 直接在这里搜索就…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-02T22:17:25+08:00">2026年7月2日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%85%B3%E9%97%ADwindows%E8%87%AA%E5%8A%A8%E6%9B%B4%E6%96%B0/">关闭windows自动更新</a></h2>
+        <div class="entry-excerpt"><p>注：如果你也很讨厌window自带的系统更新，那么你可以看看怎么永久关闭 我们知道windows电脑是可以关闭一段时间的自动更新的 但是能关闭的时间很端，我们要延长这个时间就需要修改注册表了 修改注册表 直接在这里搜索就…</p></div>
     </div>
 </article>
 <article id="post-1298" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-02T16:21:00+08:00">2026年7月2日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/">编程开发</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/git%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C/">Git基础操作</a></h2>
-    <div class="entry-excerpt"><p>注：这只是一些很基础的内容，主要是针对于小白的，勿喷 1、git下载 直接点击官网链接下载就行。 2、git的作用Git是目前最流行的分布式版本控制系统，它的核心作用是帮助开发者有效地管理代码的变更历史。 通过Git，你…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-02T16:21:00+08:00">2026年7月2日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/">编程开发</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/git%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C/">Git基础操作</a></h2>
+        <div class="entry-excerpt"><p>注：这只是一些很基础的内容，主要是针对于小白的，勿喷 1、git下载 直接点击官网链接下载就行。 2、git的作用Git是目前最流行的分布式版本控制系统，它的核心作用是帮助开发者有效地管理代码的变更历史。 通过Git，你…</p></div>
     </div>
 </article>
 <article id="post-1294" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-02T14:38:33+08:00">2026年7月2日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/hardware/">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E4%BE%BF%E6%90%BAu%E7%9B%98/">便携U盘</a></h2>
-    <div class="entry-excerpt"><p>注：这是一个将我们常用的办公软件安装到U盘里的软件 项目地址:PortableApps.com - 支持USB、便携和云端硬盘的便携软件 1、安装 直接在官网安装就行了 2、使用 安装到u盘里插入启动应用就是这个样子 导…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-02T14:38:33+08:00">2026年7月2日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/hardware/">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E4%BE%BF%E6%90%BAu%E7%9B%98/">便携U盘</a></h2>
+        <div class="entry-excerpt"><p>注：这是一个将我们常用的办公软件安装到U盘里的软件 项目地址:PortableApps.com - 支持USB、便携和云端硬盘的便携软件 1、安装 直接在官网安装就行了 2、使用 安装到u盘里插入启动应用就是这个样子 导…</p></div>
     </div>
 </article>
 <article id="post-1292" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-02T00:02:59+08:00">2026年7月2日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/hardware/">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E4%BB%80%E4%B9%88%E6%98%AF%E7%A3%81%E7%9B%98%E9%98%B5%E5%88%97/">什么是磁盘阵列</a></h2>
-    <div class="entry-excerpt"><p>磁盘阵列（Redundant Arrays of Independent Disks，简称RAID）是一种将多个物理硬盘驱动器组合成一个逻辑单元的技术，就是把多块硬盘读取为一块硬盘。 通过将数据分散存储在多个硬盘上，磁盘…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-02T00:02:59+08:00">2026年7月2日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/hardware/">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E4%BB%80%E4%B9%88%E6%98%AF%E7%A3%81%E7%9B%98%E9%98%B5%E5%88%97/">什么是磁盘阵列</a></h2>
+        <div class="entry-excerpt"><p>磁盘阵列（Redundant Arrays of Independent Disks，简称RAID）是一种将多个物理硬盘驱动器组合成一个逻辑单元的技术，就是把多块硬盘读取为一块硬盘。 通过将数据分散存储在多个硬盘上，磁盘…</p></div>
     </div>
 </article>
                             </div>
@@ -441,11 +471,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905086416">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">06</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126828714">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">53</span> 分
+                <span class="site-uptime-num" data-unit="s">48</span> 秒
             </span>
         </p>
         <p>
@@ -461,9 +491,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1796653173">
-<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1797089364">
+<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1797089364"></script>
+<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -746,6 +776,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="https://suyihang15.com/assets/site.js?v=1795577113"></script>
+<script src="https://suyihang15.com/assets/site.js?v=1797089364"></script>
 </body>
 </html>

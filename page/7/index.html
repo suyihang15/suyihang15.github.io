@@ -27,11 +27,41 @@
             <link rel="icon" href="../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="home blog">
+<body class="home blog memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -100,134 +130,134 @@
         <div class="content-area">
             
                         <div class="post-list">
-                <article id="post-1260" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-23T16:28:56+08:00">2026年6月23日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/security/index.html">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../什么是开盒/index.html">什么是开盒</a></h2>
-    <div class="entry-excerpt"><p>注：以下内容只是对于开盒的介绍，不涉及任何违法乱纪的行为，网络不是法外之地，请在做事情之前思考一下后果，本人极力反对这种行为的。 什么是开盒 就是通过一些违法手段获取到别人的个人信息数据，然后挂在网上，网上也有不少的报道…</p></div>
+                <article id="post-1262" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-24T16:52:57+08:00">2026年6月24日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../h5小游戏管理器/index.html">H5小游戏管理器</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人弄的一个小游戏管理系统 项目地址：suyihang15/h5-game-manager: 基于python的h5小游戏管理系统 下载地址：https://github.com/suyihang15/h5-ga…</p></div>
+    </div>
+</article>
+<article id="post-1260" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-23T16:28:56+08:00">2026年6月23日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/security/index.html">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../什么是开盒/index.html">什么是开盒</a></h2>
+        <div class="entry-excerpt"><p>注：以下内容只是对于开盒的介绍，不涉及任何违法乱纪的行为，网络不是法外之地，请在做事情之前思考一下后果，本人极力反对这种行为的。 什么是开盒 就是通过一些违法手段获取到别人的个人信息数据，然后挂在网上，网上也有不少的报道…</p></div>
     </div>
 </article>
 <article id="post-1257" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-22T14:55:52+08:00">2026年6月22日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../什么是cdn/index.html">什么是CDN</a></h2>
-    <div class="entry-excerpt"><p>全称：Content Delivery Network，内容分发网络。 原理 普通访问流程：用户 → 源服务器（原始服务器，存放全部文件）。距离远、高峰期容易卡顿、延迟高,比如我们访问国外的Github是连接很慢的，但是…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-22T14:55:52+08:00">2026年6月22日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/服务器知识/index.html">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../什么是cdn/index.html">什么是CDN</a></h2>
+        <div class="entry-excerpt"><p>全称：Content Delivery Network，内容分发网络。 原理 普通访问流程：用户 → 源服务器（原始服务器，存放全部文件）。距离远、高峰期容易卡顿、延迟高,比如我们访问国外的Github是连接很慢的，但是…</p></div>
     </div>
 </article>
 <article id="post-1254" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-21T09:40:02+08:00">2026年6月21日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../软件工具箱（exe-tools）/index.html">软件工具箱（exe.tools）</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人基于python做的一个软件工具箱，如果你也想做一个自己的软件工具箱发送给其他人，可以试试看我这个壳子。 项目地址：suyihang15/exe-tools: 基于python的exe工具箱 下载地址：htt…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-21T09:40:02+08:00">2026年6月21日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../软件工具箱（exe-tools）/index.html">软件工具箱（exe.tools）</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人基于python做的一个软件工具箱，如果你也想做一个自己的软件工具箱发送给其他人，可以试试看我这个壳子。 项目地址：suyihang15/exe-tools: 基于python的exe工具箱 下载地址：htt…</p></div>
     </div>
 </article>
 <article id="post-1251" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-20T17:21:33+08:00">2026年6月20日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../windows优化工具/index.html">Windows优化工具</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人逛GitHub上发现的一个好玩的项目。 项目地址：ZyperWave/ZyperWinOptimize: ZyperWin++是一个轻便的Windows优化工具，适用于Win7-Win11最新版的优化，包括性…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-20T17:21:33+08:00">2026年6月20日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../windows优化工具/index.html">Windows优化工具</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人逛GitHub上发现的一个好玩的项目。 项目地址：ZyperWave/ZyperWinOptimize: ZyperWin++是一个轻便的Windows优化工具，适用于Win7-Win11最新版的优化，包括性…</p></div>
     </div>
 </article>
 <article id="post-1247" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-19T09:07:56+08:00">2026年6月19日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/开源项目/index.html">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../热点分析项目（trendradar）/index.html">热点分析项目（TrendRadar）</a></h2>
-    <div class="entry-excerpt"><p>注：这是用于网上的热点进行搜集和ai分析的项目，本人用的是QQ邮箱推送的 项目地址：sansan0/TrendRadar: ⭐AI-driven public opinion &amp;amp; trend monitor wi…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-19T09:07:56+08:00">2026年6月19日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/开源项目/index.html">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../热点分析项目（trendradar）/index.html">热点分析项目（TrendRadar）</a></h2>
+        <div class="entry-excerpt"><p>注：这是用于网上的热点进行搜集和ai分析的项目，本人用的是QQ邮箱推送的 项目地址：sansan0/TrendRadar: ⭐AI-driven public opinion &amp;amp; trend monitor wi…</p></div>
     </div>
 </article>
 <article id="post-1238" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-18T21:38:03+08:00">2026年6月18日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/手机知识/index.html">手机知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../鸿蒙系统尝鲜/index.html">鸿蒙系统尝鲜</a></h2>
-    <div class="entry-excerpt"><p>注：这是教你在Windows上测试鸿蒙系统的教程。 准备工作 1、下载DevEco Studio 2、准备一个华为账号 使用 下载好以后，点击这里的设备管理器。 下载好这个二合一的。 效果展示 可以帮助想试试的人试试这个…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-18T21:38:03+08:00">2026年6月18日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/手机知识/index.html">手机知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../鸿蒙系统尝鲜/index.html">鸿蒙系统尝鲜</a></h2>
+        <div class="entry-excerpt"><p>注：这是教你在Windows上测试鸿蒙系统的教程。 准备工作 1、下载DevEco Studio 2、准备一个华为账号 使用 下载好以后，点击这里的设备管理器。 下载好这个二合一的。 效果展示 可以帮助想试试的人试试这个…</p></div>
     </div>
 </article>
 <article id="post-1234" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-17T18:39:21+08:00">2026年6月17日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/index.html">编程开发</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../github-store/index.html">Github store</a></h2>
-    <div class="entry-excerpt"><p>注：这是一款方便我们逛Github的开源项目。 项目地址：kurikomi-labs/komi-store: 🩵 A free, open-source app store for developers&#039; release…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-17T18:39:21+08:00">2026年6月17日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/index.html">编程开发</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../github-store/index.html">Github store</a></h2>
+        <div class="entry-excerpt"><p>注：这是一款方便我们逛Github的开源项目。 项目地址：kurikomi-labs/komi-store: 🩵 A free, open-source app store for developers&#039; release…</p></div>
     </div>
 </article>
 <article id="post-1228" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-16T19:01:19+08:00">2026年6月16日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/hardware/index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../关于硬盘/index.html">关于硬盘</a></h2>
-    <div class="entry-excerpt"><p>注：以下为本人主观的看法。 分类 机械硬盘和固态硬盘 机械硬盘（HDD） 优点：便宜，容量大，数据还是比较好恢复的，量大，寿命很长的，主要还是做数据的备份，像nas这些，这是本人的一块，用了很久了都没坏。 缺点：读取速度…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-16T19:01:19+08:00">2026年6月16日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/hardware/index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../关于硬盘/index.html">关于硬盘</a></h2>
+        <div class="entry-excerpt"><p>注：以下为本人主观的看法。 分类 机械硬盘和固态硬盘 机械硬盘（HDD） 优点：便宜，容量大，数据还是比较好恢复的，量大，寿命很长的，主要还是做数据的备份，像nas这些，这是本人的一块，用了很久了都没坏。 缺点：读取速度…</p></div>
     </div>
 </article>
 <article id="post-1224" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-14T21:44:22+08:00">2026年6月14日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ai/index.html">AI</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../ai助手插件/index.html">ai助手插件</a></h2>
-    <div class="entry-excerpt"><p>项目地址:suyihang15/ai-chat: 一个在edge浏览器上的与ai对话的插件，请自行配置API 下载地址：https://github.com/suyihang15/ai-chat/releases/dow…</p></div>
-    </div>
-</article>
-<article id="post-1216" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-14T07:10:38+08:00">2026年6月14日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/开源项目/index.html">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../nas游戏管理（gameyfin）/index.html">nas游戏管理（Gameyfin）</a></h2>
-    <div class="entry-excerpt"><p>注：本项目是一个用于管理你在nas上存的一些游戏安装包的。 项目地址：gameyfin/gameyfin: Manage your video games. 1、docker部署 查找你nas的密匙 openssl ra…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-14T21:44:22+08:00">2026年6月14日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/ai/index.html">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../ai助手插件/index.html">ai助手插件</a></h2>
+        <div class="entry-excerpt"><p>项目地址:suyihang15/ai-chat: 一个在edge浏览器上的与ai对话的插件，请自行配置API 下载地址：https://github.com/suyihang15/ai-chat/releases/dow…</p></div>
     </div>
 </article>
             </div>
@@ -434,11 +464,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905214040">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">20</span> 分
-                <span class="site-uptime-num" data-unit="s">14</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126935799">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">55</span> 分
+                <span class="site-uptime-num" data-unit="s">35</span> 秒
             </span>
         </p>
         <p>
@@ -454,9 +484,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -739,6 +769,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../assets/site.js?v=1795577113"></script>
+<script src="../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

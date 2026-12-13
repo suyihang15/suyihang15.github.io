@@ -27,11 +27,41 @@
             <link rel="icon" href="../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="home blog">
+<body class="home blog memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -101,133 +131,133 @@
             
                         <div class="post-list">
                 <article id="post-1292" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-02T00:02:59+08:00">2026年7月2日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/hardware/index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../什么是磁盘阵列/index.html">什么是磁盘阵列</a></h2>
-    <div class="entry-excerpt"><p>磁盘阵列（Redundant Arrays of Independent Disks，简称RAID）是一种将多个物理硬盘驱动器组合成一个逻辑单元的技术，就是把多块硬盘读取为一块硬盘。 通过将数据分散存储在多个硬盘上，磁盘…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-02T00:02:59+08:00">2026年7月2日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/hardware/index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../什么是磁盘阵列/index.html">什么是磁盘阵列</a></h2>
+        <div class="entry-excerpt"><p>磁盘阵列（Redundant Arrays of Independent Disks，简称RAID）是一种将多个物理硬盘驱动器组合成一个逻辑单元的技术，就是把多块硬盘读取为一块硬盘。 通过将数据分散存储在多个硬盘上，磁盘…</p></div>
     </div>
 </article>
 <article id="post-1288" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-01T21:54:11+08:00">2026年7月1日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/开源项目/index.html">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../在nas里安装linux版qq和微信/index.html">在nas里安装linux版qq和微信</a></h2>
-    <div class="entry-excerpt"><p>注：本项目我认为是用来存一些聊天记录的不错方法 项目地址：nickrunning/wechat-selkies: 基于Selkies的Linux网页版微信/QQ/Telegram，支持本地中文输入法，支持三方应用，支持A…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-01T21:54:11+08:00">2026年7月1日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/开源项目/index.html">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../在nas里安装linux版qq和微信/index.html">在nas里安装linux版qq和微信</a></h2>
+        <div class="entry-excerpt"><p>注：本项目我认为是用来存一些聊天记录的不错方法 项目地址：nickrunning/wechat-selkies: 基于Selkies的Linux网页版微信/QQ/Telegram，支持本地中文输入法，支持三方应用，支持A…</p></div>
     </div>
 </article>
 <article id="post-1285" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-01T16:04:49+08:00">2026年7月1日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/日记/index.html">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../关于论坛/index.html">关于论坛</a></h2>
-    <div class="entry-excerpt"><p>注：以下均来自个人的一些看法 论坛 也叫讨论区或BBS（Bulletin Board System），是一种基于互联网的交流平台，用户可以在上面围绕特定主题发布帖子、发起问题或参与讨论。 论坛通常按照不同的话题划分为多个…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-01T16:04:49+08:00">2026年7月1日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/日记/index.html">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../关于论坛/index.html">关于论坛</a></h2>
+        <div class="entry-excerpt"><p>注：以下均来自个人的一些看法 论坛 也叫讨论区或BBS（Bulletin Board System），是一种基于互联网的交流平台，用户可以在上面围绕特定主题发布帖子、发起问题或参与讨论。 论坛通常按照不同的话题划分为多个…</p></div>
     </div>
 </article>
 <article id="post-1283" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-30T21:55:23+08:00">2026年6月30日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../乌班图如何安装并启动软件/index.html">乌班图如何安装并启动软件</a></h2>
-    <div class="entry-excerpt"><p>一、乌班图（Ubuntu）安装软件主要有几种常见方法： 1、通过软件中心、使用apt命令行、从PPA源安装或者手动安装deb包。 首先，软件中心是最直观的方式，用户可以在图形界面中搜索软件并一键安装，新手建议就这么安装。…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-30T21:55:23+08:00">2026年6月30日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/服务器知识/index.html">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../乌班图如何安装并启动软件/index.html">乌班图如何安装并启动软件</a></h2>
+        <div class="entry-excerpt"><p>一、乌班图（Ubuntu）安装软件主要有几种常见方法： 1、通过软件中心、使用apt命令行、从PPA源安装或者手动安装deb包。 首先，软件中心是最直观的方式，用户可以在图形界面中搜索软件并一键安装，新手建议就这么安装。…</p></div>
     </div>
 </article>
 <article id="post-1280" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-29T15:55:49+08:00">2026年6月29日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/security/index.html">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../maigret（用于搜集公开的信息）/index.html">maigret（用于搜集公开的信息）</a></h2>
-    <div class="entry-excerpt"><p>注：本项目主要是用名字于收集一些公开的信息，切勿收集一些违法的信息 项目地址：soxoj/maigret: 🕵️‍♂️ Collect a dossier on a person by username from 300…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-29T15:55:49+08:00">2026年6月29日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/security/index.html">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../maigret（用于搜集公开的信息）/index.html">maigret（用于搜集公开的信息）</a></h2>
+        <div class="entry-excerpt"><p>注：本项目主要是用名字于收集一些公开的信息，切勿收集一些违法的信息 项目地址：soxoj/maigret: 🕵️‍♂️ Collect a dossier on a person by username from 300…</p></div>
     </div>
 </article>
 <article id="post-1278" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-28T13:39:57+08:00">2026年6月28日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/security/index.html">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../关于电脑病毒/index.html">关于电脑病毒</a></h2>
-    <div class="entry-excerpt"><p>注：以下是我个人的一些看法 1、什么是电脑病毒 他指的是对于电脑有破环的程序。 2、为什么会有 按照我的理解就是最开始病毒算是一个bug，程序员想要实现一个目的的代码，但是效果没有达到，反而破环了文件，当然现如今有的是故…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-28T13:39:57+08:00">2026年6月28日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/security/index.html">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../关于电脑病毒/index.html">关于电脑病毒</a></h2>
+        <div class="entry-excerpt"><p>注：以下是我个人的一些看法 1、什么是电脑病毒 他指的是对于电脑有破环的程序。 2、为什么会有 按照我的理解就是最开始病毒算是一个bug，程序员想要实现一个目的的代码，但是效果没有达到，反而破环了文件，当然现如今有的是故…</p></div>
     </div>
 </article>
 <article id="post-1271" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-27T10:12:37+08:00">2026年6月27日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/开源项目/index.html">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../pt管理系统/index.html">PT管理系统</a></h2>
-    <div class="entry-excerpt"><p>注：这是用于搭建PT站的源码 项目地址：suyihang15/PT-: 种子管理系统 BT种子管理系统 (Private Tracker) — 完整技术架构解析 一个功能完整的私有 BT (BitTorrent) 种子追…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-27T10:12:37+08:00">2026年6月27日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/开源项目/index.html">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../pt管理系统/index.html">PT管理系统</a></h2>
+        <div class="entry-excerpt"><p>注：这是用于搭建PT站的源码 项目地址：suyihang15/PT-: 种子管理系统 BT种子管理系统 (Private Tracker) — 完整技术架构解析 一个功能完整的私有 BT (BitTorrent) 种子追…</p></div>
     </div>
 </article>
 <article id="post-1268" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-26T21:50:50+08:00">2026年6月26日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../风灵月影管理器/index.html">风灵月影管理器</a></h2>
-    <div class="entry-excerpt"><p>注：本项目针对于经常玩单机游戏但是喜欢用修改器的管理器 项目地址：dyang886/Game-Cheats-Manager: Easily download and manage single-player game c…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-26T21:50:50+08:00">2026年6月26日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../风灵月影管理器/index.html">风灵月影管理器</a></h2>
+        <div class="entry-excerpt"><p>注：本项目针对于经常玩单机游戏但是喜欢用修改器的管理器 项目地址：dyang886/Game-Cheats-Manager: Easily download and manage single-player game c…</p></div>
     </div>
 </article>
 <article id="post-1265" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-25T17:37:25+08:00">2026年6月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../pt科普/index.html">PT科普</a></h2>
-    <div class="entry-excerpt"><p>注：一下仅代表个人的一些感受，没有任何宣扬传播盗版，无版权的意向，也无任何鼓动倾向，仅做技术分享。 什么是PT 我前面介绍了BT种子，但是我们知道现在，资源查找方式越来越多了，但是，要有人做种，但是，有的人下载完了，就把…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-25T17:37:25+08:00">2026年6月25日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../pt科普/index.html">PT科普</a></h2>
+        <div class="entry-excerpt"><p>注：一下仅代表个人的一些感受，没有任何宣扬传播盗版，无版权的意向，也无任何鼓动倾向，仅做技术分享。 什么是PT 我前面介绍了BT种子，但是我们知道现在，资源查找方式越来越多了，但是，要有人做种，但是，有的人下载完了，就把…</p></div>
     </div>
 </article>
-<article id="post-1262" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-24T16:52:57+08:00">2026年6月24日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../h5小游戏管理器/index.html">H5小游戏管理器</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人弄的一个小游戏管理系统 项目地址：suyihang15/h5-game-manager: 基于python的h5小游戏管理系统 下载地址：https://github.com/suyihang15/h5-ga…</p></div>
+<article id="post-178" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-24T22:57:10+08:00">2026年6月24日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/index.html">编程开发</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../github使用指南/index.html">Github使用指南</a></h2>
+        <div class="entry-excerpt"><p>注：github是全球最大的开源社区，里面有很多好玩的本人根据理解来帮助兄弟们使用它 1、准备条件 下载steam++或者叫Watt Toolkit其他的有些加速器也有可以加速github（因为github服务器在国外所…</p></div>
     </div>
 </article>
             </div>
@@ -434,11 +464,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905213888">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">20</span> 分
-                <span class="site-uptime-num" data-unit="s">13</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126935678">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">55</span> 分
+                <span class="site-uptime-num" data-unit="s">35</span> 秒
             </span>
         </p>
         <p>
@@ -454,9 +484,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -739,6 +769,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../assets/site.js?v=1795577113"></script>
+<script src="../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

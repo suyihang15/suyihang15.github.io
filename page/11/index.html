@@ -27,11 +27,41 @@
             <link rel="icon" href="../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="home blog">
+<body class="home blog memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -100,134 +130,134 @@
         <div class="content-area">
             
                         <div class="post-list">
-                <article id="post-1059" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-14T19:05:35+08:00">2026年5月14日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../进程加速器（openspeedy）/index.html">进程加速器（openspeedy）</a></h2>
-    <div class="entry-excerpt"><p>注：本项目只适用于加速单机游戏，如果用用于其他造成的后果自行负责。 项目地址：game1024/OpenSpeedy：🎮开源游戏速度修正器。 --- game1024/OpenSpeedy: 🎮 An open-sour…</p></div>
+                <article id="post-1063" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-15T22:49:22+08:00">2026年5月15日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/游戏/index.html">游戏</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../steam假入库/index.html">steam假入库</a></h2>
+        <div class="entry-excerpt"><p>注：本文章主要讲解steam假入库的原理和风险。 1、原理 Steam 是本地+云端双重验证的方式： 1. 云端：账号绑定的 License（许可证），官方数据库记录。2. 本地：-  Steam\steamapps\a…</p></div>
+    </div>
+</article>
+<article id="post-1059" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-14T19:05:35+08:00">2026年5月14日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../进程加速器（openspeedy）/index.html">进程加速器（openspeedy）</a></h2>
+        <div class="entry-excerpt"><p>注：本项目只适用于加速单机游戏，如果用用于其他造成的后果自行负责。 项目地址：game1024/OpenSpeedy：🎮开源游戏速度修正器。 --- game1024/OpenSpeedy: 🎮 An open-sour…</p></div>
     </div>
 </article>
 <article id="post-1055" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-13T19:26:01+08:00">2026年5月13日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../系统还原/index.html">系统还原</a></h2>
-    <div class="entry-excerpt"><p>注：本文章主要介绍网吧的开机后系统还原的原理。 主流的还原方法一般就两种（硬件和软件方便的） 还原软件（冰点还原） 硬件还原卡 一、最主流：冰点还原（Deep Freeze）原理： 把 C 盘（系统盘）做成只读镜像，你下…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-13T19:26:01+08:00">2026年5月13日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../系统还原/index.html">系统还原</a></h2>
+        <div class="entry-excerpt"><p>注：本文章主要介绍网吧的开机后系统还原的原理。 主流的还原方法一般就两种（硬件和软件方便的） 还原软件（冰点还原） 硬件还原卡 一、最主流：冰点还原（Deep Freeze）原理： 把 C 盘（系统盘）做成只读镜像，你下…</p></div>
     </div>
 </article>
 <article id="post-1052" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-12T19:54:29+08:00">2026年5月12日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/website/index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../h5小游戏/index.html">h5小游戏</a></h2>
-    <div class="entry-excerpt"><p>H5 = HTML5H5小游戏，就是用网页技术写出来的游戏，本质就是网页游戏。以前网页小游戏靠 Flash（已淘汰），现在全部是 H5，还挺怀恋的。最典型例子：4399、7k7k、微信小游戏、网页版消消乐、贪吃蛇、204…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-12T19:54:29+08:00">2026年5月12日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/website/index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../h5小游戏/index.html">h5小游戏</a></h2>
+        <div class="entry-excerpt"><p>H5 = HTML5H5小游戏，就是用网页技术写出来的游戏，本质就是网页游戏。以前网页小游戏靠 Flash（已淘汰），现在全部是 H5，还挺怀恋的。最典型例子：4399、7k7k、微信小游戏、网页版消消乐、贪吃蛇、204…</p></div>
     </div>
 </article>
 <article id="post-1048" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-11T20:17:57+08:00">2026年5月11日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../关于操作系统/index.html">关于操作系统</a></h2>
-    <div class="entry-excerpt"><p>注：以下是本人对于操作系统的理解 我个人对操作系统的理解就是帮你把要在电脑上的操作做一个可视化的处理，方便普通人也可以进行操作，其为了对应不同的场景做了不同的适配处理，如果没有操作系统，其本身电脑就是一块普通人看不懂的黑…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-11T20:17:57+08:00">2026年5月11日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../关于操作系统/index.html">关于操作系统</a></h2>
+        <div class="entry-excerpt"><p>注：以下是本人对于操作系统的理解 我个人对操作系统的理解就是帮你把要在电脑上的操作做一个可视化的处理，方便普通人也可以进行操作，其为了对应不同的场景做了不同的适配处理，如果没有操作系统，其本身电脑就是一块普通人看不懂的黑…</p></div>
     </div>
 </article>
 <article id="post-1043" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-10T12:26:30+08:00">2026年5月10日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../桌宠/index.html">桌宠</a></h2>
-    <div class="entry-excerpt"><p>注：对于那些想要美化桌面的，可以试试放上一个桌宠，这是本人利用python搞出来的，希望大家喜欢。 项目地址：suyihang15/Desktop-pet: 一个基于python的桌宠 下载地址：https://gith…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-10T12:26:30+08:00">2026年5月10日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../桌宠/index.html">桌宠</a></h2>
+        <div class="entry-excerpt"><p>注：对于那些想要美化桌面的，可以试试放上一个桌宠，这是本人利用python搞出来的，希望大家喜欢。 项目地址：suyihang15/Desktop-pet: 一个基于python的桌宠 下载地址：https://gith…</p></div>
     </div>
 </article>
 <article id="post-1041" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-08T18:07:29+08:00">2026年5月8日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../compose语法/index.html">compose语法</a></h2>
-    <div class="entry-excerpt"><p>注:对于经常用docker的人来说肯定绕不开这个，本文主要介绍compose方便别人看懂 Docker Compose 语法是 Docker 官方统一标准，全世界一模一样唯一区别：本地文件夹路径不一样，其他全部照搬能用，…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-08T18:07:29+08:00">2026年5月8日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/服务器知识/index.html">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../compose语法/index.html">compose语法</a></h2>
+        <div class="entry-excerpt"><p>注:对于经常用docker的人来说肯定绕不开这个，本文主要介绍compose方便别人看懂 Docker Compose 语法是 Docker 官方统一标准，全世界一模一样唯一区别：本地文件夹路径不一样，其他全部照搬能用，…</p></div>
     </div>
 </article>
 <article id="post-1035" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-07T18:22:29+08:00">2026年5月7日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/开源项目/index.html">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../文件传输（文件快递柜）/index.html">文件传输（文件快递柜）</a></h2>
-    <div class="entry-excerpt"><p>注：对于本项目主要针对于那些需要传输大文件，但是QQ微信这些传输被限制的人。 项目地址：vastsa/FileCodeBox: 文件快递柜-匿名口令分享文本，文件，像拿快递一样取文件（FileCodeBox - File…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-07T18:22:29+08:00">2026年5月7日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/开源项目/index.html">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../文件传输（文件快递柜）/index.html">文件传输（文件快递柜）</a></h2>
+        <div class="entry-excerpt"><p>注：对于本项目主要针对于那些需要传输大文件，但是QQ微信这些传输被限制的人。 项目地址：vastsa/FileCodeBox: 文件快递柜-匿名口令分享文本，文件，像拿快递一样取文件（FileCodeBox - File…</p></div>
     </div>
 </article>
 <article id="post-1033" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-06T23:21:35+08:00">2026年5月6日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/日记/index.html">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../关于开源/index.html">关于开源</a></h2>
-    <div class="entry-excerpt"><p>注:以下内容仅代表我自己对于开源的看法。 什么是开源 按照我的理解，就是你自己写了一些代码，然后分享给那些需要你代码实现自己的一些功能的人。 开源的意义 写代码最忌讳的就是重复造轮子，当我们写软件想要实现许多功能时，我们…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-06T23:21:35+08:00">2026年5月6日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/日记/index.html">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../关于开源/index.html">关于开源</a></h2>
+        <div class="entry-excerpt"><p>注:以下内容仅代表我自己对于开源的看法。 什么是开源 按照我的理解，就是你自己写了一些代码，然后分享给那些需要你代码实现自己的一些功能的人。 开源的意义 写代码最忌讳的就是重复造轮子，当我们写软件想要实现许多功能时，我们…</p></div>
     </div>
 </article>
 <article id="post-1029" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-06T19:00:57+08:00">2026年5月6日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/开源项目/index.html">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../gitea搭建/index.html">gitea搭建</a></h2>
-    <div class="entry-excerpt"><p>注:对于那些常用GitHub的人我是很推荐部署一个这样的服务的。 项目地址：go-gitea/gitea: Git with a cup of tea! Painless self-hosted all-in-one s…</p></div>
-    </div>
-</article>
-<article id="post-1023" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-03T22:35:43+08:00">2026年5月3日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/开源项目/index.html">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../搭建邮件服务系统/index.html">搭建邮件服务系统</a></h2>
-    <div class="entry-excerpt"><p>注：对于一些隐私及其看中的公司，可以直接搭建一套完整的邮箱系统然后用于使用 项目地址：Billionmail/BillionMail：BillionMail为您提供开源的邮件服务器、通讯和电子邮件营销——完全自托管，开发…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-06T19:00:57+08:00">2026年5月6日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/开源项目/index.html">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../gitea搭建/index.html">gitea搭建</a></h2>
+        <div class="entry-excerpt"><p>注:对于那些常用GitHub的人我是很推荐部署一个这样的服务的。 项目地址：go-gitea/gitea: Git with a cup of tea! Painless self-hosted all-in-one s…</p></div>
     </div>
 </article>
             </div>
@@ -434,11 +464,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905223959">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">20</span> 分
-                <span class="site-uptime-num" data-unit="s">23</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126936704">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">55</span> 分
+                <span class="site-uptime-num" data-unit="s">36</span> 秒
             </span>
         </p>
         <p>
@@ -454,9 +484,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -739,6 +769,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../assets/site.js?v=1795577113"></script>
+<script src="../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

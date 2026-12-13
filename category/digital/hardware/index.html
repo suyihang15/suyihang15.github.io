@@ -27,11 +27,41 @@
             <link rel="icon" href="../../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive category term-37">
+<body class="archive category term-37 memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -108,120 +138,120 @@
                             </header>
             <div id="post-list" class="post-list">
                                     <article id="post-1674" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-12-10T18:34:55+08:00">2026年12月10日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../玩STM32开发板/index.html">玩STM32开发板</a></h2>
-    <div class="entry-excerpt"><p>注：最近有点沉迷于嵌入式开发板的编程，想试试ai编程这个效果怎么样，于是便有了这篇文章事情的开始在b站上看见了那个机器人小狗的视频，感觉很好玩，想自己弄一个，反正也会一些简单的焊接板子这是当时的作品虽然不说不错，也可以说…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-12-10T18:34:55+08:00">2026年12月10日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../玩STM32开发板/index.html">玩STM32开发板</a></h2>
+        <div class="entry-excerpt"><p>注：最近有点沉迷于嵌入式开发板的编程，想试试ai编程这个效果怎么样，于是便有了这篇文章事情的开始在b站上看见了那个机器人小狗的视频，感觉很好玩，想自己弄一个，反正也会一些简单的焊接板子这是当时的作品虽然不说不错，也可以说…</p></div>
     </div>
 </article>
 <article id="post-1459" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-09-20T23:18:57+08:00">2026年9月20日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../关于arm架构和x86架构的一些看法/index.html">关于ARM架构和x86架构的一些看法</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人玩好几个电视盒子和小电脑的不同架构的一些看法。 1、区别 按照我个人的理解和看法，说的简单点，ARM架构差不多使用在手机啊，电视盒子，树莓派上比较多，x86架构的多是我们常用的电脑，当然也有少数ARM架构的电…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-09-20T23:18:57+08:00">2026年9月20日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../关于arm架构和x86架构的一些看法/index.html">关于ARM架构和x86架构的一些看法</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人玩好几个电视盒子和小电脑的不同架构的一些看法。 1、区别 按照我个人的理解和看法，说的简单点，ARM架构差不多使用在手机啊，电视盒子，树莓派上比较多，x86架构的多是我们常用的电脑，当然也有少数ARM架构的电…</p></div>
     </div>
 </article>
 <article id="post-1444" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-09-15T15:04:33+08:00">2026年9月15日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../电视盒子刷飞牛（以及救砖）/index.html">电视盒子刷飞牛（以及救砖）</a></h2>
-    <div class="entry-excerpt"><p>注：这是我突然想到的，因为看了很多的视频。像看看ARM架构的系统 1、前期准备 我选择的是斐济N1电视盒子，二手的大概60到70左右 一块大于8G的U盘 一台电脑（用于ssh连接和写入镜像我用的是rufus） 如果要救砖…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-09-15T15:04:33+08:00">2026年9月15日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../电视盒子刷飞牛（以及救砖）/index.html">电视盒子刷飞牛（以及救砖）</a></h2>
+        <div class="entry-excerpt"><p>注：这是我突然想到的，因为看了很多的视频。像看看ARM架构的系统 1、前期准备 我选择的是斐济N1电视盒子，二手的大概60到70左右 一块大于8G的U盘 一台电脑（用于ssh连接和写入镜像我用的是rufus） 如果要救砖…</p></div>
     </div>
 </article>
 <article id="post-1388" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-28T11:24:05+08:00">2026年7月28日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../2-4g接收器与蓝牙/index.html">2.4G接收器与蓝牙</a></h2>
-    <div class="entry-excerpt"><p>1、什么是2.4G接收器 2.4G接收器是一种用于接收2.4GHz频段无线信号的设备，常用于无线鼠标、键盘、遥控器、航模以及各类物联网设备中。它通过与对应的发射器（如无线鼠标内嵌的射频模块）配对，建立起稳定且低延迟的通信…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-28T11:24:05+08:00">2026年7月28日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../2-4g接收器与蓝牙/index.html">2.4G接收器与蓝牙</a></h2>
+        <div class="entry-excerpt"><p>1、什么是2.4G接收器 2.4G接收器是一种用于接收2.4GHz频段无线信号的设备，常用于无线鼠标、键盘、遥控器、航模以及各类物联网设备中。它通过与对应的发射器（如无线鼠标内嵌的射频模块）配对，建立起稳定且低延迟的通信…</p></div>
     </div>
 </article>
 <article id="post-1377" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-23T10:50:11+08:00">2026年7月23日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../关于nas/index.html">关于NAS</a></h2>
-    <div class="entry-excerpt"><p>注：以下仅代表个人的一些观点以及一些心得。 最近玩nas真的有点上头，还特意去了解了如PT站点，盘搜，自动化搭建，就仅仅想谈谈自己的一些心得，我是自己组的nas并不是成品NAS，所以其实折腾了挺久的。 1、首先是设备购买…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-23T10:50:11+08:00">2026年7月23日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../关于nas/index.html">关于NAS</a></h2>
+        <div class="entry-excerpt"><p>注：以下仅代表个人的一些观点以及一些心得。 最近玩nas真的有点上头，还特意去了解了如PT站点，盘搜，自动化搭建，就仅仅想谈谈自己的一些心得，我是自己组的nas并不是成品NAS，所以其实折腾了挺久的。 1、首先是设备购买…</p></div>
     </div>
 </article>
 <article id="post-1294" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-02T14:38:33+08:00">2026年7月2日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../便携u盘/index.html">便携U盘</a></h2>
-    <div class="entry-excerpt"><p>注：这是一个将我们常用的办公软件安装到U盘里的软件 项目地址:PortableApps.com - 支持USB、便携和云端硬盘的便携软件 1、安装 直接在官网安装就行了 2、使用 安装到u盘里插入启动应用就是这个样子 导…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-02T14:38:33+08:00">2026年7月2日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../便携u盘/index.html">便携U盘</a></h2>
+        <div class="entry-excerpt"><p>注：这是一个将我们常用的办公软件安装到U盘里的软件 项目地址:PortableApps.com - 支持USB、便携和云端硬盘的便携软件 1、安装 直接在官网安装就行了 2、使用 安装到u盘里插入启动应用就是这个样子 导…</p></div>
     </div>
 </article>
 <article id="post-1292" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-02T00:02:59+08:00">2026年7月2日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../什么是磁盘阵列/index.html">什么是磁盘阵列</a></h2>
-    <div class="entry-excerpt"><p>磁盘阵列（Redundant Arrays of Independent Disks，简称RAID）是一种将多个物理硬盘驱动器组合成一个逻辑单元的技术，就是把多块硬盘读取为一块硬盘。 通过将数据分散存储在多个硬盘上，磁盘…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-02T00:02:59+08:00">2026年7月2日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../什么是磁盘阵列/index.html">什么是磁盘阵列</a></h2>
+        <div class="entry-excerpt"><p>磁盘阵列（Redundant Arrays of Independent Disks，简称RAID）是一种将多个物理硬盘驱动器组合成一个逻辑单元的技术，就是把多块硬盘读取为一块硬盘。 通过将数据分散存储在多个硬盘上，磁盘…</p></div>
     </div>
 </article>
 <article id="post-1228" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-16T19:01:19+08:00">2026年6月16日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../关于硬盘/index.html">关于硬盘</a></h2>
-    <div class="entry-excerpt"><p>注：以下为本人主观的看法。 分类 机械硬盘和固态硬盘 机械硬盘（HDD） 优点：便宜，容量大，数据还是比较好恢复的，量大，寿命很长的，主要还是做数据的备份，像nas这些，这是本人的一块，用了很久了都没坏。 缺点：读取速度…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-16T19:01:19+08:00">2026年6月16日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../关于硬盘/index.html">关于硬盘</a></h2>
+        <div class="entry-excerpt"><p>注：以下为本人主观的看法。 分类 机械硬盘和固态硬盘 机械硬盘（HDD） 优点：便宜，容量大，数据还是比较好恢复的，量大，寿命很长的，主要还是做数据的备份，像nas这些，这是本人的一块，用了很久了都没坏。 缺点：读取速度…</p></div>
     </div>
 </article>
 <article id="post-1184" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-09T16:38:13+08:00">2026年6月9日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../关于树莓派/index.html">关于树莓派</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人最近玩树莓派的一些心得，本人算是第一此玩，我个人买的是树莓派zero w带WiFi的，可能没有那么专业，如有错误请请大佬指正。个人建议买一个HDMI mini转HDMI的转换器和usb转的扩展坞（最好是带网口…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-09T16:38:13+08:00">2026年6月9日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../关于树莓派/index.html">关于树莓派</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人最近玩树莓派的一些心得，本人算是第一此玩，我个人买的是树莓派zero w带WiFi的，可能没有那么专业，如有错误请请大佬指正。个人建议买一个HDMI mini转HDMI的转换器和usb转的扩展坞（最好是带网口…</p></div>
     </div>
 </article>
                             </div>
@@ -428,11 +458,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905099261">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">19</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126841679">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">54</span> 分
+                <span class="site-uptime-num" data-unit="s">01</span> 秒
             </span>
         </p>
         <p>
@@ -448,9 +478,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -733,6 +763,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../../assets/site.js?v=1795577113"></script>
+<script src="../../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

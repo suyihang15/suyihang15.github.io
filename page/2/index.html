@@ -27,11 +27,41 @@
             <link rel="icon" href="/assets/site-icon.png">
     <link rel="apple-touch-icon" href="/assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="/assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="/assets/site-redesign.css?v=1796299871">
+        <link rel="stylesheet" href="/assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="/assets/site-redesign.css?v=1797089364">
         <style id="syh-theme-inline-css">:root{--bg-image:url("/wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive category term-8">
+<body class="archive category term-8 memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -107,82 +137,82 @@
                 <h1 class="archive-title">分类：日记</h1>
                             </header>
             <div id="post-list" class="post-list">
-                                    <article id="post-525" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-22T08:30:00+08:00">2026年4月22日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E5%85%B3%E4%BA%8E%E6%97%A9%E6%9C%9F%E4%B8%8A%E7%BD%91/">关于早期上网</a></h2>
-    <div class="entry-excerpt"><p>注：本人是00后，算经历当时那个各种各样的网上的东西吧，主要谈谈个人的近几年对于上网的感受吧。 在早年间我并没有对上网有多少的概念，基本上是看家里电视为主，我到现在还记得28 48（以前是37） 57 62 64 65 …</p></div>
+                                    <article id="post-808" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T21:47:35+08:00">2026年4月25日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E5%85%B3%E4%BA%8E%E9%98%B4%E5%BD%B1/">关于阴影</a></h2>
+        <div class="entry-excerpt"><p>注：本篇内容仅为个人对阴影的简单研究及感悟 我们知道，一个组件单独放置在窗口中，会显得单调 但是如果给这个组件加上一点阴影，就会给人一种立体感，从而使这个组件在窗口中能够凸显出来 与没加上阴影之前，上图中仅仅是在组件边缘…</p></div>
+    </div>
+</article>
+<article id="post-525" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-22T08:30:00+08:00">2026年4月22日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E5%85%B3%E4%BA%8E%E6%97%A9%E6%9C%9F%E4%B8%8A%E7%BD%91/">关于早期上网</a></h2>
+        <div class="entry-excerpt"><p>注：本人是00后，算经历当时那个各种各样的网上的东西吧，主要谈谈个人的近几年对于上网的感受吧。 在早年间我并没有对上网有多少的概念，基本上是看家里电视为主，我到现在还记得28 48（以前是37） 57 62 64 65 …</p></div>
     </div>
 </article>
 <article id="post-475" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-17T16:08:25+08:00">2026年4月17日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E5%85%B3%E4%BA%8E%E6%8A%A2%E8%BD%A6%E7%A5%A8/">关于抢车票</a></h2>
-    <div class="entry-excerpt"><p>注：本人只介绍软件是如何帮你抢票的，本人不提倡任何通过不正规方式抢票。 对于节假日时间很多人都有想要出去门，买票的需求，但是，基本上卡着点都在12306上买不到票。 原因：官方在节假日期间并不会第一时间放出票，很多哪怕是…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-17T16:08:25+08:00">2026年4月17日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E5%85%B3%E4%BA%8E%E6%8A%A2%E8%BD%A6%E7%A5%A8/">关于抢车票</a></h2>
+        <div class="entry-excerpt"><p>注：本人只介绍软件是如何帮你抢票的，本人不提倡任何通过不正规方式抢票。 对于节假日时间很多人都有想要出去门，买票的需求，但是，基本上卡着点都在12306上买不到票。 原因：官方在节假日期间并不会第一时间放出票，很多哪怕是…</p></div>
     </div>
 </article>
 <article id="post-427" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-11T11:29:21+08:00">2026年4月11日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E5%85%B3%E4%BA%8E%E5%AD%A6%E4%B9%A0%E5%92%8C%E6%95%99%E8%82%B2/">关于学习和教育</a></h2>
-    <div class="entry-excerpt"><p>注：以下观点仅代表个人的看法和想法，不代表任何其他的东西。 我个人理解的学习不是考试什么的，而是真正可以用到的东西，有的人可能觉得学习什么高等数学什么的基本上用不到，但是我个人觉得，我们学习的不仅仅只是这里面的东西，为了…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-11T11:29:21+08:00">2026年4月11日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E5%85%B3%E4%BA%8E%E5%AD%A6%E4%B9%A0%E5%92%8C%E6%95%99%E8%82%B2/">关于学习和教育</a></h2>
+        <div class="entry-excerpt"><p>注：以下观点仅代表个人的看法和想法，不代表任何其他的东西。 我个人理解的学习不是考试什么的，而是真正可以用到的东西，有的人可能觉得学习什么高等数学什么的基本上用不到，但是我个人觉得，我们学习的不仅仅只是这里面的东西，为了…</p></div>
     </div>
 </article>
 <article id="post-422" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-09T19:25:11+08:00">2026年4月9日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E4%B8%80%E5%A5%97%E5%AE%8C%E6%95%B4%E7%9A%84%E4%BA%A7%E5%93%81%E7%9A%84%E7%BB%84%E6%88%90/">一套完整的产品的组成</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人理解的一套完整产品的大致组成 前端（商场的前台） 就是你打开软件第一眼看到的所有东西：页面长啥样、按钮在哪、点了会跳去哪。它只负责好看、好点、好操作，做前端的通常叫切片仔，当然只是调侃。 基本上前端用这些写 …</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-09T19:25:11+08:00">2026年4月9日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E4%B8%80%E5%A5%97%E5%AE%8C%E6%95%B4%E7%9A%84%E4%BA%A7%E5%93%81%E7%9A%84%E7%BB%84%E6%88%90/">一套完整的产品的组成</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人理解的一套完整产品的大致组成 前端（商场的前台） 就是你打开软件第一眼看到的所有东西：页面长啥样、按钮在哪、点了会跳去哪。它只负责好看、好点、好操作，做前端的通常叫切片仔，当然只是调侃。 基本上前端用这些写 …</p></div>
     </div>
 </article>
 <article id="post-419" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-08T23:31:27+08:00">2026年4月8日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E4%B8%80%E4%BA%9B%E6%84%9F%E6%83%B3/">一些感想</a></h2>
-    <div class="entry-excerpt"><p>这里就当写个日记把，没啥内容好写的，就只是养成个写博客的习惯。想写点自己想说的，这个板块仅代表个人观点。 就发表一下自己的感想吧，感觉就是你做一些自己喜欢的事情就感觉不会累，这是一个很享受的过程，我不知道我对这些爱好会坚…</p></div>
-    </div>
-</article>
-<article id="post-19" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-            <span class="post-sticky-badge">置顶</span>            <time class="meta-date" datetime="2026-12-05T09:09:29+08:00">2026年12月5日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E7%BD%91%E7%AB%99%E5%85%AC%E5%91%8A%E5%BF%85%E7%9C%8B/">网站公告（必看）</a></h2>
-    <div class="entry-excerpt"><p>本网站是只用于科技交流的个人博客网站，无任何盈利目的和商业行为，赞赏码只是希望各位大佬觉得还行希望打赏一些，本身无任何商业目的和行为，如有违规或侵权行为请联系本站站主删除。本人坚决维护好一个健康安全的上网环境，遵守网络法…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-08T23:31:27+08:00">2026年4月8日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="/category/%E6%97%A5%E8%AE%B0/">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E4%B8%80%E4%BA%9B%E6%84%9F%E6%83%B3/">一些感想</a></h2>
+        <div class="entry-excerpt"><p>这里就当写个日记把，没啥内容好写的，就只是养成个写博客的习惯。想写点自己想说的，这个板块仅代表个人观点。 就发表一下自己的感想吧，感觉就是你做一些自己喜欢的事情就感觉不会累，这是一个很享受的过程，我不知道我对这些爱好会坚…</p></div>
     </div>
 </article>
                             </div>
@@ -389,11 +419,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905571972">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">26</span> 分
-                <span class="site-uptime-num" data-unit="s">11</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797127187589">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">59</span> 分
+                <span class="site-uptime-num" data-unit="s">47</span> 秒
             </span>
         </p>
         <p>
@@ -409,9 +439,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="/assets/whale/dsh-whale-moe.css?v=1796653173">
-<script src="/assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="/assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="/assets/whale/dsh-whale-moe.css?v=1797089364">
+<script src="/assets/whale/whale-moe-core.js?v=1797089364"></script>
+<script src="/assets/whale/dsh-whale-moe.js?v=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -694,6 +724,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="/assets/site.js?v=1795577113"></script>
+<script src="/assets/site.js?v=1797089364"></script>
 </body>
 </html>

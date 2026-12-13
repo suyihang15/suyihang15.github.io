@@ -27,11 +27,41 @@
             <link rel="icon" href="../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../assets/site-icon.png">
             <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"Article","headline":"关于论坛","description":"注：以下均来自个人的一些看法 论坛 也叫讨论区或BBS（Bulletin Board System），是一种基于互联网的交流平台，用户可以在上面围绕特定主题发布帖子、发起问题或参与讨论。 论坛通常按照不同的话题划分为多个板块或子论坛，每个板块都有明确的内容定位。 例如，技术论坛可能有编程、硬件、软件…","datePublished":"2026-07-01T16:04:49+08:00","dateModified":"2026-07-01T16:04:49+08:00","author":{"@type":"Person","name":"suyihang15"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://suyihang15.com/%E5%85%B3%E4%BA%8E%E8%AE%BA%E5%9D%9B/"},"image":"/assets/site-icon.png"}]</script>
-        <link rel="stylesheet" href="../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="single single-post postid-1285">
+<body class="single single-post postid-1285 memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -235,7 +265,7 @@
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
         <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
-        <input type="hidden" name="_csrf" value="4fed5849bfcc1e751f2ce4d230b581b0a548e6a1c1bfebadd1ac20aba30c05ab">        <input type="hidden" name="post_id" value="1285">
+        <input type="hidden" name="_csrf" value="54c8611ef952eaef34c2fdc2508c3f2aebe856793f5606b2f53eff783f5ef5c0">        <input type="hidden" name="post_id" value="1285">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -540,11 +570,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905146657">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">19</span> 分
-                <span class="site-uptime-num" data-unit="s">06</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126871607">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">54</span> 分
+                <span class="site-uptime-num" data-unit="s">31</span> 秒
             </span>
         </p>
         <p>
@@ -566,9 +596,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -851,6 +881,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":1285};</script>
-<script src="../assets/site.js?v=1795577113"></script>
+<script src="../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

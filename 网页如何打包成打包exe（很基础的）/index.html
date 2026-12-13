@@ -27,11 +27,41 @@
             <link rel="icon" href="../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../assets/site-icon.png">
             <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"Article","headline":"网页如何打包成打包exe（很基础的）","description":"1、环境准备 安装Node.js和npm 2、验证是否安装好 在cmd中输入node -v和npm -v 看能不能输出版本号可以就装好了 3、下载要的包 npm install -g nativefier 4、验证包的安装 nativefier --version 5、创建exe文件 新建一个文件夹…","datePublished":"2026-03-21T11:47:14+08:00","dateModified":"2026-03-21T11:47:14+08:00","author":{"@type":"Person","name":"suyihang15"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://suyihang15.com/%E7%BD%91%E9%A1%B5%E5%A6%82%E4%BD%95%E6%89%93%E5%8C%85%E6%88%90%E6%89%93%E5%8C%85exe%EF%BC%88%E5%BE%88%E5%9F%BA%E7%A1%80%E7%9A%84%EF%BC%89/"},"image":"/assets/site-icon.png"}]</script>
-        <link rel="stylesheet" href="../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="single single-post postid-36">
+<body class="single single-post postid-36 memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -244,7 +274,7 @@
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
         <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
-        <input type="hidden" name="_csrf" value="38e366b5138b4054c63998d2a285d9162653dfb3d38257ce1fb3e6c54c3537b2">        <input type="hidden" name="post_id" value="36">
+        <input type="hidden" name="_csrf" value="543b25a5f721b9492e0802edc2b14a866b8dce55c76852b86bb232ea0bb97728">        <input type="hidden" name="post_id" value="36">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -549,11 +579,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905190536">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">19</span> 分
-                <span class="site-uptime-num" data-unit="s">50</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126915869">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">55</span> 分
+                <span class="site-uptime-num" data-unit="s">15</span> 秒
             </span>
         </p>
         <p>
@@ -575,9 +605,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -860,6 +890,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":36};</script>
-<script src="../assets/site.js?v=1795577113"></script>
+<script src="../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

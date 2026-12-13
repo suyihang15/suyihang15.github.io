@@ -27,11 +27,41 @@
             <link rel="icon" href="/assets/site-icon.png">
     <link rel="apple-touch-icon" href="/assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="/assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="/assets/site-redesign.css?v=1796299871">
+        <link rel="stylesheet" href="/assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="/assets/site-redesign.css?v=1797089364">
         <style id="syh-theme-inline-css">:root{--bg-image:url("/wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive category term-11">
+<body class="archive category term-11 memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -108,133 +138,133 @@
                             </header>
             <div id="post-list" class="post-list">
                                     <article id="post-1043" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-10T12:26:30+08:00">2026年5月10日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E6%A1%8C%E5%AE%A0/">桌宠</a></h2>
-    <div class="entry-excerpt"><p>注：对于那些想要美化桌面的，可以试试放上一个桌宠，这是本人利用python搞出来的，希望大家喜欢。 项目地址：suyihang15/Desktop-pet: 一个基于python的桌宠 下载地址：https://gith…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-10T12:26:30+08:00">2026年5月10日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E6%A1%8C%E5%AE%A0/">桌宠</a></h2>
+        <div class="entry-excerpt"><p>注：对于那些想要美化桌面的，可以试试放上一个桌宠，这是本人利用python搞出来的，希望大家喜欢。 项目地址：suyihang15/Desktop-pet: 一个基于python的桌宠 下载地址：https://gith…</p></div>
     </div>
 </article>
 <article id="post-882" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-26T21:50:33+08:00">2026年4月26日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/bt%E7%A7%8D%E5%AD%90%E4%B8%8B%E8%BD%BD/">BT种子下载</a></h2>
-    <div class="entry-excerpt"><p>注：由于现在的传输文件的方式越来越多了，有的人可能就不太知道BT种子是什么了，这里介绍一下。我个人觉得这是互联网分享精神的体现，真的就是好人一生平安啊。 BT下载是怎么来的 最开始互联网下载文件，文件基本上都放在网站的服…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-26T21:50:33+08:00">2026年4月26日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/bt%E7%A7%8D%E5%AD%90%E4%B8%8B%E8%BD%BD/">BT种子下载</a></h2>
+        <div class="entry-excerpt"><p>注：由于现在的传输文件的方式越来越多了，有的人可能就不太知道BT种子是什么了，这里介绍一下。我个人觉得这是互联网分享精神的体现，真的就是好人一生平安啊。 BT下载是怎么来的 最开始互联网下载文件，文件基本上都放在网站的服…</p></div>
     </div>
 </article>
 <article id="post-514" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T21:44:35+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E8%BD%AF%E4%BB%B6%E6%B1%89%E5%8C%96/">软件汉化</a></h2>
-    <div class="entry-excerpt"><p>注：本教程只适用于已经脱壳或者没有壳的软件教程，如果没有脱壳请自行处理。而且不同的软件可能需要的不同，这里只介绍一些比较通用的办法以及思路。 1、准备工作 ResHacker（.exe、.dll） GARbro（.xp3…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T21:44:35+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E8%BD%AF%E4%BB%B6%E6%B1%89%E5%8C%96/">软件汉化</a></h2>
+        <div class="entry-excerpt"><p>注：本教程只适用于已经脱壳或者没有壳的软件教程，如果没有脱壳请自行处理。而且不同的软件可能需要的不同，这里只介绍一些比较通用的办法以及思路。 1、准备工作 ResHacker（.exe、.dll） GARbro（.xp3…</p></div>
     </div>
 </article>
 <article id="post-490" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T21:35:24+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E8%BD%AF%E4%BB%B6%E5%AE%89%E8%A3%85%E5%8C%85%E5%88%B6%E4%BD%9C/">软件安装包制作</a></h2>
-    <div class="entry-excerpt"><p>注:本安装包的制作主要用Win RAR压缩软件制作，上手快，但是可自定义程度低，主要方便一些新手。 1、准备条件 Win RAR 你要打包的exe及其dll等资源文件 2、打包 选好你要打包的全部的文件，右键，添加到压缩…</p></div>
-    </div>
-</article>
-<article id="post-455" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-13T17:04:36+08:00">2026年4月13日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/wsl%E4%BB%8B%E7%BB%8D/">WSL介绍</a></h2>
-    <div class="entry-excerpt"><p>注：本人介绍的只是一些基础功能，因为用的并不多。 1、作用 用于模拟一个linux环境，用来跑一些只能在linux的程序，所以在使用时需要电脑开启虚拟化。 其分为wsl1和wsl2，现在基本上都是用wsl2了2、使用 本…</p></div>
-    </div>
-</article>
-<article id="post-364" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T20:11:00+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E5%A6%82%E4%BD%95%E5%AE%9A%E5%88%B6%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84windows%E9%95%9C%E5%83%8F/">如何定制一个自己的Windows镜像</a></h2>
-    <div class="entry-excerpt"><p>注意：如果你已经厌倦了Windows自带的一些你可能这一辈子都不会用的内置软件或一些功能，可以试试自己定制一款自己的Windows镜像，在原版的基础上进行魔改，这是本人根据前面自己操作和别人分享的资料以后写下了这些流程，…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T21:35:24+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E8%BD%AF%E4%BB%B6%E5%AE%89%E8%A3%85%E5%8C%85%E5%88%B6%E4%BD%9C/">软件安装包制作</a></h2>
+        <div class="entry-excerpt"><p>注:本安装包的制作主要用Win RAR压缩软件制作，上手快，但是可自定义程度低，主要方便一些新手。 1、准备条件 Win RAR 你要打包的exe及其dll等资源文件 2、打包 选好你要打包的全部的文件，右键，添加到压缩…</p></div>
     </div>
 </article>
 <article id="post-355" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T20:14:11+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%88%9B%E5%BB%BA%EF%BC%88windows%E6%B2%99%E7%9B%92%E4%B8%8Evmware%EF%BC%89/">虚拟机创建（windows沙盒与vmware）</a></h2>
-    <div class="entry-excerpt"><p>注：当我们需要测试一些不太好在主机上跑的软件时，就可以利用虚拟机，这是一个单独隔离的环境可以方便我们玩，而且算是一个真实的环境做测试。 以下的实现基于你已经在Blos已经开启了虚拟化设置（各家主板的操作各不相同这里就不作…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T20:14:11+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%88%9B%E5%BB%BA%EF%BC%88windows%E6%B2%99%E7%9B%92%E4%B8%8Evmware%EF%BC%89/">虚拟机创建（windows沙盒与vmware）</a></h2>
+        <div class="entry-excerpt"><p>注：当我们需要测试一些不太好在主机上跑的软件时，就可以利用虚拟机，这是一个单独隔离的环境可以方便我们玩，而且算是一个真实的环境做测试。 以下的实现基于你已经在Blos已经开启了虚拟化设置（各家主板的操作各不相同这里就不作…</p></div>
     </div>
 </article>
-<article id="post-221" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-31T20:38:31+08:00">2026年3月31日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E7%94%B5%E8%84%91%E5%B8%B8%E7%94%A8%E8%BD%AF%E4%BB%B6/">电脑常用软件</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人确实觉得好用的软件推荐 1、卸载软件geek 2、解压缩软件7 zip 3、看视频软件potployer 4、杀毒软件火绒 5、办公软件wps 6、下载器IDM 7、电脑检测工具图吧工具箱 8、编程的IDEv…</p></div>
-    </div>
-</article>
-<article id="post-192" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-31T18:16:21+08:00">2026年3月31日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E5%B8%B8%E8%A7%81%E6%96%87%E4%BB%B6%E7%B1%BB%E5%9E%8B%E5%8F%8A%E4%BD%9C%E7%94%A8/">常见文件类型及作用</a></h2>
-    <div class="entry-excerpt"><p>一、文档类（最常用） .txt：纯文本，无格式 .doc / .docx：Word 文档 .xls / .xlsx：Excel 表格 .ppt / .pptx：PPT 演示 .pdf：通用文档，格式固定 .rtf：富文本…</p></div>
+<article id="post-364" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T20:11:00+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E5%A6%82%E4%BD%95%E5%AE%9A%E5%88%B6%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84windows%E9%95%9C%E5%83%8F/">如何定制一个自己的Windows镜像</a></h2>
+        <div class="entry-excerpt"><p>注意：如果你已经厌倦了Windows自带的一些你可能这一辈子都不会用的内置软件或一些功能，可以试试自己定制一款自己的Windows镜像，在原版的基础上进行魔改，这是本人根据前面自己操作和别人分享的资料以后写下了这些流程，…</p></div>
     </div>
 </article>
 <article id="post-185" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:56:22+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="/%E6%B5%8F%E8%A7%88%E5%99%A8%E8%A3%85%E6%8F%92%E4%BB%B6/">浏览器装插件</a></h2>
-    <div class="entry-excerpt"><p>注 插件可以帮你在浏览网页时事半功倍，可玩性很高 1、准备条件 edge和火狐浏览器 其他有的浏览器也可以装但是一般这两个比较方便 2、安装插件 点击浏览器上三个点点击扩展获取扩展 就会进入对应的商城用于安装插件 在这里…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:56:22+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E6%B5%8F%E8%A7%88%E5%99%A8%E8%A3%85%E6%8F%92%E4%BB%B6/">浏览器装插件</a></h2>
+        <div class="entry-excerpt"><p>注 插件可以帮你在浏览网页时事半功倍，可玩性很高 1、准备条件 edge和火狐浏览器 其他有的浏览器也可以装但是一般这两个比较方便 2、安装插件 点击浏览器上三个点点击扩展获取扩展 就会进入对应的商城用于安装插件 在这里…</p></div>
+    </div>
+</article>
+<article id="post-117" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:51:05+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E7%94%B5%E8%84%91adb%E8%BF%9E%E6%8E%A5%E6%A8%A1%E6%8B%9F%E5%99%A8/">电脑adb连接模拟器</a></h2>
+        <div class="entry-excerpt"><p>在一般要测试一些脚本时可以用这种方式在电脑上跑命令 1、前提条件 adb下载 windwos端下载 https://dl.google.com/android/repository/platform-tools-late…</p></div>
+    </div>
+</article>
+<article id="post-41" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:49:03+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/%E5%A6%82%E4%BD%95%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/">如何重装系统</a></h2>
+        <div class="entry-excerpt"><p>1、电脑直接恢复 在电脑上打开设置，搜索恢复，点击重置此电脑就行。 2、用微软提供的重装件 下载 Windows 11 下载这个以后启动，可以无U盘安装，直接选择本地或者安装到U盘（U盘建议8G以上）里，记得U盘里的数据…</p></div>
+    </div>
+</article>
+<article id="post-455" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-13T17:04:36+08:00">2026年4月13日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="/wsl%E4%BB%8B%E7%BB%8D/">WSL介绍</a></h2>
+        <div class="entry-excerpt"><p>注：本人介绍的只是一些基础功能，因为用的并不多。 1、作用 用于模拟一个linux环境，用来跑一些只能在linux的程序，所以在使用时需要电脑开启虚拟化。 其分为wsl1和wsl2，现在基本上都是用wsl2了2、使用 本…</p></div>
     </div>
 </article>
                             </div>
@@ -441,11 +471,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905563342">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">26</span> 分
-                <span class="site-uptime-num" data-unit="s">03</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797127177175">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">59</span> 分
+                <span class="site-uptime-num" data-unit="s">37</span> 秒
             </span>
         </p>
         <p>
@@ -461,9 +491,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="/assets/whale/dsh-whale-moe.css?v=1796653173">
-<script src="/assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="/assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="/assets/whale/dsh-whale-moe.css?v=1797089364">
+<script src="/assets/whale/whale-moe-core.js?v=1797089364"></script>
+<script src="/assets/whale/dsh-whale-moe.js?v=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -746,6 +776,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="/assets/site.js?v=1795577113"></script>
+<script src="/assets/site.js?v=1797089364"></script>
 </body>
 </html>

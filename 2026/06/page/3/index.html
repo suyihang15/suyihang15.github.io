@@ -27,11 +27,41 @@
             <link rel="icon" href="https://suyihang15.com/assets/site-icon.png">
     <link rel="apple-touch-icon" href="https://suyihang15.com/assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1796299871">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1797089364">
         <style id="syh-theme-inline-css">:root{--bg-image:url("https://suyihang15.com/wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive date">
+<body class="archive date memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -107,134 +137,134 @@
                 <h1 class="archive-title">日期：2026 年 6 月</h1>
                             </header>
             <div id="post-list" class="post-list">
-                                    <article id="post-1192" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-10T17:26:42+08:00">2026年6月10日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ai/">AI</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/api%E8%81%9A%E5%90%88%E5%99%A8%EF%BC%88new-api%EF%BC%89/">API聚合器（New API）</a></h2>
-    <div class="entry-excerpt"><p>注：本文章只介绍如何部署，具体的API请自行去找 项目地址：QuantumNous/new-api: A unified AI model hub for aggregation &amp;amp; distribution. …</p></div>
+                                    <article id="post-1170" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-10T17:27:48+08:00">2026年6月10日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/ai/">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85claudecode%E5%B9%B6%E6%8E%A5%E5%85%A5deepseek/">电脑安装claudecode并接入deepseek</a></h2>
+        <div class="entry-excerpt"><p>注：本教程无需配置任何特殊网络环境，可绕开登录 1、环境准备 node.js git cc switch deekseek申请API记得要有一定的额度。 2、检查环境并安装 node版本检查：node -vnpm版本检查…</p></div>
+    </div>
+</article>
+<article id="post-1192" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-10T17:26:42+08:00">2026年6月10日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/ai/">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/api%E8%81%9A%E5%90%88%E5%99%A8%EF%BC%88new-api%EF%BC%89/">API聚合器（New API）</a></h2>
+        <div class="entry-excerpt"><p>注：本文章只介绍如何部署，具体的API请自行去找 项目地址：QuantumNous/new-api: A unified AI model hub for aggregation &amp;amp; distribution. …</p></div>
     </div>
 </article>
 <article id="post-1184" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-09T16:38:13+08:00">2026年6月9日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/hardware/">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%85%B3%E4%BA%8E%E6%A0%91%E8%8E%93%E6%B4%BE/">关于树莓派</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人最近玩树莓派的一些心得，本人算是第一此玩，我个人买的是树莓派zero w带WiFi的，可能没有那么专业，如有错误请请大佬指正。个人建议买一个HDMI mini转HDMI的转换器和usb转的扩展坞（最好是带网口…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-09T16:38:13+08:00">2026年6月9日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/hardware/">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%85%B3%E4%BA%8E%E6%A0%91%E8%8E%93%E6%B4%BE/">关于树莓派</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人最近玩树莓派的一些心得，本人算是第一此玩，我个人买的是树莓派zero w带WiFi的，可能没有那么专业，如有错误请请大佬指正。个人建议买一个HDMI mini转HDMI的转换器和usb转的扩展坞（最好是带网口…</p></div>
     </div>
 </article>
 <article id="post-1180" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-07T10:39:23+08:00">2026年6月7日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%9F%BA%E4%BA%8Epython%E7%9A%84%E5%9B%BE%E4%B9%A6%E9%98%85%E8%AF%BB%E5%99%A8/">基于python的图书阅读器</a></h2>
-    <div class="entry-excerpt"><p>项目地址：suyihang15/book_reader: 基于python的图书阅读器 下载链接：https://github.com/suyihang15/book_reader/releases/download/1…</p></div>
-    </div>
-</article>
-<article id="post-1170" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-10T17:27:48+08:00">2026年6月10日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ai/">AI</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E7%94%B5%E8%84%91%E5%AE%89%E8%A3%85claudecode%E5%B9%B6%E6%8E%A5%E5%85%A5deepseek/">电脑安装claudecode并接入deepseek</a></h2>
-    <div class="entry-excerpt"><p>注：本教程无需配置任何特殊网络环境，可绕开登录 1、环境准备 node.js git cc switch deekseek申请API记得要有一定的额度。 2、检查环境并安装 node版本检查：node -vnpm版本检查…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-07T10:39:23+08:00">2026年6月7日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%9F%BA%E4%BA%8Epython%E7%9A%84%E5%9B%BE%E4%B9%A6%E9%98%85%E8%AF%BB%E5%99%A8/">基于python的图书阅读器</a></h2>
+        <div class="entry-excerpt"><p>项目地址：suyihang15/book_reader: 基于python的图书阅读器 下载链接：https://github.com/suyihang15/book_reader/releases/download/1…</p></div>
     </div>
 </article>
 <article id="post-1166" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-06T08:49:35+08:00">2026年6月6日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/%E6%B8%B8%E6%88%8F/">游戏</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E4%BA%91%E7%94%B5%E8%84%91%E6%90%AD%E5%BB%BA/">云电脑搭建</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人搭建的一个思路 1、准备条件 一台永不关机的电脑，性能不能太差，我这里是我自己的nas，可以装虚拟机 parsec（串流工具，用于远程连接）这是本人觉得不错的远程工具，就是没有汉化，但是多端都是可以使用的，手…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-06T08:49:35+08:00">2026年6月6日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/%E6%B8%B8%E6%88%8F/">游戏</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E4%BA%91%E7%94%B5%E8%84%91%E6%90%AD%E5%BB%BA/">云电脑搭建</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人搭建的一个思路 1、准备条件 一台永不关机的电脑，性能不能太差，我这里是我自己的nas，可以装虚拟机 parsec（串流工具，用于远程连接）这是本人觉得不错的远程工具，就是没有汉化，但是多端都是可以使用的，手…</p></div>
     </div>
 </article>
 <article id="post-1160" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-05T17:08:25+08:00">2026年6月5日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/%E6%B8%B8%E6%88%8F/">游戏</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/steam%E8%BF%9C%E7%A8%8B%E4%B8%B2%E6%B5%81%EF%BC%88steam-link%EF%BC%89/">Steam远程串流（steam Link）</a></h2>
-    <div class="entry-excerpt"><p>注：其是本身steam自带的一种连接方式。 1、准备条件 电脑上安装steam 手机上下载Steam Link 2、使用 在steam里开启远程 手机上直接安装steam link在同一局域网里添加就行 这里直接开始运行…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-05T17:08:25+08:00">2026年6月5日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/%E6%B8%B8%E6%88%8F/">游戏</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/steam%E8%BF%9C%E7%A8%8B%E4%B8%B2%E6%B5%81%EF%BC%88steam-link%EF%BC%89/">Steam远程串流（steam Link）</a></h2>
+        <div class="entry-excerpt"><p>注：其是本身steam自带的一种连接方式。 1、准备条件 电脑上安装steam 手机上下载Steam Link 2、使用 在steam里开启远程 手机上直接安装steam link在同一局域网里添加就行 这里直接开始运行…</p></div>
     </div>
 </article>
 <article id="post-1155" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-02T22:30:21+08:00">2026年6月2日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%9F%BA%E4%BA%8Epython%E7%9A%84%E4%BA%95%E5%AD%97%E6%A3%8B%E6%B8%B8%E6%88%8F/">基于python的井字棋游戏</a></h2>
-    <div class="entry-excerpt"><p>项目地址：suyihang15/tic_tac_toe_gui: 基于python的井字棋游戏 下载地址：https://github.com/suyihang15/tic_tac_toe_gui/releases/do…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-02T22:30:21+08:00">2026年6月2日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%9F%BA%E4%BA%8Epython%E7%9A%84%E4%BA%95%E5%AD%97%E6%A3%8B%E6%B8%B8%E6%88%8F/">基于python的井字棋游戏</a></h2>
+        <div class="entry-excerpt"><p>项目地址：suyihang15/tic_tac_toe_gui: 基于python的井字棋游戏 下载地址：https://github.com/suyihang15/tic_tac_toe_gui/releases/do…</p></div>
     </div>
 </article>
 <article id="post-1151" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-01T09:23:12+08:00">2026年6月1日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%9C%A8%E7%BA%BF%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">在线操作系统</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人发现的一些好玩的网页，可以直接当作一个网页版的操作系统。 一、Windows仿真系列 Windows 11 | https://win11.blueedge.me/Windows 10 | https://s…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-01T09:23:12+08:00">2026年6月1日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%9C%A8%E7%BA%BF%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">在线操作系统</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人发现的一些好玩的网页，可以直接当作一个网页版的操作系统。 一、Windows仿真系列 Windows 11 | https://win11.blueedge.me/Windows 10 | https://s…</p></div>
     </div>
 </article>
 <article id="post-1145" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-31T22:05:49+08:00">2026年5月31日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%B1%80%E5%9F%9F%E7%BD%91%E4%BC%A0%E8%BE%93%E6%96%87%E4%BB%B6%E5%B7%A5%E5%85%B7%EF%BC%88localsend%EF%BC%89/">局域网传输文件工具（localsend）</a></h2>
-    <div class="entry-excerpt"><p>注：本产品主要针对于那些在同一局域网下，对文件传输有需求的人，支持多端传输 项目地址：localsend/localsend：AirDrop 的开源跨平台替代方案 软件下载 打开项目地址，打开releases 下载对应你…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-31T22:05:49+08:00">2026年5月31日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%B1%80%E5%9F%9F%E7%BD%91%E4%BC%A0%E8%BE%93%E6%96%87%E4%BB%B6%E5%B7%A5%E5%85%B7%EF%BC%88localsend%EF%BC%89/">局域网传输文件工具（localsend）</a></h2>
+        <div class="entry-excerpt"><p>注：本产品主要针对于那些在同一局域网下，对文件传输有需求的人，支持多端传输 项目地址：localsend/localsend：AirDrop 的开源跨平台替代方案 软件下载 打开项目地址，打开releases 下载对应你…</p></div>
     </div>
 </article>
 <article id="post-1142" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-31T17:03:56+08:00">2026年5月31日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/%E6%97%A5%E8%AE%B0/">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%AF%B9%E4%BA%8Eai/">对于ai</a></h2>
-    <div class="entry-excerpt"><p>注：本人最近一直在玩ai，主要想说说自己的感受。 我个人是不反对ai的，因为ai确实带给了我很多东西，可以说我学习编程基本上就是靠ai一步一步学着来的，所以我觉得ai是使人进步的，科技本身是不断发展的，我们应该跟上时代，…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-31T17:03:56+08:00">2026年5月31日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/%E6%97%A5%E8%AE%B0/">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%AF%B9%E4%BA%8Eai/">对于ai</a></h2>
+        <div class="entry-excerpt"><p>注：本人最近一直在玩ai，主要想说说自己的感受。 我个人是不反对ai的，因为ai确实带给了我很多东西，可以说我学习编程基本上就是靠ai一步一步学着来的，所以我觉得ai是使人进步的，科技本身是不断发展的，我们应该跟上时代，…</p></div>
     </div>
 </article>
                             </div>
@@ -441,11 +471,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905086827">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">06</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126829123">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">53</span> 分
+                <span class="site-uptime-num" data-unit="s">49</span> 秒
             </span>
         </p>
         <p>
@@ -461,9 +491,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1796653173">
-<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1797089364">
+<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1797089364"></script>
+<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -746,6 +776,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="https://suyihang15.com/assets/site.js?v=1795577113"></script>
+<script src="https://suyihang15.com/assets/site.js?v=1797089364"></script>
 </body>
 </html>

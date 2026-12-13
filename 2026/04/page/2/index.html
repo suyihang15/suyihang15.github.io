@@ -27,11 +27,41 @@
             <link rel="icon" href="https://suyihang15.com/assets/site-icon.png">
     <link rel="apple-touch-icon" href="https://suyihang15.com/assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1796299871">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1797089364">
         <style id="syh-theme-inline-css">:root{--bg-image:url("https://suyihang15.com/wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive date">
+<body class="archive date memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -107,134 +137,134 @@
                 <h1 class="archive-title">日期：2026 年 4 月</h1>
                             </header>
             <div id="post-list" class="post-list">
-                                    <article id="post-594" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T10:30:05+08:00">2026年4月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/python%E7%9A%84%E6%95%99%E7%A8%8B%EF%BC%88%E7%BC%A9%E8%BF%9B%EF%BC%89/">python的教程（缩进）</a></h2>
-    <div class="entry-excerpt"><p>Python的缩进，就是代码行开头空出来的空格，专门用来告诉程序哪里是该这个程序管理，那段不该他管理，如果你下载了IDE基本上按一下tab就能补全，但这里我们还是要学，因为，这些是最基础的，只有学好了才能真正的去看懂一些…</p></div>
+                                    <article id="post-485" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T21:18:07+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84python%E8%B4%AA%E5%90%83%E8%9B%87%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%B3%95/">一个简单的python贪吃蛇实现方法</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人很早之前写的的一个小游戏，最近玩编程农场有点上头，就想复现一下之前写的的一个小游戏，现在主要介绍实现方法，以及本人打包好的exe文件 项目地址：suyihang15/Snake-Game: 基于python实…</p></div>
     </div>
 </article>
-<article id="post-592" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T08:45:01+08:00">2026年4月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/python%E7%9A%84%E6%95%99%E7%A8%8B%EF%BC%88%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%EF%BC%89/">python的教程（基础语法）</a></h2>
-    <div class="entry-excerpt"><p>1、注释 代码里给自己看的笔记，不然自己写了什么东西都看不懂。程序看到注释就直接跳过，不会运行这一行，方便我们看不爽那行代码不爱删了就注释就行 单行注释 #多行注释可以写很多行，都不会运行的&quot;&quot;&quot; 2、print() 输…</p></div>
-    </div>
-</article>
-<article id="post-580" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T17:33:29+08:00">2026年4月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/python%E7%9A%84%E6%95%99%E7%A8%8B%EF%BC%88%E5%AE%89%E8%A3%85%EF%BC%89/">python的教程（安装）</a></h2>
-    <div class="entry-excerpt"><p>注：因为本人确实对python情有独钟，所以想出一个详细的入门教程，后面有详细的文章做补充的，写的都是很基础的东西，主要在与帮人入门，如有错误或者不好的地方，希望大佬做补充，并提出意见，勿喷。 安装环境和IDE pyth…</p></div>
-    </div>
-</article>
-<article id="post-554" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T22:10:37+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/website/">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/rss%E8%AE%A2%E9%98%85%E7%AE%80%E5%8D%95%E4%BB%8B%E7%BB%8D/">RSS订阅简单介绍</a></h2>
-    <div class="entry-excerpt"><p>注：本人因为别人的推荐最近使用了这个，发现确实好用，才写了这篇文章。主要介绍订阅文章和BT种子资源下载，实现无缝下载资源（这里下载链接自行寻找，本人不提供任何网址）和咨询，摆脱大数据的推送。 他是干什么的：RSS就是一个…</p></div>
-    </div>
-</article>
-<article id="post-547" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T20:55:34+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ops/security/">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/ddos%E7%BD%91%E7%BB%9C%E6%94%BB%E5%87%BB%E7%9A%84%E5%8E%9F%E7%90%86%E5%8F%8A%E5%85%B6%E9%98%B2%E6%8A%A4/">DDOS网络攻击的原理及其防护</a></h2>
-    <div class="entry-excerpt"><p>注:本人因为最开始搭建网站时，被攻击了很多次，也被阿里云官方给我服务器拉进黑洞很多次，对于这种行为是绝对痛恨的，于是，便学习了DDOS攻击的原理，及用python写了一个测试压力的小工具，仅用于参考学习，如用于违法犯罪本…</p></div>
-    </div>
-</article>
-<article id="post-542" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T20:33:34+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/python%E7%88%AC%E8%99%AB/">python爬虫</a></h2>
-    <div class="entry-excerpt"><p>注:本人也只会一些简单的爬虫，然后只要是用于介绍爬虫爬取逻辑。 我搞的项目地址: suyihang15/Crawl: 一个简单的爬虫示例 代码操作步骤 1、导入上网工具，让你的程序可以连接上网（主要是用于访问，因为其实爬…</p></div>
+<article id="post-468" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T21:14:07+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/ai/">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/astrbot%E9%83%A8%E7%BD%B2qq%E6%9C%BA%E5%99%A8%E4%BA%BA/">astrbot部署QQ机器人</a></h2>
+        <div class="entry-excerpt"><p>注：接入第三方插件可能会有封号的风险，本人只是简化了原作者的很多操作方便小白上手。 项目原文档：AstrBot - Agentic AI 助手 1、环境准备 git（用于克隆代码） python（用来运行的环境） uv（…</p></div>
     </div>
 </article>
 <article id="post-529" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T21:00:50+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E6%89%8B%E6%9C%BA%E7%9F%A5%E8%AF%86/">手机知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E8%93%9D%E7%89%99%E4%BC%A0%E8%BE%93%E6%96%87%E4%BB%B6/">蓝牙传输文件</a></h2>
-    <div class="entry-excerpt"><p>注：没想到吧，蓝牙也是可以传文件的，别以为他只能连接耳机这些，而且基本上有蓝牙就可以传，没有什么限制，但是，传输很慢，基本上是很紧急的情况，没有网络和传输线才用，不让相信我你不会想用的，这里也只是介绍这种方式 以电脑和手…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T21:00:50+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E6%89%8B%E6%9C%BA%E7%9F%A5%E8%AF%86/">手机知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E8%93%9D%E7%89%99%E4%BC%A0%E8%BE%93%E6%96%87%E4%BB%B6/">蓝牙传输文件</a></h2>
+        <div class="entry-excerpt"><p>注：没想到吧，蓝牙也是可以传文件的，别以为他只能连接耳机这些，而且基本上有蓝牙就可以传，没有什么限制，但是，传输很慢，基本上是很紧急的情况，没有网络和传输线才用，不让相信我你不会想用的，这里也只是介绍这种方式 以电脑和手…</p></div>
     </div>
 </article>
-<article id="post-525" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-22T08:30:00+08:00">2026年4月22日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/%E6%97%A5%E8%AE%B0/">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%85%B3%E4%BA%8E%E6%97%A9%E6%9C%9F%E4%B8%8A%E7%BD%91/">关于早期上网</a></h2>
-    <div class="entry-excerpt"><p>注：本人是00后，算经历当时那个各种各样的网上的东西吧，主要谈谈个人的近几年对于上网的感受吧。 在早年间我并没有对上网有多少的概念，基本上是看家里电视为主，我到现在还记得28 48（以前是37） 57 62 64 65 …</p></div>
+<article id="post-547" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T20:55:34+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/security/">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/ddos%E7%BD%91%E7%BB%9C%E6%94%BB%E5%87%BB%E7%9A%84%E5%8E%9F%E7%90%86%E5%8F%8A%E5%85%B6%E9%98%B2%E6%8A%A4/">DDOS网络攻击的原理及其防护</a></h2>
+        <div class="entry-excerpt"><p>注:本人因为最开始搭建网站时，被攻击了很多次，也被阿里云官方给我服务器拉进黑洞很多次，对于这种行为是绝对痛恨的，于是，便学习了DDOS攻击的原理，及用python写了一个测试压力的小工具，仅用于参考学习，如用于违法犯罪本…</p></div>
     </div>
 </article>
-<article id="post-514" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T21:44:35+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E8%BD%AF%E4%BB%B6%E6%B1%89%E5%8C%96/">软件汉化</a></h2>
-    <div class="entry-excerpt"><p>注：本教程只适用于已经脱壳或者没有壳的软件教程，如果没有脱壳请自行处理。而且不同的软件可能需要的不同，这里只介绍一些比较通用的办法以及思路。 1、准备工作 ResHacker（.exe、.dll） GARbro（.xp3…</p></div>
+<article id="post-542" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T20:33:34+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/python%E6%95%99%E7%A8%8B/">Python 教程</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/python%E7%88%AC%E8%99%AB/">python爬虫</a></h2>
+        <div class="entry-excerpt"><p>注:本人也只会一些简单的爬虫，然后只要是用于介绍爬虫爬取逻辑。 我搞的项目地址: suyihang15/Crawl: 一个简单的爬虫示例 代码操作步骤 1、导入上网工具，让你的程序可以连接上网（主要是用于访问，因为其实爬…</p></div>
     </div>
 </article>
-<article id="post-490" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T21:35:24+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E8%BD%AF%E4%BB%B6%E5%AE%89%E8%A3%85%E5%8C%85%E5%88%B6%E4%BD%9C/">软件安装包制作</a></h2>
-    <div class="entry-excerpt"><p>注:本安装包的制作主要用Win RAR压缩软件制作，上手快，但是可自定义程度低，主要方便一些新手。 1、准备条件 Win RAR 你要打包的exe及其dll等资源文件 2、打包 选好你要打包的全部的文件，右键，添加到压缩…</p></div>
+<article id="post-432" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T20:32:52+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/security/">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F%E6%99%AE%E9%80%9Awindows%E7%94%A8%E6%88%B7%E4%BD%BF%E7%94%A8me-frp%E5%90%AF%E5%8A%A8%E9%9A%A7%E9%81%93%E6%95%99%E7%A8%8B/">[内网穿透]普通Windows用户使用ME Frp启动隧道教程</a></h2>
+        <div class="entry-excerpt"><p>1.下载客户端 打开 文件下载 页面，下载源选择蓝奏云（看个人），系统选择Windows，64 位系统用户请下载 amd64 架构，32 位系统请下载 386 架构。 注意！兼容性要求 若您是 Windows 10 以下…</p></div>
+    </div>
+</article>
+<article id="post-463" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T20:26:18+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/security/">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E8%BF%9C%E7%A8%8B%E8%AE%BF%E9%97%AE%E5%AE%B6%E9%87%8C%E7%9A%84nas%E8%AE%BE%E5%A4%87/">远程访问家里的nas设备</a></h2>
+        <div class="entry-excerpt"><p>注：这里介绍公网IP，p2p打洞，异地组网，内网穿透 方法1：公网IP+端口转发 一、原理 给你家宽带办一个全网独一份的门牌号（公网IP），外面的手机/电脑能直接找到你家；再给你要远程访问的设备（比如NAS），在路由器上…</p></div>
+    </div>
+</article>
+<article id="post-445" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T20:18:06+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/website/">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%9B%BE%E4%B9%A6%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%EF%BC%88%E5%B7%B2%E5%9C%A8%E6%9C%AC%E4%BA%BAgithub%E4%BB%93%E5%BA%93%E5%BC%80%E6%BA%90%EF%BC%89/">图书管理系统（已在本人GitHub仓库开源）</a></h2>
+        <div class="entry-excerpt"><p>项目地址：suyihang15/BookStack: 基于python的图书管理系统 文件下载：https://github.com/suyihang15/BookStack/releases/download/1.0.…</p></div>
+    </div>
+</article>
+<article id="post-407" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T20:14:57+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E6%89%8B%E6%9C%BA%E7%9F%A5%E8%AF%86/">手机知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E6%89%8B%E6%9C%BA%E6%8A%95%E5%B1%8F%E5%88%B0%E7%94%B5%E8%84%91%EF%BC%88adb%E5%8A%A0python%EF%BC%89/">手机投屏到电脑（adb加python）</a></h2>
+        <div class="entry-excerpt"><p>注:这是本人用adb连接手机用python写的图像界面，使用前请先用adb连接好要控制的手机如果不知道怎么连接的可以看我这篇文章电脑adb连接模拟器，本项目以上传到本人Github仓库，但因为是python的原因可能会有…</p></div>
+    </div>
+</article>
+<article id="post-355" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T20:14:11+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%88%9B%E5%BB%BA%EF%BC%88windows%E6%B2%99%E7%9B%92%E4%B8%8Evmware%EF%BC%89/">虚拟机创建（windows沙盒与vmware）</a></h2>
+        <div class="entry-excerpt"><p>注：当我们需要测试一些不太好在主机上跑的软件时，就可以利用虚拟机，这是一个单独隔离的环境可以方便我们玩，而且算是一个真实的环境做测试。 以下的实现基于你已经在Blos已经开启了虚拟化设置（各家主板的操作各不相同这里就不作…</p></div>
     </div>
 </article>
                             </div>
@@ -441,11 +471,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905088326">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">08</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126830728">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">53</span> 分
+                <span class="site-uptime-num" data-unit="s">50</span> 秒
             </span>
         </p>
         <p>
@@ -461,9 +491,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1796653173">
-<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1797089364">
+<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1797089364"></script>
+<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -746,6 +776,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="https://suyihang15.com/assets/site.js?v=1795577113"></script>
+<script src="https://suyihang15.com/assets/site.js?v=1797089364"></script>
 </body>
 </html>

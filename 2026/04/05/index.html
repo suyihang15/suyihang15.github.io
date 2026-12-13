@@ -27,11 +27,41 @@
             <link rel="icon" href="../../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive date">
+<body class="archive date memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -107,69 +137,69 @@
                 <h1 class="archive-title">日期：2026 年 4 月 5 日</h1>
                             </header>
             <div id="post-list" class="post-list">
-                                    <article id="post-350" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-05T20:31:30+08:00">2026年4月5日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../../category/dev/python教程/index.html">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../python打包成exe（pyinstaller的使用）/index.html">python打包成exe（pyinstaller的使用）</a></h2>
-    <div class="entry-excerpt"><p>注：当我们用python写好一个完整的程序以后想要把这个py主程序运行到没有安装python的windows时，我们就要用到pyinstaller这个第三方库用来把这些程序打包成exe的可执行文件方便其他人使用你的程序，…</p></div>
+                                    <article id="post-337" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:58:58+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../../category/dev/python教程/index.html">Python 教程</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../用python做一个密码箱小工具（已在本人github仓库可以看/index.html">用python做一个密码箱小工具（已在本人github仓库可以看看）</a></h2>
+        <div class="entry-excerpt"><p>注：因为本人经常记不住密码所以用python写了这个工具箱，并用pyinstaller这个第三方库打包成了exe文件。并附上exe下载地址和代码介绍与样式，本人能力有限希望勿喷。 下载地址： https://github…</p></div>
     </div>
 </article>
-<article id="post-337" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:58:58+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../../category/dev/python教程/index.html">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../用python做一个密码箱小工具（已在本人github仓库可以看/index.html">用python做一个密码箱小工具（已在本人github仓库可以看看）</a></h2>
-    <div class="entry-excerpt"><p>注：因为本人经常记不住密码所以用python写了这个工具箱，并用pyinstaller这个第三方库打包成了exe文件。并附上exe下载地址和代码介绍与样式，本人能力有限希望勿喷。 下载地址： https://github…</p></div>
+<article id="post-350" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-05T20:31:30+08:00">2026年4月5日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../../category/dev/python教程/index.html">Python 教程</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../python打包成exe（pyinstaller的使用）/index.html">python打包成exe（pyinstaller的使用）</a></h2>
+        <div class="entry-excerpt"><p>注：当我们用python写好一个完整的程序以后想要把这个py主程序运行到没有安装python的windows时，我们就要用到pyinstaller这个第三方库用来把这些程序打包成exe的可执行文件方便其他人使用你的程序，…</p></div>
     </div>
 </article>
 <article id="post-334" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-05T04:06:59+08:00">2026年4月5日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../什么是docker/index.html">什么是docker</a></h2>
-    <div class="entry-excerpt"><p>很多项目的部署用docker更为方便，那么什么是docker呢 按我自己的理解来说docker就是一个容器 他可以把我们部署需要的环境全部打包好，然后当我们需要这个项目的时候就给他拆开使用。 很多人用做菜来比喻，你可以把…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-05T04:06:59+08:00">2026年4月5日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../../category/ops/服务器知识/index.html">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../什么是docker/index.html">什么是docker</a></h2>
+        <div class="entry-excerpt"><p>很多项目的部署用docker更为方便，那么什么是docker呢 按我自己的理解来说docker就是一个容器 他可以把我们部署需要的环境全部打包好，然后当我们需要这个项目的时候就给他拆开使用。 很多人用做菜来比喻，你可以把…</p></div>
     </div>
 </article>
 <article id="post-329" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-05T00:26:21+08:00">2026年4月5日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../什么是反向代理/index.html">什么是反向代理</a></h2>
-    <div class="entry-excerpt"><p>我们知道，网站一般是通过公网ip加端口号的方式访问的，而且一般我们是用80端口，之后绑定域名解析，就可以通过域名访问了，但是，如果不是用80端口，那么，就要在域名后面加端口访问了。 但是，为什么我们基本我们过用域名加端口…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-05T00:26:21+08:00">2026年4月5日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../../category/ops/服务器知识/index.html">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../什么是反向代理/index.html">什么是反向代理</a></h2>
+        <div class="entry-excerpt"><p>我们知道，网站一般是通过公网ip加端口号的方式访问的，而且一般我们是用80端口，之后绑定域名解析，就可以通过域名访问了，但是，如果不是用80端口，那么，就要在域名后面加端口访问了。 但是，为什么我们基本我们过用域名加端口…</p></div>
     </div>
 </article>
 <article id="post-327" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-05T00:11:26+08:00">2026年4月5日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../什么是公网ip与端口/index.html">什么是公网IP与端口</a></h2>
-    <div class="entry-excerpt"><p>公网IP是你服务器在互联网上的唯一地址 1、全世界只有一个（所以很多运营商不愿意给公网IP因为他是有限的） 2、别人靠它找到你的服务器（包括远程连接，服务器，打开网页） 3、其分为ipv4和ipv6，他们处于不同频段，v…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-05T00:11:26+08:00">2026年4月5日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../../category/ops/服务器知识/index.html">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../什么是公网ip与端口/index.html">什么是公网IP与端口</a></h2>
+        <div class="entry-excerpt"><p>公网IP是你服务器在互联网上的唯一地址 1、全世界只有一个（所以很多运营商不愿意给公网IP因为他是有限的） 2、别人靠它找到你的服务器（包括远程连接，服务器，打开网页） 3、其分为ipv4和ipv6，他们处于不同频段，v…</p></div>
     </div>
 </article>
                             </div>
@@ -376,11 +406,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905154696">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">19</span> 分
-                <span class="site-uptime-num" data-unit="s">14</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126879682">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">54</span> 分
+                <span class="site-uptime-num" data-unit="s">39</span> 秒
             </span>
         </p>
         <p>
@@ -396,9 +426,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -681,6 +711,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../../assets/site.js?v=1795577113"></script>
+<script src="../../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

@@ -27,11 +27,41 @@
             <link rel="icon" href="../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="page page-template-page-links">
+<body class="page page-template-page-links memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -123,7 +153,7 @@
                                     </div>
                                     <div class="friend-latest-post is-today">
                                                                                 <span class="friend-latest-tag">最新</span>
-                                        <a class="latest-post-title" href="https://vilstia.org/posts/%E6%95%A3%E6%96%87/%E5%A6%82%E6%98%9F%E7%A9%BA%E8%88%AC%E6%B7%B1%E8%93%9D/%E9%9B%B6%E4%BA%8C%E8%93%9D%E4%B8%8E%E6%9C%88%E6%9E%84%E7%86%99%E6%B7%91/" target="_blank" rel="noopener nofollow" title="樟庭徊路 晶栏处：零二蓝与月构熙淑">樟庭徊路 晶栏处：零二蓝与月构熙淑</a>
+                                        <a class="latest-post-title" href="https://fengcblog.880200.xyz/article/000372/.html" target="_blank" rel="noopener nofollow" title="fengc&#039;s Blog：摄影习作: 夜竹清影">fengc&#039;s Blog：摄影习作: 夜竹清影</a>
                                         <span class="latest-post-date">今天</span>
                                                                             </div>
                                 </div>
@@ -143,7 +173,7 @@
                                     </div>
                                     <div class="friend-latest-post is-today">
                                                                                 <span class="friend-latest-tag">最新</span>
-                                        <a class="latest-post-title" href="https://bloghui.com/go/13445" target="_blank" rel="noopener nofollow" title="花2000多元买的内存条出了问题，售后换新竟然这么麻烦">花2000多元买的内存条出了问题，售后换新竟然这么麻烦</a>
+                                        <a class="latest-post-title" href="https://bloghui.com/go/13618" target="_blank" rel="noopener nofollow" title="blogsclub文章主动推送插件-Emlog版本">blogsclub文章主动推送插件-Emlog版本</a>
                                         <span class="latest-post-date">今天</span>
                                                                             </div>
                                 </div>
@@ -244,46 +274,6 @@
                             <div class="friend-links-grid">
                                                                                                 <div class="friend-card">
                                     <div class="friend-card-header">
-                                        <a class="friend-icon-link" href="https://goblincwl.site/" target="_blank" rel="noopener nofollow" title="访问 微光集">
-                                            <span class="friend-icon-wrap">
-                                                                                                <img class="friend-icon" src="https://goblincwl.site/static/Profile_compressed.png" alt="微光集" loading="lazy" decoding="async" width="48" height="48" onerror="this.classList.add('is-hidden');var w=this.parentElement;w.classList.add('no-image');w.style.background='linear-gradient(135deg, hsl(173, 60%, 55%), hsl(213, 65%, 45%))';var l=w.querySelector('.friend-icon-letter');if(l){l.style.display='flex';}">
-                                                                                                <span class="friend-icon-letter" style="display:none;">微</span>
-                                            </span>
-                                        </a>
-                                        <div class="friend-info">
-                                            <h3 class="friend-name">
-                                                <a href="https://goblincwl.site/" target="_blank" rel="noopener nofollow">微光集</a>
-                                                <span class="friend-host">goblincwl.site</span>                                            </h3>
-                                            <p class="friend-description">零散的梦，汇聚成未尽的星河。</p>                                        </div>
-                                    </div>
-                                    <div class="friend-latest-post is-week">
-                                                                                <span class="friend-latest-tag">最新</span>
-                                        <a class="latest-post-title" href="https://goblincwl.site/Repo/CloudArc/" target="_blank" rel="noopener nofollow" title="CloudArc">CloudArc</a>
-                                        <span class="latest-post-date">昨天</span>
-                                                                            </div>
-                                </div>
-                                                                                                <div class="friend-card">
-                                    <div class="friend-card-header">
-                                        <a class="friend-icon-link" href="https://flashj.cn" target="_blank" rel="noopener nofollow" title="访问 闪界">
-                                            <span class="friend-icon-wrap">
-                                                                                                <img class="friend-icon" src="https://cdn.mousebomb.org/BombOnBoard258.gif" alt="闪界" loading="lazy" decoding="async" width="48" height="48" onerror="this.classList.add('is-hidden');var w=this.parentElement;w.classList.add('no-image');w.style.background='linear-gradient(135deg, hsl(281, 60%, 55%), hsl(321, 65%, 45%))';var l=w.querySelector('.friend-icon-letter');if(l){l.style.display='flex';}">
-                                                                                                <span class="friend-icon-letter" style="display:none;">闪</span>
-                                            </span>
-                                        </a>
-                                        <div class="friend-info">
-                                            <h3 class="friend-name">
-                                                <a href="https://flashj.cn" target="_blank" rel="noopener nofollow">闪界</a>
-                                                <span class="friend-host">flashj.cn</span>                                            </h3>
-                                            <p class="friend-description">鼠标炸弹的网络日志</p>                                        </div>
-                                    </div>
-                                    <div class="friend-latest-post is-week">
-                                                                                <span class="friend-latest-tag">最新</span>
-                                        <a class="latest-post-title" href="https://flashj.cn/mbai-platform.html" target="_blank" rel="noopener nofollow" title="MBAI：生图、视频、语音本地部署一站式平台">MBAI：生图、视频、语音本地部署一站式平台</a>
-                                        <span class="latest-post-date">2 天前</span>
-                                                                            </div>
-                                </div>
-                                                                                                <div class="friend-card">
-                                    <div class="friend-card-header">
                                         <a class="friend-icon-link" href="https://www.inspirecl.asia" target="_blank" rel="noopener nofollow" title="访问 沿途的风景-全栈开发笔记">
                                             <span class="friend-icon-wrap">
                                                                                                 <img class="friend-icon" src="https://qn.inspirecl.asia/2026/11/129161281.ico" alt="沿途的风景-全栈开发笔记" loading="lazy" decoding="async" width="48" height="48" onerror="this.classList.add('is-hidden');var w=this.parentElement;w.classList.add('no-image');w.style.background='linear-gradient(135deg, hsl(199, 60%, 55%), hsl(239, 65%, 45%))';var l=w.querySelector('.friend-icon-letter');if(l){l.style.display='flex';}">
@@ -296,10 +286,30 @@
                                                 <span class="friend-host">inspirecl.asia</span>                                            </h3>
                                             <p class="friend-description">庭树不知人尽去，春来还发旧时花</p>                                        </div>
                                     </div>
+                                    <div class="friend-latest-post is-today">
+                                                                                <span class="friend-latest-tag">最新</span>
+                                        <a class="latest-post-title" href="https://www.inspirecl.asia/archives/1216.html" target="_blank" rel="noopener nofollow" title="93级的QQ，陪我走过了二十年">93级的QQ，陪我走过了二十年</a>
+                                        <span class="latest-post-date">今天</span>
+                                                                            </div>
+                                </div>
+                                                                                                <div class="friend-card">
+                                    <div class="friend-card-header">
+                                        <a class="friend-icon-link" href="https://www.io.hk.cn" target="_blank" rel="noopener nofollow" title="访问 牢废物的博客">
+                                            <span class="friend-icon-wrap">
+                                                                                                <img class="friend-icon" src="https://weavatar.com/avatar/a41cf00f35de0918d7bba5e50e399acb?d=mp" alt="牢废物的博客" loading="lazy" decoding="async" width="48" height="48" onerror="this.classList.add('is-hidden');var w=this.parentElement;w.classList.add('no-image');w.style.background='linear-gradient(135deg, hsl(127, 60%, 55%), hsl(167, 65%, 45%))';var l=w.querySelector('.friend-icon-letter');if(l){l.style.display='flex';}">
+                                                                                                <span class="friend-icon-letter" style="display:none;">牢</span>
+                                            </span>
+                                        </a>
+                                        <div class="friend-info">
+                                            <h3 class="friend-name">
+                                                <a href="https://www.io.hk.cn" target="_blank" rel="noopener nofollow">牢废物的博客</a>
+                                                <span class="friend-host">io.hk.cn</span>                                            </h3>
+                                            <p class="friend-description">牢废物的博客</p>                                        </div>
+                                    </div>
                                     <div class="friend-latest-post is-week">
                                                                                 <span class="friend-latest-tag">最新</span>
-                                        <a class="latest-post-title" href="https://www.inspirecl.asia/archives/blog-ai-assistant-revamp.html" target="_blank" rel="noopener nofollow" title="博客AI助手改版了，大肥鱼来袭">博客AI助手改版了，大肥鱼来袭</a>
-                                        <span class="latest-post-date">4 天前</span>
+                                        <a class="latest-post-title" href="https://www.io.hk.cn/post/nanjingmassacre89yr" target="_blank" rel="noopener nofollow" title="铭记历史，缅怀遇难同胞 ——南京大屠杀死难者国家公祭日">铭记历史，缅怀遇难同胞 ——南京大屠杀死难者国家公祭日</a>
+                                        <span class="latest-post-date">昨天</span>
                                                                             </div>
                                 </div>
                                                                                                 <div class="friend-card">
@@ -318,8 +328,8 @@
                                     </div>
                                     <div class="friend-latest-post is-week">
                                                                                 <span class="friend-latest-tag">最新</span>
-                                        <a class="latest-post-title" href="https://yxgoa.cn/index.php/archives/7/" target="_blank" rel="noopener nofollow" title="慢慢折腾，慢慢把网站做好">慢慢折腾，慢慢把网站做好</a>
-                                        <span class="latest-post-date">4 天前</span>
+                                        <a class="latest-post-title" href="https://yxgoa.cn/index.php/archives/10/" target="_blank" rel="noopener nofollow" title="阅读点亮童年">阅读点亮童年</a>
+                                        <span class="latest-post-date">昨天</span>
                                                                             </div>
                                 </div>
                                                                                                 <div class="friend-card">
@@ -336,10 +346,50 @@
                                                 <span class="friend-host">linexic.top</span>                                            </h3>
                                             <p class="friend-description">具体问题，具体分析</p>                                        </div>
                                     </div>
-                                    <div class="friend-latest-post">
+                                    <div class="friend-latest-post is-week">
                                                                                 <span class="friend-latest-tag">最新</span>
-                                        <a class="latest-post-title" href="https://www.linexic.top/post/monthly-19-2026-nov/" target="_blank" rel="noopener nofollow" title="月记 19：2026 年 11 月小结">月记 19：2026 年 11 月小结</a>
-                                        <span class="latest-post-date">11月30日</span>
+                                        <a class="latest-post-title" href="https://www.linexic.top/post/ladybird-install/" target="_blank" rel="noopener nofollow" title="Ladybird 在 Debian 13 上不完全安装和测评指南">Ladybird 在 Debian 13 上不完全安装和测评指南</a>
+                                        <span class="latest-post-date">2 天前</span>
+                                                                            </div>
+                                </div>
+                                                                                                <div class="friend-card">
+                                    <div class="friend-card-header">
+                                        <a class="friend-icon-link" href="https://flashj.cn" target="_blank" rel="noopener nofollow" title="访问 闪界">
+                                            <span class="friend-icon-wrap">
+                                                                                                <img class="friend-icon" src="https://cdn.mousebomb.org/BombOnBoard258.gif" alt="闪界" loading="lazy" decoding="async" width="48" height="48" onerror="this.classList.add('is-hidden');var w=this.parentElement;w.classList.add('no-image');w.style.background='linear-gradient(135deg, hsl(281, 60%, 55%), hsl(321, 65%, 45%))';var l=w.querySelector('.friend-icon-letter');if(l){l.style.display='flex';}">
+                                                                                                <span class="friend-icon-letter" style="display:none;">闪</span>
+                                            </span>
+                                        </a>
+                                        <div class="friend-info">
+                                            <h3 class="friend-name">
+                                                <a href="https://flashj.cn" target="_blank" rel="noopener nofollow">闪界</a>
+                                                <span class="friend-host">flashj.cn</span>                                            </h3>
+                                            <p class="friend-description">鼠标炸弹的网络日志</p>                                        </div>
+                                    </div>
+                                    <div class="friend-latest-post is-week">
+                                                                                <span class="friend-latest-tag">最新</span>
+                                        <a class="latest-post-title" href="https://flashj.cn/ai-tcm-pulse-atlas.html" target="_blank" rel="noopener nofollow" title="用AI把27种脉象画成波形图">用AI把27种脉象画成波形图</a>
+                                        <span class="latest-post-date">3 天前</span>
+                                                                            </div>
+                                </div>
+                                                                                                <div class="friend-card">
+                                    <div class="friend-card-header">
+                                        <a class="friend-icon-link" href="https://goblincwl.site/" target="_blank" rel="noopener nofollow" title="访问 微光集">
+                                            <span class="friend-icon-wrap">
+                                                                                                <img class="friend-icon" src="https://goblincwl.site/static/Profile_compressed.png" alt="微光集" loading="lazy" decoding="async" width="48" height="48" onerror="this.classList.add('is-hidden');var w=this.parentElement;w.classList.add('no-image');w.style.background='linear-gradient(135deg, hsl(173, 60%, 55%), hsl(213, 65%, 45%))';var l=w.querySelector('.friend-icon-letter');if(l){l.style.display='flex';}">
+                                                                                                <span class="friend-icon-letter" style="display:none;">微</span>
+                                            </span>
+                                        </a>
+                                        <div class="friend-info">
+                                            <h3 class="friend-name">
+                                                <a href="https://goblincwl.site/" target="_blank" rel="noopener nofollow">微光集</a>
+                                                <span class="friend-host">goblincwl.site</span>                                            </h3>
+                                            <p class="friend-description">零散的梦，汇聚成未尽的星河。</p>                                        </div>
+                                    </div>
+                                    <div class="friend-latest-post is-week">
+                                                                                <span class="friend-latest-tag">最新</span>
+                                        <a class="latest-post-title" href="https://goblincwl.site/Repo/CloudArc/" target="_blank" rel="noopener nofollow" title="CloudArc">CloudArc</a>
+                                        <span class="latest-post-date">4 天前</span>
                                                                             </div>
                                 </div>
                                                                                                 <div class="friend-card">
@@ -404,26 +454,6 @@
                                 </div>
                                                                                                 <div class="friend-card">
                                     <div class="friend-card-header">
-                                        <a class="friend-icon-link" href="https://www.io.hk.cn" target="_blank" rel="noopener nofollow" title="访问 牢废物的博客">
-                                            <span class="friend-icon-wrap">
-                                                                                                <img class="friend-icon" src="https://weavatar.com/avatar/a41cf00f35de0918d7bba5e50e399acb?d=mp" alt="牢废物的博客" loading="lazy" decoding="async" width="48" height="48" onerror="this.classList.add('is-hidden');var w=this.parentElement;w.classList.add('no-image');w.style.background='linear-gradient(135deg, hsl(127, 60%, 55%), hsl(167, 65%, 45%))';var l=w.querySelector('.friend-icon-letter');if(l){l.style.display='flex';}">
-                                                                                                <span class="friend-icon-letter" style="display:none;">牢</span>
-                                            </span>
-                                        </a>
-                                        <div class="friend-info">
-                                            <h3 class="friend-name">
-                                                <a href="https://www.io.hk.cn" target="_blank" rel="noopener nofollow">牢废物的博客</a>
-                                                <span class="friend-host">io.hk.cn</span>                                            </h3>
-                                            <p class="friend-description">牢废物的博客</p>                                        </div>
-                                    </div>
-                                    <div class="friend-latest-post">
-                                                                                <span class="friend-latest-tag">最新</span>
-                                        <a class="latest-post-title" href="https://www.io.hk.cn/post/try-ulzix" target="_blank" rel="noopener nofollow" title="关于Ulzix的使用体验">关于Ulzix的使用体验</a>
-                                        <span class="latest-post-date">10月18日</span>
-                                                                            </div>
-                                </div>
-                                                                                                <div class="friend-card">
-                                    <div class="friend-card-header">
                                         <a class="friend-icon-link" href="http://rainzt.cn" target="_blank" rel="noopener nofollow" title="访问 朝朝听雨">
                                             <span class="friend-icon-wrap">
                                                                                                 <img class="friend-icon" src="https://rainzt.cn/zzty.gif" alt="朝朝听雨" loading="lazy" decoding="async" width="48" height="48" onerror="this.classList.add('is-hidden');var w=this.parentElement;w.classList.add('no-image');w.style.background='linear-gradient(135deg, hsl(254, 60%, 55%), hsl(294, 65%, 45%))';var l=w.querySelector('.friend-icon-letter');if(l){l.style.display='flex';}">
@@ -481,8 +511,8 @@
                                     </div>
                                     <div class="friend-latest-post is-week">
                                                                                 <span class="friend-latest-tag">最新</span>
-                                        <a class="latest-post-title" href="https://suyihang15.com/%E5%8D%9A%E5%AE%A2%E5%86%85%E7%BD%AE%E5%B0%8F%E6%B8%B8%E6%88%8F/" target="_blank" rel="noopener nofollow" title="博客内置小游戏">博客内置小游戏</a>
-                                        <span class="latest-post-date">4 天前</span>
+                                        <a class="latest-post-title" href="https://suyihang15.com/%E7%8E%A9STM32%E5%BC%80%E5%8F%91%E6%9D%BF/" target="_blank" rel="noopener nofollow" title="玩STM32开发板">玩STM32开发板</a>
+                                        <span class="latest-post-date">3 天前</span>
                                                                             </div>
                                 </div>
                                                             </div>
@@ -510,7 +540,7 @@
                                                         <div class="friend-apply-box">
                                 <h3>在线提交</h3>
                                 <form class="friend-apply-form" action="http://suyihang15.com/link-request/" method="post">
-                                    <input type="hidden" name="_csrf" value="32462acb3b82bf11b4d1071de2c82d654d94302977e50ef874c94eccb32365ee">                                    <input type="hidden" name="back" value="/友情链接/">
+                                    <input type="hidden" name="_csrf" value="e2f4c43399064bb4793e5add5d1499dd9f4dc32d001b9b9d5cc1cacaaea2791b">                                    <input type="hidden" name="back" value="/友情链接/">
                                     <div class="friend-apply-field"><input type="text" name="name" maxlength="40" placeholder="站点名称" required></div>
                                     <div class="friend-apply-field"><input type="url" name="url" maxlength="200" placeholder="https://你的站点" required></div>
                                     <div class="friend-apply-field"><input type="text" name="description" maxlength="100" placeholder="一句话介绍（选填）"></div>
@@ -573,7 +603,7 @@ RSS 地址：https://www.ikuyu.com/rss.xml<br />
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
         <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
-        <input type="hidden" name="_csrf" value="32462acb3b82bf11b4d1071de2c82d654d94302977e50ef874c94eccb32365ee">        <input type="hidden" name="post_id" value="1418">
+        <input type="hidden" name="_csrf" value="e2f4c43399064bb4793e5add5d1499dd9f4dc32d001b9b9d5cc1cacaaea2791b">        <input type="hidden" name="post_id" value="1418">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -878,11 +908,11 @@ RSS 地址：https://www.ikuyu.com/rss.xml<br />
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905101112">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">21</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126843618">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">54</span> 分
+                <span class="site-uptime-num" data-unit="s">03</span> 秒
             </span>
         </p>
         <p>
@@ -898,9 +928,9 @@ RSS 地址：https://www.ikuyu.com/rss.xml<br />
     </svg>
 </button>
 
-<link rel="stylesheet" href="../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -1183,6 +1213,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../assets/site.js?v=1795577113"></script>
+<script src="../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

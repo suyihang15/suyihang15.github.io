@@ -27,11 +27,41 @@
             <link rel="icon" href="../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive date">
+<body class="archive date memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -108,114 +138,114 @@
                             </header>
             <div id="post-list" class="post-list">
                                     <article id="post-1642" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-11-30T19:11:30+08:00">2026年11月30日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/开源项目/index.html">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../搭建私人聊天室matrix/index.html">搭建私人聊天室（matrix）</a></h2>
-    <div class="entry-excerpt"><p>注：本教程只是一个教程作为一个参考，我个人觉得是比较详细的，具体的自己调整吧，太费劲了。1. 装 Synapsemkdir -p ~/chat &amp;amp;&amp;amp; cd ~/chat #创建目录python3 -m v…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-11-30T19:11:30+08:00">2026年11月30日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/开源项目/index.html">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../搭建私人聊天室matrix/index.html">搭建私人聊天室（matrix）</a></h2>
+        <div class="entry-excerpt"><p>注：本教程只是一个教程作为一个参考，我个人觉得是比较详细的，具体的自己调整吧，太费劲了。1. 装 Synapsemkdir -p ~/chat &amp;amp;&amp;amp; cd ~/chat #创建目录python3 -m v…</p></div>
     </div>
 </article>
 <article id="post-1641" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-11-25T22:20:00+08:00">2026年11月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/日记/index.html">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../谈谈毕业/index.html">谈谈毕业</a></h2>
-    <div class="entry-excerpt"><p>注：主要是本人个人的最近遇到一些事情的感想因为最近比较忙，所以做不到像前面每天一更的强度了，但是博客我一定不会放弃写的，就突然想谈谈自己的一些想法和观点。焦虑           说实话看见身边的人一个个的都很卷啊，真的…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-11-25T22:20:00+08:00">2026年11月25日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/日记/index.html">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../谈谈毕业/index.html">谈谈毕业</a></h2>
+        <div class="entry-excerpt"><p>注：主要是本人个人的最近遇到一些事情的感想因为最近比较忙，所以做不到像前面每天一更的强度了，但是博客我一定不会放弃写的，就突然想谈谈自己的一些想法和观点。焦虑           说实话看见身边的人一个个的都很卷啊，真的…</p></div>
     </div>
 </article>
 <article id="post-1640" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-11-22T12:38:06+08:00">2026年11月22日</time>
-                    </span>
-            </div>
-    <h2 class="entry-title"><a href="../../转向开源手机/index.html">转向开源（手机）</a></h2>
-    <div class="entry-excerpt"><p>注：本人在前面把系统换为debain后，又把手机root了，便想到了把手机上的大部分软件换成了开源软件（包括系统软件），部分组件是通过ai辅助我删除的，不然自己一点点看得累死，而且可能救不回来，我试了基本上没有问题，机型…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-11-22T12:38:06+08:00">2026年11月22日</time>
+                            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../转向开源手机/index.html">转向开源（手机）</a></h2>
+        <div class="entry-excerpt"><p>注：本人在前面把系统换为debain后，又把手机root了，便想到了把手机上的大部分软件换成了开源软件（包括系统软件），部分组件是通过ai辅助我删除的，不然自己一点点看得累死，而且可能救不回来，我试了基本上没有问题，机型…</p></div>
     </div>
 </article>
 <article id="post-1639" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-11-20T22:01:25+08:00">2026年11月20日</time>
-                    </span>
-            </div>
-    <h2 class="entry-title"><a href="../../用ai刷rootroot的skills/index.html">用ai刷root（root的skills）</a></h2>
-    <div class="entry-excerpt"><p>注：这里面的工具是本人收集而来，只是做整理，还有解锁 Bootloader 会恢复出厂设置、清空全部数据，通常影响保修，并降低设备安全等级。动手前请完整阅读 DISCLAIMER.md 和教程里的「注意事项」，备份好自己…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-11-20T22:01:25+08:00">2026年11月20日</time>
+                            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../用ai刷rootroot的skills/index.html">用ai刷root（root的skills）</a></h2>
+        <div class="entry-excerpt"><p>注：这里面的工具是本人收集而来，只是做整理，还有解锁 Bootloader 会恢复出厂设置、清空全部数据，通常影响保修，并降低设备安全等级。动手前请完整阅读 DISCLAIMER.md 和教程里的「注意事项」，备份好自己…</p></div>
     </div>
 </article>
 <article id="post-1638" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-11-16T18:14:40+08:00">2026年11月16日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/index.html">数码硬件</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../手机root教程/index.html">手机root教程</a></h2>
-    <div class="entry-excerpt"><p>注：root有风险，请谨慎考虑1、开始本人的手机配置，我是通过先刷入其他版本系统，然后再解锁的，哎，现在不给解BL锁了真的很麻烦。2、准备工具下载链接 刷机工具3、教程小米手机 Root 保姆级教程适用机型：小米 / 红…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-11-16T18:14:40+08:00">2026年11月16日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/index.html">数码硬件</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../手机root教程/index.html">手机root教程</a></h2>
+        <div class="entry-excerpt"><p>注：root有风险，请谨慎考虑1、开始本人的手机配置，我是通过先刷入其他版本系统，然后再解锁的，哎，现在不给解BL锁了真的很麻烦。2、准备工具下载链接 刷机工具3、教程小米手机 Root 保姆级教程适用机型：小米 / 红…</p></div>
     </div>
 </article>
 <article id="post-1637" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-11-16T17:29:24+08:00">2026年11月16日</time>
-                    </span>
-            </div>
-    <h2 class="entry-title"><a href="../../病毒报告/index.html">病毒报告</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人的同学在电脑上下载软件时遇到的一个挖矿病毒，因为确实感觉很有乐子并决定分享出来，还有ai处理的报告，看的懂的大佬帮忙介绍一下吧，哈哈1、能看到的首先，我查看了任务管理器，发现他占用的比例是80几了这肯定是不对…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-11-16T17:29:24+08:00">2026年11月16日</time>
+                            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../病毒报告/index.html">病毒报告</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人的同学在电脑上下载软件时遇到的一个挖矿病毒，因为确实感觉很有乐子并决定分享出来，还有ai处理的报告，看的懂的大佬帮忙介绍一下吧，哈哈1、能看到的首先，我查看了任务管理器，发现他占用的比例是80几了这肯定是不对…</p></div>
     </div>
 </article>
 <article id="post-1636" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-11-15T23:01:05+08:00">2026年11月15日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../排版调整/index.html">排版调整</a></h2>
-    <div class="entry-excerpt"><p>注：说说最近博客更新了什么吧，因为和朋友交流了一下，然后看了不少别人的博客，所以我对于排版整体的处理了一下一、介绍因为有人说我的博客的ai感很重，特别是之前圆弧的毛玻璃方块展示，确实我前面几乎都是界面的设计ai生成的代码…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-11-15T23:01:05+08:00">2026年11月15日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/服务器知识/index.html">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../排版调整/index.html">排版调整</a></h2>
+        <div class="entry-excerpt"><p>注：说说最近博客更新了什么吧，因为和朋友交流了一下，然后看了不少别人的博客，所以我对于排版整体的处理了一下一、介绍因为有人说我的博客的ai感很重，特别是之前圆弧的毛玻璃方块展示，确实我前面几乎都是界面的设计ai生成的代码…</p></div>
     </div>
 </article>
 <article id="post-1635" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-11-12T23:17:28+08:00">2026年11月12日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/website/index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../重构博客/index.html">重构博客</a></h2>
-    <div class="entry-excerpt"><p>注：本人博客最开始是通过wordpress和my sql数据库搭建的网站，具体可以看看我的备份网站，就是用的wordpress,然后大部分是ai写的，想要摆脱其他的东西并让自己能随心所欲的更改，因为直接ai的太不靠谱了，…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-11-12T23:17:28+08:00">2026年11月12日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/website/index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../重构博客/index.html">重构博客</a></h2>
+        <div class="entry-excerpt"><p>注：本人博客最开始是通过wordpress和my sql数据库搭建的网站，具体可以看看我的备份网站，就是用的wordpress,然后大部分是ai写的，想要摆脱其他的东西并让自己能随心所欲的更改，因为直接ai的太不靠谱了，…</p></div>
     </div>
 </article>
 <article id="post-1608" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-11-05T21:57:20+08:00">2026年11月5日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/日记/index.html">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../小学历险记/index.html">小学历险记</a></h2>
-    <div class="entry-excerpt"><p>注：以上主要是我个人经历和一点小小的感受，并无任何倾向性和指向性，因为前面有些事情，所以今天写一篇记录一下，没有任何针对性，只是阐述本人的看法和感想，请不要对号入座，也并无拉踩引战。 开始 首先，去到了小学以后，还是有点…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-11-05T21:57:20+08:00">2026年11月5日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/日记/index.html">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../小学历险记/index.html">小学历险记</a></h2>
+        <div class="entry-excerpt"><p>注：以上主要是我个人经历和一点小小的感受，并无任何倾向性和指向性，因为前面有些事情，所以今天写一篇记录一下，没有任何针对性，只是阐述本人的看法和感想，请不要对号入座，也并无拉踩引战。 开始 首先，去到了小学以后，还是有点…</p></div>
     </div>
 </article>
                             </div>
@@ -422,11 +452,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905176566">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">19</span> 分
-                <span class="site-uptime-num" data-unit="s">36</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126902073">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">55</span> 分
+                <span class="site-uptime-num" data-unit="s">02</span> 秒
             </span>
         </p>
         <p>
@@ -442,9 +472,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -727,6 +757,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../assets/site.js?v=1795577113"></script>
+<script src="../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

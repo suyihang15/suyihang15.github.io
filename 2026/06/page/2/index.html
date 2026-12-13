@@ -27,11 +27,41 @@
             <link rel="icon" href="https://suyihang15.com/assets/site-icon.png">
     <link rel="apple-touch-icon" href="https://suyihang15.com/assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1796299871">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1797089364">
         <style id="syh-theme-inline-css">:root{--bg-image:url("https://suyihang15.com/wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive date">
+<body class="archive date memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -108,133 +138,133 @@
                             </header>
             <div id="post-list" class="post-list">
                                     <article id="post-1251" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-20T17:21:33+08:00">2026年6月20日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/windows%E4%BC%98%E5%8C%96%E5%B7%A5%E5%85%B7/">Windows优化工具</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人逛GitHub上发现的一个好玩的项目。 项目地址：ZyperWave/ZyperWinOptimize: ZyperWin++是一个轻便的Windows优化工具，适用于Win7-Win11最新版的优化，包括性…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-20T17:21:33+08:00">2026年6月20日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/windows%E4%BC%98%E5%8C%96%E5%B7%A5%E5%85%B7/">Windows优化工具</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人逛GitHub上发现的一个好玩的项目。 项目地址：ZyperWave/ZyperWinOptimize: ZyperWin++是一个轻便的Windows优化工具，适用于Win7-Win11最新版的优化，包括性…</p></div>
     </div>
 </article>
 <article id="post-1247" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-19T09:07:56+08:00">2026年6月19日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ops/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E7%83%AD%E7%82%B9%E5%88%86%E6%9E%90%E9%A1%B9%E7%9B%AE%EF%BC%88trendradar%EF%BC%89/">热点分析项目（TrendRadar）</a></h2>
-    <div class="entry-excerpt"><p>注：这是用于网上的热点进行搜集和ai分析的项目，本人用的是QQ邮箱推送的 项目地址：sansan0/TrendRadar: ⭐AI-driven public opinion &amp;amp; trend monitor wi…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-19T09:07:56+08:00">2026年6月19日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E7%83%AD%E7%82%B9%E5%88%86%E6%9E%90%E9%A1%B9%E7%9B%AE%EF%BC%88trendradar%EF%BC%89/">热点分析项目（TrendRadar）</a></h2>
+        <div class="entry-excerpt"><p>注：这是用于网上的热点进行搜集和ai分析的项目，本人用的是QQ邮箱推送的 项目地址：sansan0/TrendRadar: ⭐AI-driven public opinion &amp;amp; trend monitor wi…</p></div>
     </div>
 </article>
 <article id="post-1238" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-18T21:38:03+08:00">2026年6月18日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E6%89%8B%E6%9C%BA%E7%9F%A5%E8%AF%86/">手机知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E9%B8%BF%E8%92%99%E7%B3%BB%E7%BB%9F%E5%B0%9D%E9%B2%9C/">鸿蒙系统尝鲜</a></h2>
-    <div class="entry-excerpt"><p>注：这是教你在Windows上测试鸿蒙系统的教程。 准备工作 1、下载DevEco Studio 2、准备一个华为账号 使用 下载好以后，点击这里的设备管理器。 下载好这个二合一的。 效果展示 可以帮助想试试的人试试这个…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-18T21:38:03+08:00">2026年6月18日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E6%89%8B%E6%9C%BA%E7%9F%A5%E8%AF%86/">手机知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E9%B8%BF%E8%92%99%E7%B3%BB%E7%BB%9F%E5%B0%9D%E9%B2%9C/">鸿蒙系统尝鲜</a></h2>
+        <div class="entry-excerpt"><p>注：这是教你在Windows上测试鸿蒙系统的教程。 准备工作 1、下载DevEco Studio 2、准备一个华为账号 使用 下载好以后，点击这里的设备管理器。 下载好这个二合一的。 效果展示 可以帮助想试试的人试试这个…</p></div>
     </div>
 </article>
 <article id="post-1234" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-17T18:39:21+08:00">2026年6月17日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/">编程开发</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/github-store/">Github store</a></h2>
-    <div class="entry-excerpt"><p>注：这是一款方便我们逛Github的开源项目。 项目地址：kurikomi-labs/komi-store: 🩵 A free, open-source app store for developers&#039; release…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-17T18:39:21+08:00">2026年6月17日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/">编程开发</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/github-store/">Github store</a></h2>
+        <div class="entry-excerpt"><p>注：这是一款方便我们逛Github的开源项目。 项目地址：kurikomi-labs/komi-store: 🩵 A free, open-source app store for developers&#039; release…</p></div>
     </div>
 </article>
 <article id="post-1228" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-16T19:01:19+08:00">2026年6月16日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/hardware/">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%85%B3%E4%BA%8E%E7%A1%AC%E7%9B%98/">关于硬盘</a></h2>
-    <div class="entry-excerpt"><p>注：以下为本人主观的看法。 分类 机械硬盘和固态硬盘 机械硬盘（HDD） 优点：便宜，容量大，数据还是比较好恢复的，量大，寿命很长的，主要还是做数据的备份，像nas这些，这是本人的一块，用了很久了都没坏。 缺点：读取速度…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-16T19:01:19+08:00">2026年6月16日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/hardware/">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%85%B3%E4%BA%8E%E7%A1%AC%E7%9B%98/">关于硬盘</a></h2>
+        <div class="entry-excerpt"><p>注：以下为本人主观的看法。 分类 机械硬盘和固态硬盘 机械硬盘（HDD） 优点：便宜，容量大，数据还是比较好恢复的，量大，寿命很长的，主要还是做数据的备份，像nas这些，这是本人的一块，用了很久了都没坏。 缺点：读取速度…</p></div>
     </div>
 </article>
 <article id="post-1224" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-14T21:44:22+08:00">2026年6月14日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ai/">AI</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/ai%E5%8A%A9%E6%89%8B%E6%8F%92%E4%BB%B6/">ai助手插件</a></h2>
-    <div class="entry-excerpt"><p>项目地址:suyihang15/ai-chat: 一个在edge浏览器上的与ai对话的插件，请自行配置API 下载地址：https://github.com/suyihang15/ai-chat/releases/dow…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-14T21:44:22+08:00">2026年6月14日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/ai/">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/ai%E5%8A%A9%E6%89%8B%E6%8F%92%E4%BB%B6/">ai助手插件</a></h2>
+        <div class="entry-excerpt"><p>项目地址:suyihang15/ai-chat: 一个在edge浏览器上的与ai对话的插件，请自行配置API 下载地址：https://github.com/suyihang15/ai-chat/releases/dow…</p></div>
     </div>
 </article>
 <article id="post-1216" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-14T07:10:38+08:00">2026年6月14日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ops/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/nas%E6%B8%B8%E6%88%8F%E7%AE%A1%E7%90%86%EF%BC%88gameyfin%EF%BC%89/">nas游戏管理（Gameyfin）</a></h2>
-    <div class="entry-excerpt"><p>注：本项目是一个用于管理你在nas上存的一些游戏安装包的。 项目地址：gameyfin/gameyfin: Manage your video games. 1、docker部署 查找你nas的密匙 openssl ra…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-14T07:10:38+08:00">2026年6月14日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/nas%E6%B8%B8%E6%88%8F%E7%AE%A1%E7%90%86%EF%BC%88gameyfin%EF%BC%89/">nas游戏管理（Gameyfin）</a></h2>
+        <div class="entry-excerpt"><p>注：本项目是一个用于管理你在nas上存的一些游戏安装包的。 项目地址：gameyfin/gameyfin: Manage your video games. 1、docker部署 查找你nas的密匙 openssl ra…</p></div>
     </div>
 </article>
 <article id="post-1210" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-13T16:56:07+08:00">2026年6月13日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ai/">AI</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/dify%E7%9A%84%E9%83%A8%E7%BD%B2/">Dify的部署</a></h2>
-    <div class="entry-excerpt"><p>注:这是一个可以自己搭建自动化流程的项目。 项目地址：langgenius/dify: Production-ready platform for agentic workflow development. 环境准备 d…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-13T16:56:07+08:00">2026年6月13日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/ai/">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/dify%E7%9A%84%E9%83%A8%E7%BD%B2/">Dify的部署</a></h2>
+        <div class="entry-excerpt"><p>注:这是一个可以自己搭建自动化流程的项目。 项目地址：langgenius/dify: Production-ready platform for agentic workflow development. 环境准备 d…</p></div>
     </div>
 </article>
 <article id="post-1201" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-12T17:52:33+08:00">2026年6月12日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ops/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E9%9D%92%E9%BE%99%E9%9D%A2%E6%9D%BF%EF%BC%88%E8%87%AA%E5%8A%A8%E5%8C%96%E7%AD%BE%E5%88%B0%EF%BC%89/">青龙面板（自动化签到）</a></h2>
-    <div class="entry-excerpt"><p>注：这是一个可以自动完成一些任务挂载的项目 项目地址：Qinglong 1、docker部署 mkdir -p ql/data &amp;amp;&amp;amp; docker run -dit -v $(pwd)/ql/data:/…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-12T17:52:33+08:00">2026年6月12日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E9%9D%92%E9%BE%99%E9%9D%A2%E6%9D%BF%EF%BC%88%E8%87%AA%E5%8A%A8%E5%8C%96%E7%AD%BE%E5%88%B0%EF%BC%89/">青龙面板（自动化签到）</a></h2>
+        <div class="entry-excerpt"><p>注：这是一个可以自动完成一些任务挂载的项目 项目地址：Qinglong 1、docker部署 mkdir -p ql/data &amp;amp;&amp;amp; docker run -dit -v $(pwd)/ql/data:/…</p></div>
     </div>
 </article>
 <article id="post-1197" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-11T16:32:22+08:00">2026年6月11日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ops/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E9%95%9C%E5%83%8F%E7%AB%99/">镜像站</a></h2>
-    <div class="entry-excerpt"><p>镜像站是原版网站的“复制替身”。 就像照镜子一样：镜子里的你和真实的你一模一样、实时对应 主站（源站）：原版网站（通常在国外、网速慢、访问不稳定） 镜像站：把主站所有内容完整复制一份，部署在新服务器、新网址 用户打开镜像…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-11T16:32:22+08:00">2026年6月11日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E9%95%9C%E5%83%8F%E7%AB%99/">镜像站</a></h2>
+        <div class="entry-excerpt"><p>镜像站是原版网站的“复制替身”。 就像照镜子一样：镜子里的你和真实的你一模一样、实时对应 主站（源站）：原版网站（通常在国外、网速慢、访问不稳定） 镜像站：把主站所有内容完整复制一份，部署在新服务器、新网址 用户打开镜像…</p></div>
     </div>
 </article>
                             </div>
@@ -441,11 +471,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905086708">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">06</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126829005">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">53</span> 分
+                <span class="site-uptime-num" data-unit="s">49</span> 秒
             </span>
         </p>
         <p>
@@ -461,9 +491,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1796653173">
-<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1797089364">
+<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1797089364"></script>
+<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -746,6 +776,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="https://suyihang15.com/assets/site.js?v=1795577113"></script>
+<script src="https://suyihang15.com/assets/site.js?v=1797089364"></script>
 </body>
 </html>

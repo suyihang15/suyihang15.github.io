@@ -27,11 +27,41 @@
             <link rel="icon" href="https://suyihang15.com/assets/site-icon.png">
     <link rel="apple-touch-icon" href="https://suyihang15.com/assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1796299871">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="https://suyihang15.com/assets/site-redesign.css?v=1797089364">
         <style id="syh-theme-inline-css">:root{--bg-image:url("https://suyihang15.com/wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive date">
+<body class="archive date memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -107,134 +137,134 @@
                 <h1 class="archive-title">日期：2026 年 3 月</h1>
                             </header>
             <div id="post-list" class="post-list">
-                                    <article id="post-117" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:51:05+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E7%94%B5%E8%84%91adb%E8%BF%9E%E6%8E%A5%E6%A8%A1%E6%8B%9F%E5%99%A8/">电脑adb连接模拟器</a></h2>
-    <div class="entry-excerpt"><p>在一般要测试一些脚本时可以用这种方式在电脑上跑命令 1、前提条件 adb下载 windwos端下载 https://dl.google.com/android/repository/platform-tools-late…</p></div>
+                                    <article id="post-12" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:47:58+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/website/">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/hexo%E5%8A%A0github%E6%90%AD%E5%BB%BA%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99/">hexo加github搭建博客网站</a></h2>
+        <div class="entry-excerpt"><p>环境准备 下载node.js(https://nodejs.org/en/) 下载git(https://git-scm.com/downloads) 验证下载（cmd中运行） node -v npm -v（这个是nod…</p></div>
     </div>
 </article>
-<article id="post-110" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:50:20+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/%E6%B8%B8%E6%88%8F/">游戏</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/mc%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%90%AD%E5%BB%BA/">mc服务器搭建</a></h2>
-    <div class="entry-excerpt"><p>1、前期准备 部署服务器的电脑（可以是本地的或云服务器） 一个公网IP或用内网穿透也可以 安装好java 11 apt update（更新库） apt install -y openjdk-17-jdk（安装java11…</p></div>
+<article id="post-120" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:46:41+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E6%89%8B%E6%9C%BA%E7%9F%A5%E8%AF%86/">手机知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E8%8B%B9%E6%9E%9C%E6%89%8B%E6%9C%BA%E5%AE%89%E8%A3%85ipa%E6%96%87%E4%BB%B6%EF%BC%88%E5%85%8D%E8%B6%8A%E7%8B%B1%EF%BC%89/">苹果手机安装ipa文件（免越狱）</a></h2>
+        <div class="entry-excerpt"><p>1、前期准备 要安装的苹果手机 要导入的ipa文件 一台电脑，安装好爱思助手 一根数据线 2、软件签名 网上一版都可以找到的或者可以找到证书的只是很容易失效，可以去网上买的一般几块钱。 如果不想买就用苹果账号签也可以就是…</p></div>
     </div>
 </article>
 <article id="post-108" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:32:51+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ops/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E9%83%A8%E7%BD%B2%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84%E7%BD%91%E7%9B%98%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E%EF%BC%88pansou%EF%BC%89/">部署一个自己的网盘搜索引擎（pansou）</a></h2>
-    <div class="entry-excerpt"><p>项目地址 https://github.com/fish2018/pansou 用docker可以直接一键部署（开箱即用） docker run -d --name pansou -p 80:80 ghcr.io/fis…</p></div>
-    </div>
-</article>
-<article id="post-103" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:29:38+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ai/">AI</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E6%9C%AC%E5%9C%B0ai%E9%83%A8%E7%BD%B2%E6%95%99%E7%A8%8B%EF%BC%88%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8Bollama%EF%BC%89/">本地ai部署教程（语言模型ollama）</a></h2>
-    <div class="entry-excerpt"><p>去ollama官网在电脑上安装ollama 安装好后打开cmd运行 ollama run 对应的模型名称会自动下载如有卡住就ctrl加c停止，在输入一次这个命令就行。 安装好后就可以直接开始对话了 一些ollama常用命…</p></div>
-    </div>
-</article>
-<article id="post-631" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-23T00:54:54+08:00">2026年3月23日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ai/">AI</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/iflow%E9%83%A8%E7%BD%B2%E6%95%99%E7%A8%8B/">iFLOW部署教程</a></h2>
-    <div class="entry-excerpt"><p>1、安装条件 Node.js 22+（用于直接用命令安装） 4GB+ 内存（电脑运行配置最低） 互联网连接(其本身必须联网) 2、安装iFLOW 重启终端：CMD(Windows + r 输入cmd) 或 PowerSh…</p></div>
-    </div>
-</article>
-<article id="post-70" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-22T12:25:56+08:00">2026年3月22日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ops/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/openlist%E7%BC%96%E8%AF%91%E6%8C%87%E5%8D%97/">OpenList编译指南</a></h2>
-    <div class="entry-excerpt"><p>1、所需环境 Node.js：运行环境 pnpm：包管理器 Git：用于克隆仓库 2、构建前端 新建文件夹打开cmd git clone https://github.com/OpenListTeam/OpenList-…</p></div>
-    </div>
-</article>
-<article id="post-41" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:49:03+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E5%A6%82%E4%BD%95%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/">如何重装系统</a></h2>
-    <div class="entry-excerpt"><p>1、电脑直接恢复 在电脑上打开设置，搜索恢复，点击重置此电脑就行。 2、用微软提供的重装件 下载 Windows 11 下载这个以后启动，可以无U盘安装，直接选择本地或者安装到U盘（U盘建议8G以上）里，记得U盘里的数据…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:32:51+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E9%83%A8%E7%BD%B2%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84%E7%BD%91%E7%9B%98%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E%EF%BC%88pansou%EF%BC%89/">部署一个自己的网盘搜索引擎（pansou）</a></h2>
+        <div class="entry-excerpt"><p>项目地址 https://github.com/fish2018/pansou 用docker可以直接一键部署（开箱即用） docker run -d --name pansou -p 80:80 ghcr.io/fis…</p></div>
     </div>
 </article>
 <article id="post-39" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:31:06+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ops/security/">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/frpc%E7%9A%84%E4%BD%BF%E7%94%A8%EF%BC%88%E7%94%A8%E4%BA%8E%E7%A9%BF%E9%80%8F%E5%AE%B6%E9%87%8C%E7%9A%84%E8%AE%BE%E5%A4%87%EF%BC%89/">frpc的使用（用于穿透家里的设备）</a></h2>
-    <div class="entry-excerpt"><p>1、前提条件 有一台有公网IP的云服务器。（建议国外的服务器，国内则必须备案） 本地的服务已经准备好并知道其端口 一个域名国内域名要备案，国外的服务器则不管 2、服务器端操作 远程ssh连接输入账号和密码（我直接用的是X…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:31:06+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/security/">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/frpc%E7%9A%84%E4%BD%BF%E7%94%A8%EF%BC%88%E7%94%A8%E4%BA%8E%E7%A9%BF%E9%80%8F%E5%AE%B6%E9%87%8C%E7%9A%84%E8%AE%BE%E5%A4%87%EF%BC%89/">frpc的使用（用于穿透家里的设备）</a></h2>
+        <div class="entry-excerpt"><p>1、前提条件 有一台有公网IP的云服务器。（建议国外的服务器，国内则必须备案） 本地的服务已经准备好并知道其端口 一个域名国内域名要备案，国外的服务器则不管 2、服务器端操作 远程ssh连接输入账号和密码（我直接用的是X…</p></div>
     </div>
 </article>
-<article id="post-36" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-21T11:47:14+08:00">2026年3月21日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/dev/website/">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/%E7%BD%91%E9%A1%B5%E5%A6%82%E4%BD%95%E6%89%93%E5%8C%85%E6%88%90%E6%89%93%E5%8C%85exe%EF%BC%88%E5%BE%88%E5%9F%BA%E7%A1%80%E7%9A%84%EF%BC%89/">网页如何打包成打包exe（很基础的）</a></h2>
-    <div class="entry-excerpt"><p>1、环境准备 安装Node.js和npm 2、验证是否安装好 在cmd中输入node -v和npm -v 看能不能输出版本号可以就装好了 3、下载要的包 npm install -g nativefier 4、验证包的安…</p></div>
+<article id="post-103" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T19:29:38+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/ai/">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E6%9C%AC%E5%9C%B0ai%E9%83%A8%E7%BD%B2%E6%95%99%E7%A8%8B%EF%BC%88%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8Bollama%EF%BC%89/">本地ai部署教程（语言模型ollama）</a></h2>
+        <div class="entry-excerpt"><p>去ollama官网在电脑上安装ollama 安装好后打开cmd运行 ollama run 对应的模型名称会自动下载如有卡住就ctrl加c停止，在输入一次这个命令就行。 安装好后就可以直接开始对话了 一些ollama常用命…</p></div>
     </div>
 </article>
-<article id="post-27" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-19T22:39:35+08:00">2026年3月19日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="https://suyihang15.com/category/ops/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9F%A5%E8%AF%86/">服务器知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="https://suyihang15.com/linux%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C%E6%8C%87%E4%BB%A4/">Linux基本操作指令</a></h2>
-    <div class="entry-excerpt"><p>Linux是一种强大的操作系统，提供了许多常用的命令行工具，可以帮助我们管理文件、目录、进程、网络和系统配置等。以下是一些常用的Linux命令及其用法： 文件和目录操作 ls： 列出当前目录中的文件和子目录 pwd： 显…</p></div>
+<article id="post-221" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-31T20:38:31+08:00">2026年3月31日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E7%94%B5%E8%84%91%E5%B8%B8%E7%94%A8%E8%BD%AF%E4%BB%B6/">电脑常用软件</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人确实觉得好用的软件推荐 1、卸载软件geek 2、解压缩软件7 zip 3、看视频软件potployer 4、杀毒软件火绒 5、办公软件wps 6、下载器IDM 7、电脑检测工具图吧工具箱 8、编程的IDEv…</p></div>
+    </div>
+</article>
+<article id="post-219" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-31T19:47:47+08:00">2026年3月31日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/%E6%B8%B8%E6%88%8F/">游戏</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E7%BD%AA%E6%81%B6%E9%83%BD%E5%B8%82%E4%BD%9C%E5%BC%8A%E7%A0%81%EF%BC%88%E4%BB%85%E4%BE%9B%E5%8F%82%E8%80%83%EF%BC%89/">罪恶都市作弊码（仅供参考）</a></h2>
+        <div class="entry-excerpt"><p>一、武器与生存类 THUGSTOOLS：初级武器套装（棒球棍、手枪、砍刀、燃烧瓶等） PROFESSIONALTOOLS：中级武器套装（左轮手枪、霰弹枪、冲锋枪、狙击枪等） NUTTERTOOLS：重型武器套装（电锯、加…</p></div>
+    </div>
+</article>
+<article id="post-192" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-31T18:16:21+08:00">2026年3月31日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/digital/%E7%94%B5%E8%84%91%E7%9F%A5%E8%AF%86/">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/%E5%B8%B8%E8%A7%81%E6%96%87%E4%BB%B6%E7%B1%BB%E5%9E%8B%E5%8F%8A%E4%BD%9C%E7%94%A8/">常见文件类型及作用</a></h2>
+        <div class="entry-excerpt"><p>一、文档类（最常用） .txt：纯文本，无格式 .doc / .docx：Word 文档 .xls / .xlsx：Excel 表格 .ppt / .pptx：PPT 演示 .pdf：通用文档，格式固定 .rtf：富文本…</p></div>
+    </div>
+</article>
+<article id="post-631" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-23T00:54:54+08:00">2026年3月23日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/dev/ai/">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/iflow%E9%83%A8%E7%BD%B2%E6%95%99%E7%A8%8B/">iFLOW部署教程</a></h2>
+        <div class="entry-excerpt"><p>1、安装条件 Node.js 22+（用于直接用命令安装） 4GB+ 内存（电脑运行配置最低） 互联网连接(其本身必须联网) 2、安装iFLOW 重启终端：CMD(Windows + r 输入cmd) 或 PowerSh…</p></div>
+    </div>
+</article>
+<article id="post-70" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-22T12:25:56+08:00">2026年3月22日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="https://suyihang15.com/category/ops/%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE/">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="https://suyihang15.com/openlist%E7%BC%96%E8%AF%91%E6%8C%87%E5%8D%97/">OpenList编译指南</a></h2>
+        <div class="entry-excerpt"><p>1、所需环境 Node.js：运行环境 pnpm：包管理器 Git：用于克隆仓库 2、构建前端 新建文件夹打开cmd git clone https://github.com/OpenListTeam/OpenList-…</p></div>
     </div>
 </article>
                             </div>
@@ -441,11 +471,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905093547">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">13</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126835902">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">53</span> 分
+                <span class="site-uptime-num" data-unit="s">55</span> 秒
             </span>
         </p>
         <p>
@@ -461,9 +491,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1796653173">
-<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="https://suyihang15.com/assets/whale/dsh-whale-moe.css?v=1797089364">
+<script src="https://suyihang15.com/assets/whale/whale-moe-core.js?v=1797089364"></script>
+<script src="https://suyihang15.com/assets/whale/dsh-whale-moe.js?v=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -746,6 +776,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="https://suyihang15.com/assets/site.js?v=1795577113"></script>
+<script src="https://suyihang15.com/assets/site.js?v=1797089364"></script>
 </body>
 </html>

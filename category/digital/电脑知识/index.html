@@ -27,11 +27,41 @@
             <link rel="icon" href="../../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive category term-11">
+<body class="archive category term-11 memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -108,133 +138,133 @@
                             </header>
             <div id="post-list" class="post-list">
                                     <article id="post-1501" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-10-15T22:37:14+08:00">2026年10月15日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../双系统（windows和linux）/index.html">双系统（windows和Linux）</a></h2>
-    <div class="entry-excerpt"><p>注：这是针对于想要学习Linux但是只有一台主力机的用户 1、准备工作 一个大于8G的u盘 rufus（写盘工具） Linux镜像（我这里还是推荐Ubuntu） 然后建议单独为Linux创建一个分区，方便后续删除干净 1…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-10-15T22:37:14+08:00">2026年10月15日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../双系统（windows和linux）/index.html">双系统（windows和Linux）</a></h2>
+        <div class="entry-excerpt"><p>注：这是针对于想要学习Linux但是只有一台主力机的用户 1、准备工作 一个大于8G的u盘 rufus（写盘工具） Linux镜像（我这里还是推荐Ubuntu） 然后建议单独为Linux创建一个分区，方便后续删除干净 1…</p></div>
     </div>
 </article>
 <article id="post-1485" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-10-11T09:12:53+08:00">2026年10月11日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../windows电脑运行apk/index.html">windows电脑运行apk</a></h2>
-    <div class="entry-excerpt"><p>注：在winows电脑上运行apk已经有了很多很成熟的方案了，但是，这里我要介绍的是微软所开发的功能WAS 我认为这样更加自由，并不依赖于其他模拟器，而是两个开源软件，虽然我认为自由度更高，但是其上手和使用体验并不算特别…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-10-11T09:12:53+08:00">2026年10月11日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../windows电脑运行apk/index.html">windows电脑运行apk</a></h2>
+        <div class="entry-excerpt"><p>注：在winows电脑上运行apk已经有了很多很成熟的方案了，但是，这里我要介绍的是微软所开发的功能WAS 我认为这样更加自由，并不依赖于其他模拟器，而是两个开源软件，虽然我认为自由度更高，但是其上手和使用体验并不算特别…</p></div>
     </div>
 </article>
 <article id="post-1423" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-08-27T18:03:45+08:00">2026年8月27日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../md5工具/index.html">MD5工具</a></h2>
-    <div class="entry-excerpt"><p>项目地址：https://github.com/suyihang15/md5_tool 下载链接：https://github.com/suyihang15/md5_tool/releases/download/1.0.…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-08-27T18:03:45+08:00">2026年8月27日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../md5工具/index.html">MD5工具</a></h2>
+        <div class="entry-excerpt"><p>项目地址：https://github.com/suyihang15/md5_tool 下载链接：https://github.com/suyihang15/md5_tool/releases/download/1.0.…</p></div>
     </div>
 </article>
 <article id="post-1386" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-26T11:41:39+08:00">2026年7月26日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../网络测速工具/index.html">网络测速工具</a></h2>
-    <div class="entry-excerpt"><p>项目地址：suyihang15/network_speed_test: 基于puython的网络测速软件 下载链接 https://github.com/suyihang15/network_speed_test/rel…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-26T11:41:39+08:00">2026年7月26日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../网络测速工具/index.html">网络测速工具</a></h2>
+        <div class="entry-excerpt"><p>项目地址：suyihang15/network_speed_test: 基于puython的网络测速软件 下载链接 https://github.com/suyihang15/network_speed_test/rel…</p></div>
     </div>
 </article>
 <article id="post-1384" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-24T10:17:52+08:00">2026年7月24日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../关于下载器/index.html">关于下载器</a></h2>
-    <div class="entry-excerpt"><p>注：你有多久没有用下载器了，在网速发展的今天我们是否会与下载器说再见，是本人主观的一点看法 1、什么是下载 按照我的理解，下载的本质就是复制粘贴，网站的运营商提供你需要的文件，你通过公网IP连接上服务器，将文件复制一份到…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-24T10:17:52+08:00">2026年7月24日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../关于下载器/index.html">关于下载器</a></h2>
+        <div class="entry-excerpt"><p>注：你有多久没有用下载器了，在网速发展的今天我们是否会与下载器说再见，是本人主观的一点看法 1、什么是下载 按照我的理解，下载的本质就是复制粘贴，网站的运营商提供你需要的文件，你通过公网IP连接上服务器，将文件复制一份到…</p></div>
     </div>
 </article>
 <article id="post-1318" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-03T21:23:36+08:00">2026年7月3日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../下载网站视频/index.html">下载网站视频</a></h2>
-    <div class="entry-excerpt"><p>注：如果你经常在各大视频网站下载视频，可以试试这个 项目地址:lxw15337674/galaxy-downloader: Bilibili、抖音、小红书等平台下载视频和音频。 1、环境准备 node.js pnpm g…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-03T21:23:36+08:00">2026年7月3日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../下载网站视频/index.html">下载网站视频</a></h2>
+        <div class="entry-excerpt"><p>注：如果你经常在各大视频网站下载视频，可以试试这个 项目地址:lxw15337674/galaxy-downloader: Bilibili、抖音、小红书等平台下载视频和音频。 1、环境准备 node.js pnpm g…</p></div>
     </div>
 </article>
 <article id="post-1304" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-07-02T22:17:25+08:00">2026年7月2日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../关闭windows自动更新/index.html">关闭windows自动更新</a></h2>
-    <div class="entry-excerpt"><p>注：如果你也很讨厌window自带的系统更新，那么你可以看看怎么永久关闭 我们知道windows电脑是可以关闭一段时间的自动更新的 但是能关闭的时间很端，我们要延长这个时间就需要修改注册表了 修改注册表 直接在这里搜索就…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-07-02T22:17:25+08:00">2026年7月2日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../关闭windows自动更新/index.html">关闭windows自动更新</a></h2>
+        <div class="entry-excerpt"><p>注：如果你也很讨厌window自带的系统更新，那么你可以看看怎么永久关闭 我们知道windows电脑是可以关闭一段时间的自动更新的 但是能关闭的时间很端，我们要延长这个时间就需要修改注册表了 修改注册表 直接在这里搜索就…</p></div>
     </div>
 </article>
 <article id="post-1268" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-26T21:50:50+08:00">2026年6月26日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../风灵月影管理器/index.html">风灵月影管理器</a></h2>
-    <div class="entry-excerpt"><p>注：本项目针对于经常玩单机游戏但是喜欢用修改器的管理器 项目地址：dyang886/Game-Cheats-Manager: Easily download and manage single-player game c…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-26T21:50:50+08:00">2026年6月26日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../风灵月影管理器/index.html">风灵月影管理器</a></h2>
+        <div class="entry-excerpt"><p>注：本项目针对于经常玩单机游戏但是喜欢用修改器的管理器 项目地址：dyang886/Game-Cheats-Manager: Easily download and manage single-player game c…</p></div>
     </div>
 </article>
 <article id="post-1265" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-25T17:37:25+08:00">2026年6月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../pt科普/index.html">PT科普</a></h2>
-    <div class="entry-excerpt"><p>注：一下仅代表个人的一些感受，没有任何宣扬传播盗版，无版权的意向，也无任何鼓动倾向，仅做技术分享。 什么是PT 我前面介绍了BT种子，但是我们知道现在，资源查找方式越来越多了，但是，要有人做种，但是，有的人下载完了，就把…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-25T17:37:25+08:00">2026年6月25日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../pt科普/index.html">PT科普</a></h2>
+        <div class="entry-excerpt"><p>注：一下仅代表个人的一些感受，没有任何宣扬传播盗版，无版权的意向，也无任何鼓动倾向，仅做技术分享。 什么是PT 我前面介绍了BT种子，但是我们知道现在，资源查找方式越来越多了，但是，要有人做种，但是，有的人下载完了，就把…</p></div>
     </div>
 </article>
 <article id="post-1262" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-24T16:52:57+08:00">2026年6月24日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../h5小游戏管理器/index.html">H5小游戏管理器</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人弄的一个小游戏管理系统 项目地址：suyihang15/h5-game-manager: 基于python的h5小游戏管理系统 下载地址：https://github.com/suyihang15/h5-ga…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-24T16:52:57+08:00">2026年6月24日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../h5小游戏管理器/index.html">H5小游戏管理器</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人弄的一个小游戏管理系统 项目地址：suyihang15/h5-game-manager: 基于python的h5小游戏管理系统 下载地址：https://github.com/suyihang15/h5-ga…</p></div>
     </div>
 </article>
                             </div>
@@ -441,11 +471,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905099027">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">19</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126841444">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">54</span> 分
+                <span class="site-uptime-num" data-unit="s">01</span> 秒
             </span>
         </p>
         <p>
@@ -461,9 +491,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -746,6 +776,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../../assets/site.js?v=1795577113"></script>
+<script src="../../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

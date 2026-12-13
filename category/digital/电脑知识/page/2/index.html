@@ -27,11 +27,41 @@
             <link rel="icon" href="../../../../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../../../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../../../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../../../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../../../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../../../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../../../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive category term-11">
+<body class="archive category term-11 memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -108,133 +138,133 @@
                             </header>
             <div id="post-list" class="post-list">
                                     <article id="post-1254" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-21T09:40:02+08:00">2026年6月21日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../软件工具箱（exe-tools）/index.html">软件工具箱（exe.tools）</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人基于python做的一个软件工具箱，如果你也想做一个自己的软件工具箱发送给其他人，可以试试看我这个壳子。 项目地址：suyihang15/exe-tools: 基于python的exe工具箱 下载地址：htt…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-21T09:40:02+08:00">2026年6月21日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../软件工具箱（exe-tools）/index.html">软件工具箱（exe.tools）</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人基于python做的一个软件工具箱，如果你也想做一个自己的软件工具箱发送给其他人，可以试试看我这个壳子。 项目地址：suyihang15/exe-tools: 基于python的exe工具箱 下载地址：htt…</p></div>
     </div>
 </article>
 <article id="post-1251" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-20T17:21:33+08:00">2026年6月20日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../windows优化工具/index.html">Windows优化工具</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人逛GitHub上发现的一个好玩的项目。 项目地址：ZyperWave/ZyperWinOptimize: ZyperWin++是一个轻便的Windows优化工具，适用于Win7-Win11最新版的优化，包括性…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-20T17:21:33+08:00">2026年6月20日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../windows优化工具/index.html">Windows优化工具</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人逛GitHub上发现的一个好玩的项目。 项目地址：ZyperWave/ZyperWinOptimize: ZyperWin++是一个轻便的Windows优化工具，适用于Win7-Win11最新版的优化，包括性…</p></div>
     </div>
 </article>
 <article id="post-1151" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-06-01T09:23:12+08:00">2026年6月1日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../在线操作系统/index.html">在线操作系统</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人发现的一些好玩的网页，可以直接当作一个网页版的操作系统。 一、Windows仿真系列 Windows 11 | https://win11.blueedge.me/Windows 10 | https://s…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-06-01T09:23:12+08:00">2026年6月1日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../在线操作系统/index.html">在线操作系统</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人发现的一些好玩的网页，可以直接当作一个网页版的操作系统。 一、Windows仿真系列 Windows 11 | https://win11.blueedge.me/Windows 10 | https://s…</p></div>
     </div>
 </article>
 <article id="post-1145" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-31T22:05:49+08:00">2026年5月31日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../局域网传输文件工具（localsend）/index.html">局域网传输文件工具（localsend）</a></h2>
-    <div class="entry-excerpt"><p>注：本产品主要针对于那些在同一局域网下，对文件传输有需求的人，支持多端传输 项目地址：localsend/localsend：AirDrop 的开源跨平台替代方案 软件下载 打开项目地址，打开releases 下载对应你…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-31T22:05:49+08:00">2026年5月31日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../局域网传输文件工具（localsend）/index.html">局域网传输文件工具（localsend）</a></h2>
+        <div class="entry-excerpt"><p>注：本产品主要针对于那些在同一局域网下，对文件传输有需求的人，支持多端传输 项目地址：localsend/localsend：AirDrop 的开源跨平台替代方案 软件下载 打开项目地址，打开releases 下载对应你…</p></div>
     </div>
 </article>
 <article id="post-1107" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-25T16:57:08+08:00">2026年5月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../利用pe修改windows电脑开机密码/index.html">利用pe修改windows电脑开机密码</a></h2>
-    <div class="entry-excerpt"><p>注：本教程主要针对忘记电脑开机密码的教程，对于用于做任何违法的事件造成的后果本人概不负责。 1、前期准备 U盘 pe软件 一台电脑 2、操作方法 在U盘里写入pe系统，在忘记密码的电脑里进入pe系统 打开Dism++选择…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-25T16:57:08+08:00">2026年5月25日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../利用pe修改windows电脑开机密码/index.html">利用pe修改windows电脑开机密码</a></h2>
+        <div class="entry-excerpt"><p>注：本教程主要针对忘记电脑开机密码的教程，对于用于做任何违法的事件造成的后果本人概不负责。 1、前期准备 U盘 pe软件 一台电脑 2、操作方法 在U盘里写入pe系统，在忘记密码的电脑里进入pe系统 打开Dism++选择…</p></div>
     </div>
 </article>
 <article id="post-1083" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-21T14:01:59+08:00">2026年5月21日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../关于操作系统的选用/index.html">关于操作系统的选用</a></h2>
-    <div class="entry-excerpt"><p>注：以下仅代表我个人的看法，以及推荐的操作系统。 首先，选择windows，mac，Linux windows 个人是觉得如果只是普通用户那么，基本上电脑上就选他就行了，因为，基本上市场上的电脑都是选用的Windows，…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-21T14:01:59+08:00">2026年5月21日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../关于操作系统的选用/index.html">关于操作系统的选用</a></h2>
+        <div class="entry-excerpt"><p>注：以下仅代表我个人的看法，以及推荐的操作系统。 首先，选择windows，mac，Linux windows 个人是觉得如果只是普通用户那么，基本上电脑上就选他就行了，因为，基本上市场上的电脑都是选用的Windows，…</p></div>
     </div>
 </article>
 <article id="post-1065" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-16T20:12:06+08:00">2026年5月16日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../关于pt/index.html">关于PT</a></h2>
-    <div class="entry-excerpt"><p>注：本文章只介绍PT，请不要轻易相信那些什么拉人什么的 PT全称是 Private Tracker（私有种子服务器），本质上是一个封闭、半封闭的种子分享社区。 和你平时用的迅雷、百度网盘、公开BT站有很大不同，个人理解就…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-16T20:12:06+08:00">2026年5月16日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../关于pt/index.html">关于PT</a></h2>
+        <div class="entry-excerpt"><p>注：本文章只介绍PT，请不要轻易相信那些什么拉人什么的 PT全称是 Private Tracker（私有种子服务器），本质上是一个封闭、半封闭的种子分享社区。 和你平时用的迅雷、百度网盘、公开BT站有很大不同，个人理解就…</p></div>
     </div>
 </article>
 <article id="post-1059" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-14T19:05:35+08:00">2026年5月14日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../进程加速器（openspeedy）/index.html">进程加速器（openspeedy）</a></h2>
-    <div class="entry-excerpt"><p>注：本项目只适用于加速单机游戏，如果用用于其他造成的后果自行负责。 项目地址：game1024/OpenSpeedy：🎮开源游戏速度修正器。 --- game1024/OpenSpeedy: 🎮 An open-sour…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-14T19:05:35+08:00">2026年5月14日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../进程加速器（openspeedy）/index.html">进程加速器（openspeedy）</a></h2>
+        <div class="entry-excerpt"><p>注：本项目只适用于加速单机游戏，如果用用于其他造成的后果自行负责。 项目地址：game1024/OpenSpeedy：🎮开源游戏速度修正器。 --- game1024/OpenSpeedy: 🎮 An open-sour…</p></div>
     </div>
 </article>
 <article id="post-1055" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-13T19:26:01+08:00">2026年5月13日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../系统还原/index.html">系统还原</a></h2>
-    <div class="entry-excerpt"><p>注：本文章主要介绍网吧的开机后系统还原的原理。 主流的还原方法一般就两种（硬件和软件方便的） 还原软件（冰点还原） 硬件还原卡 一、最主流：冰点还原（Deep Freeze）原理： 把 C 盘（系统盘）做成只读镜像，你下…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-13T19:26:01+08:00">2026年5月13日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../系统还原/index.html">系统还原</a></h2>
+        <div class="entry-excerpt"><p>注：本文章主要介绍网吧的开机后系统还原的原理。 主流的还原方法一般就两种（硬件和软件方便的） 还原软件（冰点还原） 硬件还原卡 一、最主流：冰点还原（Deep Freeze）原理： 把 C 盘（系统盘）做成只读镜像，你下…</p></div>
     </div>
 </article>
 <article id="post-1048" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-05-11T20:17:57+08:00">2026年5月11日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../../../../关于操作系统/index.html">关于操作系统</a></h2>
-    <div class="entry-excerpt"><p>注：以下是本人对于操作系统的理解 我个人对操作系统的理解就是帮你把要在电脑上的操作做一个可视化的处理，方便普通人也可以进行操作，其为了对应不同的场景做了不同的适配处理，如果没有操作系统，其本身电脑就是一块普通人看不懂的黑…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-05-11T20:17:57+08:00">2026年5月11日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../../../../关于操作系统/index.html">关于操作系统</a></h2>
+        <div class="entry-excerpt"><p>注：以下是本人对于操作系统的理解 我个人对操作系统的理解就是帮你把要在电脑上的操作做一个可视化的处理，方便普通人也可以进行操作，其为了对应不同的场景做了不同的适配处理，如果没有操作系统，其本身电脑就是一块普通人看不懂的黑…</p></div>
     </div>
 </article>
                             </div>
@@ -441,11 +471,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905137340">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">57</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126863266">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">54</span> 分
+                <span class="site-uptime-num" data-unit="s">23</span> 秒
             </span>
         </p>
         <p>
@@ -461,9 +491,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../../../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../../../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../../../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../../../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../../../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../../../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -746,6 +776,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../../../../assets/site.js?v=1795577113"></script>
+<script src="../../../../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

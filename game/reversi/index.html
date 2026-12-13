@@ -27,11 +27,41 @@
             <link rel="icon" href="../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="page page-template-page-game">
+<body class="page page-template-page-game memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -174,10 +204,6 @@ html.dark-mode .game-frame iframe{background:#141416}
 .rank-submit:hover{border-color:var(--primary);color:var(--primary)}
 @media (max-width:640px){ .rank-input{width:7rem} .rank-date{display:none} }
 </style>
-<style>
-@media (min-width:641px){ .game-frame iframe{ height:min(92vh, 900px) } }
-@media (max-width:640px){ .game-frame iframe{ height:min(88vh, 820px) } }
-</style>
 <main class="site-main" id="content">
     <div class="content-with-sidebar">
         <div class="content-area">
@@ -196,14 +222,14 @@ html.dark-mode .game-frame iframe{background:#141416}
                     <div class="game-frame">
                         <iframe id="syh-game" title="黑白棋"
                                 data-local="/game-assets/reversi/" data-mirror="https://suyihang15.github.io/game-assets/reversi/"
-                                data-ver="1796639508"
+                                data-ver="1"
                                 allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
                     </div>
                     <div class="game-bar">
                         <span class="hint-text">可以直接在上面玩，也可以全屏打开</span>
                         <span class="acts">
                                                             <a href="https://github.com/wavde/games" target="_blank" rel="noopener">开源项目</a>
-                                                        <a id="syh-game-open" href="../../game-assets/reversi/index.html?v=1796639508.html" target="_blank" rel="noopener">新窗口打开</a>
+                                                        <a id="syh-game-open" href="http://suyihang15.com/game-assets/reversi/index.html?v=1" target="_blank" rel="noopener">新窗口打开</a>
                             <a href="../index.html">← 全部小游戏</a>
                         </span>
                     </div>
@@ -212,7 +238,7 @@ html.dark-mode .game-frame iframe{background:#141416}
                     <summary>成绩墙</summary>
                                         <p class="rank-empty">还没有人晒图，你可以是第一个。</p>
                                         <form class="rank-form" action="http://suyihang15.com/game-score/" method="post" enctype="multipart/form-data">
-                        <input type="hidden" name="_csrf" value="ff88cfc553686872800c55543b7b0371c90b2f07b72a1756889c3225b072c925">                        <input type="hidden" name="game" value="reversi">
+                        <input type="hidden" name="_csrf" value="efb925918850dee5e79cbdfc6c9dd07ab5e485b3ee3f81f5ef5dcbe0bea029e0">                        <input type="hidden" name="game" value="reversi">
                         <p class="rank-hint">玩完截个图传上来就行，不用填分数。只保存这张图和日期，不记录 IP、昵称或任何账号信息；照片里的拍摄位置会被自动去掉。最多 3MB。</p>
                         <label class="rank-file">
                             <input type="file" name="shot" accept="image/png,image/jpeg,image/gif,image/webp" required>
@@ -268,7 +294,7 @@ html.dark-mode .game-frame iframe{background:#141416}
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
         <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
-        <input type="hidden" name="_csrf" value="ff88cfc553686872800c55543b7b0371c90b2f07b72a1756889c3225b072c925">        <input type="hidden" name="post_id" value="1657">
+        <input type="hidden" name="_csrf" value="efb925918850dee5e79cbdfc6c9dd07ab5e485b3ee3f81f5ef5dcbe0bea029e0">        <input type="hidden" name="post_id" value="1657">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -618,11 +644,11 @@ html.dark-mode .game-frame iframe{background:#141416}
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905150327">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">19</span> 分
-                <span class="site-uptime-num" data-unit="s">10</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126875270">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">54</span> 分
+                <span class="site-uptime-num" data-unit="s">35</span> 秒
             </span>
         </p>
         <p>
@@ -638,9 +664,9 @@ html.dark-mode .game-frame iframe{background:#141416}
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -923,6 +949,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../assets/site.js?v=1795577113"></script>
+<script src="../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

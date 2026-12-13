@@ -27,11 +27,41 @@
             <link rel="icon" href="../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="home blog">
+<body class="home blog memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -100,121 +130,121 @@
         <div class="content-area">
             
                         <div class="post-list">
-                <article id="post-103" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:29:38+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../category/ai/index.html">AI</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../本地ai部署教程（语言模型ollama）/index.html">本地ai部署教程（语言模型ollama）</a></h2>
-    <div class="entry-excerpt"><p>去ollama官网在电脑上安装ollama 安装好后打开cmd运行 ollama run 对应的模型名称会自动下载如有卡住就ctrl加c停止，在输入一次这个命令就行。 安装好后就可以直接开始对话了 一些ollama常用命…</p></div>
+                <article id="post-312" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-04T23:04:38+08:00">2026年4月4日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/服务器知识/index.html">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../什么是服务器/index.html">什么是服务器</a></h2>
+        <div class="entry-excerpt"><p>按照我个人的理解就是一台永不关机的电脑，如果你自己有一台电脑，可以大部分时间不关机，也可以算作一台服务器 那么区别在哪里呢 1、我们知道一台电脑可以干的事情有很多，但是服务器可以干的事情就比较专业了，他们有的专门用于存储…</p></div>
+    </div>
+</article>
+<article id="post-221" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-31T20:38:31+08:00">2026年3月31日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../电脑常用软件/index.html">电脑常用软件</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人确实觉得好用的软件推荐 1、卸载软件geek 2、解压缩软件7 zip 3、看视频软件potployer 4、杀毒软件火绒 5、办公软件wps 6、下载器IDM 7、电脑检测工具图吧工具箱 8、编程的IDEv…</p></div>
+    </div>
+</article>
+<article id="post-219" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-31T19:47:47+08:00">2026年3月31日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/游戏/index.html">游戏</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../罪恶都市作弊码（仅供参考）/index.html">罪恶都市作弊码（仅供参考）</a></h2>
+        <div class="entry-excerpt"><p>一、武器与生存类 THUGSTOOLS：初级武器套装（棒球棍、手枪、砍刀、燃烧瓶等） PROFESSIONALTOOLS：中级武器套装（左轮手枪、霰弹枪、冲锋枪、狙击枪等） NUTTERTOOLS：重型武器套装（电锯、加…</p></div>
+    </div>
+</article>
+<article id="post-192" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-31T18:16:21+08:00">2026年3月31日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../常见文件类型及作用/index.html">常见文件类型及作用</a></h2>
+        <div class="entry-excerpt"><p>一、文档类（最常用） .txt：纯文本，无格式 .doc / .docx：Word 文档 .xls / .xlsx：Excel 表格 .ppt / .pptx：PPT 演示 .pdf：通用文档，格式固定 .rtf：富文本…</p></div>
     </div>
 </article>
 <article id="post-631" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-23T00:54:54+08:00">2026年3月23日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ai/index.html">AI</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../iflow部署教程/index.html">iFLOW部署教程</a></h2>
-    <div class="entry-excerpt"><p>1、安装条件 Node.js 22+（用于直接用命令安装） 4GB+ 内存（电脑运行配置最低） 互联网连接(其本身必须联网) 2、安装iFLOW 重启终端：CMD(Windows + r 输入cmd) 或 PowerSh…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-23T00:54:54+08:00">2026年3月23日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/ai/index.html">AI</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../iflow部署教程/index.html">iFLOW部署教程</a></h2>
+        <div class="entry-excerpt"><p>1、安装条件 Node.js 22+（用于直接用命令安装） 4GB+ 内存（电脑运行配置最低） 互联网连接(其本身必须联网) 2、安装iFLOW 重启终端：CMD(Windows + r 输入cmd) 或 PowerSh…</p></div>
     </div>
 </article>
 <article id="post-70" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-22T12:25:56+08:00">2026年3月22日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/开源项目/index.html">自建服务</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../openlist编译指南/index.html">OpenList编译指南</a></h2>
-    <div class="entry-excerpt"><p>1、所需环境 Node.js：运行环境 pnpm：包管理器 Git：用于克隆仓库 2、构建前端 新建文件夹打开cmd git clone https://github.com/OpenListTeam/OpenList-…</p></div>
-    </div>
-</article>
-<article id="post-41" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:49:03+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../如何重装系统/index.html">如何重装系统</a></h2>
-    <div class="entry-excerpt"><p>1、电脑直接恢复 在电脑上打开设置，搜索恢复，点击重置此电脑就行。 2、用微软提供的重装件 下载 Windows 11 下载这个以后启动，可以无U盘安装，直接选择本地或者安装到U盘（U盘建议8G以上）里，记得U盘里的数据…</p></div>
-    </div>
-</article>
-<article id="post-39" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:31:06+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/security/index.html">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../frpc的使用（用于穿透家里的设备）/index.html">frpc的使用（用于穿透家里的设备）</a></h2>
-    <div class="entry-excerpt"><p>1、前提条件 有一台有公网IP的云服务器。（建议国外的服务器，国内则必须备案） 本地的服务已经准备好并知道其端口 一个域名国内域名要备案，国外的服务器则不管 2、服务器端操作 远程ssh连接输入账号和密码（我直接用的是X…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-22T12:25:56+08:00">2026年3月22日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/开源项目/index.html">自建服务</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../openlist编译指南/index.html">OpenList编译指南</a></h2>
+        <div class="entry-excerpt"><p>1、所需环境 Node.js：运行环境 pnpm：包管理器 Git：用于克隆仓库 2、构建前端 新建文件夹打开cmd git clone https://github.com/OpenListTeam/OpenList-…</p></div>
     </div>
 </article>
 <article id="post-36" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-21T11:47:14+08:00">2026年3月21日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/website/index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../网页如何打包成打包exe（很基础的）/index.html">网页如何打包成打包exe（很基础的）</a></h2>
-    <div class="entry-excerpt"><p>1、环境准备 安装Node.js和npm 2、验证是否安装好 在cmd中输入node -v和npm -v 看能不能输出版本号可以就装好了 3、下载要的包 npm install -g nativefier 4、验证包的安…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-21T11:47:14+08:00">2026年3月21日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/website/index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../网页如何打包成打包exe（很基础的）/index.html">网页如何打包成打包exe（很基础的）</a></h2>
+        <div class="entry-excerpt"><p>1、环境准备 安装Node.js和npm 2、验证是否安装好 在cmd中输入node -v和npm -v 看能不能输出版本号可以就装好了 3、下载要的包 npm install -g nativefier 4、验证包的安…</p></div>
     </div>
 </article>
 <article id="post-27" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-19T22:39:35+08:00">2026年3月19日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/服务器知识/index.html">服务器知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../linux基本操作指令/index.html">Linux基本操作指令</a></h2>
-    <div class="entry-excerpt"><p>Linux是一种强大的操作系统，提供了许多常用的命令行工具，可以帮助我们管理文件、目录、进程、网络和系统配置等。以下是一些常用的Linux命令及其用法： 文件和目录操作 ls： 列出当前目录中的文件和子目录 pwd： 显…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-19T22:39:35+08:00">2026年3月19日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/服务器知识/index.html">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../linux基本操作指令/index.html">Linux基本操作指令</a></h2>
+        <div class="entry-excerpt"><p>Linux是一种强大的操作系统，提供了许多常用的命令行工具，可以帮助我们管理文件、目录、进程、网络和系统配置等。以下是一些常用的Linux命令及其用法： 文件和目录操作 ls： 列出当前目录中的文件和子目录 pwd： 显…</p></div>
     </div>
 </article>
 <article id="post-25" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-03-19T22:35:37+08:00">2026年3月19日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/python教程/index.html">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../python基础语法/index.html">python基础语法</a></h2>
-    <div class="entry-excerpt"><p>基础语法 1. 变量名规则    只能是字母或者下划线 _ 开头；特别注意不能使用数字开头    区分大小写    可以用中文 2. 注释    单行注释：使用 # 号进行注释    多行注释：使用三引号 &#039;&#039;&#039; 或者 …</p></div>
-    </div>
-</article>
-<article id="post-12" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T19:47:58+08:00">2026年4月25日</time>
-            <span class="meta-updated-mark">更新</span>        </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/website/index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../hexo加github搭建博客网站/index.html">hexo加github搭建博客网站</a></h2>
-    <div class="entry-excerpt"><p>环境准备 下载node.js(https://nodejs.org/en/) 下载git(https://git-scm.com/downloads) 验证下载（cmd中运行） node -v npm -v（这个是nod…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-03-19T22:35:37+08:00">2026年3月19日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/python教程/index.html">Python 教程</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../python基础语法/index.html">python基础语法</a></h2>
+        <div class="entry-excerpt"><p>基础语法 1. 变量名规则    只能是字母或者下划线 _ 开头；特别注意不能使用数字开头    区分大小写    可以用中文 2. 注释    单行注释：使用 # 号进行注释    多行注释：使用三引号 &#039;&#039;&#039; 或者 …</p></div>
     </div>
 </article>
             </div>
@@ -421,11 +451,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905104256">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">24</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126847053">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">54</span> 分
+                <span class="site-uptime-num" data-unit="s">07</span> 秒
             </span>
         </p>
         <p>
@@ -441,9 +471,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -726,6 +756,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../assets/site.js?v=1795577113"></script>
+<script src="../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

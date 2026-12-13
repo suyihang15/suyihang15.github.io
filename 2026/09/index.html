@@ -27,11 +27,41 @@
             <link rel="icon" href="../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive date">
+<body class="archive date memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -108,107 +138,107 @@
                             </header>
             <div id="post-list" class="post-list">
                                     <article id="post-1476" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-09-26T21:49:10+08:00">2026年9月26日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/游戏/index.html">游戏</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../使用godot的一些心得（开始）/index.html">使用Godot的一些心得（开始）</a></h2>
-    <div class="entry-excerpt"><p>注：这差不多是本人正式接触的第一款游戏引擎，所以就只是说说自己的看法 1、为什么选择Godot 之前我也玩过unity，但是这款引擎是朋友推荐的，尝试了一下，发现确实还是比较好上手的，而且其本身是开源的，所以不用担心商业…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-09-26T21:49:10+08:00">2026年9月26日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/游戏/index.html">游戏</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../使用godot的一些心得（开始）/index.html">使用Godot的一些心得（开始）</a></h2>
+        <div class="entry-excerpt"><p>注：这差不多是本人正式接触的第一款游戏引擎，所以就只是说说自己的看法 1、为什么选择Godot 之前我也玩过unity，但是这款引擎是朋友推荐的，尝试了一下，发现确实还是比较好上手的，而且其本身是开源的，所以不用担心商业…</p></div>
     </div>
 </article>
 <article id="post-1470" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-09-24T23:21:22+08:00">2026年9月24日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/security/index.html">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../cookie-grabber/index.html">Cookie Grabber</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人利用ai搞的一个edge扩展插件 项目地址：suyihang15/Cookie-Grabber 文件下载：https://github.com/suyihang15/Cookie-Grabber/releas…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-09-24T23:21:22+08:00">2026年9月24日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/security/index.html">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../cookie-grabber/index.html">Cookie Grabber</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人利用ai搞的一个edge扩展插件 项目地址：suyihang15/Cookie-Grabber 文件下载：https://github.com/suyihang15/Cookie-Grabber/releas…</p></div>
     </div>
 </article>
 <article id="post-1466" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-09-22T22:16:09+08:00">2026年9月22日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/日记/index.html">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../吐槽网络上的广告/index.html">吐槽网络上的广告</a></h2>
-    <div class="entry-excerpt"><p>注：这篇文章就是一个纯吐槽文，还有本文章不针对任何人，只是单纯说一下本人的看法，没有任何指向性，只发表一些看法，因为确实是在本人身上发生了。 1、事情的起因 也是本人最近才发现的，也是最近查了资料才知道，网络上有不少的一…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-09-22T22:16:09+08:00">2026年9月22日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/日记/index.html">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../吐槽网络上的广告/index.html">吐槽网络上的广告</a></h2>
+        <div class="entry-excerpt"><p>注：这篇文章就是一个纯吐槽文，还有本文章不针对任何人，只是单纯说一下本人的看法，没有任何指向性，只发表一些看法，因为确实是在本人身上发生了。 1、事情的起因 也是本人最近才发现的，也是最近查了资料才知道，网络上有不少的一…</p></div>
     </div>
 </article>
 <article id="post-1459" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-09-20T23:18:57+08:00">2026年9月20日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/hardware/index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../关于arm架构和x86架构的一些看法/index.html">关于ARM架构和x86架构的一些看法</a></h2>
-    <div class="entry-excerpt"><p>注：这是本人玩好几个电视盒子和小电脑的不同架构的一些看法。 1、区别 按照我个人的理解和看法，说的简单点，ARM架构差不多使用在手机啊，电视盒子，树莓派上比较多，x86架构的多是我们常用的电脑，当然也有少数ARM架构的电…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-09-20T23:18:57+08:00">2026年9月20日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/hardware/index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../关于arm架构和x86架构的一些看法/index.html">关于ARM架构和x86架构的一些看法</a></h2>
+        <div class="entry-excerpt"><p>注：这是本人玩好几个电视盒子和小电脑的不同架构的一些看法。 1、区别 按照我个人的理解和看法，说的简单点，ARM架构差不多使用在手机啊，电视盒子，树莓派上比较多，x86架构的多是我们常用的电脑，当然也有少数ARM架构的电…</p></div>
     </div>
 </article>
 <article id="post-1444" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-09-15T15:04:33+08:00">2026年9月15日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/hardware/index.html">硬件与NAS</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../电视盒子刷飞牛（以及救砖）/index.html">电视盒子刷飞牛（以及救砖）</a></h2>
-    <div class="entry-excerpt"><p>注：这是我突然想到的，因为看了很多的视频。像看看ARM架构的系统 1、前期准备 我选择的是斐济N1电视盒子，二手的大概60到70左右 一块大于8G的U盘 一台电脑（用于ssh连接和写入镜像我用的是rufus） 如果要救砖…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-09-15T15:04:33+08:00">2026年9月15日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/hardware/index.html">硬件与NAS</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../电视盒子刷飞牛（以及救砖）/index.html">电视盒子刷飞牛（以及救砖）</a></h2>
+        <div class="entry-excerpt"><p>注：这是我突然想到的，因为看了很多的视频。像看看ARM架构的系统 1、前期准备 我选择的是斐济N1电视盒子，二手的大概60到70左右 一块大于8G的U盘 一台电脑（用于ssh连接和写入镜像我用的是rufus） 如果要救砖…</p></div>
     </div>
 </article>
 <article id="post-1440" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-09-13T21:56:29+08:00">2026年9月13日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/security/index.html">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../什么是挖矿/index.html">什么是挖矿</a></h2>
-    <div class="entry-excerpt"><p>注：国内是严力打击此类行为，本文章不推荐任何人去挖矿，只是一个科普。 1、什么是挖矿 挖矿是指通过计算机算力验证交易、维护网络安全，并获得新币奖励的过程 2、挖矿的基本原理 用电脑挖矿的基本流程是：先确定用显卡还是CPU…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-09-13T21:56:29+08:00">2026年9月13日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/security/index.html">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../什么是挖矿/index.html">什么是挖矿</a></h2>
+        <div class="entry-excerpt"><p>注：国内是严力打击此类行为，本文章不推荐任何人去挖矿，只是一个科普。 1、什么是挖矿 挖矿是指通过计算机算力验证交易、维护网络安全，并获得新币奖励的过程 2、挖矿的基本原理 用电脑挖矿的基本流程是：先确定用显卡还是CPU…</p></div>
     </div>
 </article>
 <article id="post-1435" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-09-06T00:02:07+08:00">2026年9月6日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/日记/index.html">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../日记/index.html">日记</a></h2>
-    <div class="entry-excerpt"><p>注：主要是博客好久没更新了，想水一篇，当然科技文章也会更新的，看有时间慢慢写吧吧 今天在搞nas里的照片时发现了我以前小学时的照片，突然有一些感想 今年是最后一年了，感慨还挺多的，在大学我自认为还是有一些收获的，学到了很…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-09-06T00:02:07+08:00">2026年9月6日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/日记/index.html">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../日记/index.html">日记</a></h2>
+        <div class="entry-excerpt"><p>注：主要是博客好久没更新了，想水一篇，当然科技文章也会更新的，看有时间慢慢写吧吧 今天在搞nas里的照片时发现了我以前小学时的照片，突然有一些感想 今年是最后一年了，感慨还挺多的，在大学我自认为还是有一些收获的，学到了很…</p></div>
     </div>
 </article>
 <article id="post-1429" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-09-01T21:04:27+08:00">2026年9月1日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/website/index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../做网站的一些心得/index.html">做网站的一些心得</a></h2>
-    <div class="entry-excerpt"><p>主：这是本人做这个网站以来的一些心得，希望对一些小型网站的站长有一些启发。 1、首先是服务器选择 各家的服务器对于新人都是有优惠的，所以建议可以用好这个身份，特别是对于学生，有些确实不错，一般第一年100元以内都有不错的…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-09-01T21:04:27+08:00">2026年9月1日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/website/index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../做网站的一些心得/index.html">做网站的一些心得</a></h2>
+        <div class="entry-excerpt"><p>主：这是本人做这个网站以来的一些心得，希望对一些小型网站的站长有一些启发。 1、首先是服务器选择 各家的服务器对于新人都是有优惠的，所以建议可以用好这个身份，特别是对于学生，有些确实不错，一般第一年100元以内都有不错的…</p></div>
     </div>
 </article>
                             </div>
@@ -415,11 +445,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905176921">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">19</span> 分
-                <span class="site-uptime-num" data-unit="s">36</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126902409">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">55</span> 分
+                <span class="site-uptime-num" data-unit="s">02</span> 秒
             </span>
         </p>
         <p>
@@ -435,9 +465,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -720,6 +750,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../assets/site.js?v=1795577113"></script>
+<script src="../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

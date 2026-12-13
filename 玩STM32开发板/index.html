@@ -27,11 +27,41 @@
             <link rel="icon" href="../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../assets/site-icon.png">
             <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"Article","headline":"玩STM32开发板","description":"注：最近有点沉迷于嵌入式开发板的编程，想试试ai编程这个效果怎么样，于是便有了这篇文章事情的开始在b站上看见了那个机器人小狗的视频，感觉很好玩，想自己弄一个，反正也会一些简单的焊接板子这是当时的作品虽然不说不错，也可以说难看死了，所以我还是请代工吧，毕竟元件烧了也不是小事，也省一些事情，大概花了90…","datePublished":"2026-12-10T18:32:00+08:00","dateModified":"2026-12-10T18:34:55+08:00","author":{"@type":"Person","name":"suyihang15"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://suyihang15.com/%E7%8E%A9STM32%E5%BC%80%E5%8F%91%E6%9D%BF/"},"image":"/assets/site-icon.png"}]</script>
-        <link rel="stylesheet" href="../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="single single-post postid-1674">
+<body class="single single-post postid-1674 memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -111,9 +141,9 @@
                         <span class="meta-sep">·</span>
                         <span class="meta-author">suyihang15</span>
                         <span class="meta-sep">·</span>
-                        <span class="meta-comments">暂无评论</span>
+                        <span class="meta-comments">4 条评论</span>
                                                 <span class="meta-sep">·</span>
-                        <span class="meta-views">4 次浏览</span>
+                        <span class="meta-views">35 次浏览</span>
                                                                                             </div>
                     <div class="entry-meta-extra">
                         <span>约 463 字</span>
@@ -189,11 +219,12 @@
 </style>
 <div id="comments" class="comments-area">
     
-    
+        <h2 class="comments-title">4 条评论</h2>
+    <ol class="comment-list"><li id="comment-144" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="GoblinCwl" src="https://gravatar.loli.net/avatar/0bd58561894bba0aaebc6f8adfc59e59?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://goblincwl.site" target="_blank" rel="external nofollow ugc noopener">GoblinCwl</a><span class="comment-friend-badge">好友</span></div><div class="comment-metadata"><a href="index.html#comment-144"><time datetime="2026-12-11T10:47:17+08:00">2026-12-11 10:47</time></a></div></footer><div class="comment-content">还是硬件工程师！？</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="144" data-author="GoblinCwl" aria-label="回复 GoblinCwl">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-145" class="comment comment-by-admin"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://suyihang15.com" target="_blank" rel="external nofollow ugc noopener">suyihang15</a><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@GoblinCwl</span></span><a href="index.html#comment-145"><time datetime="2026-12-11T11:51:59+08:00">2026-12-11 11:51</time></a></div></footer><div class="comment-content">纯兴趣爱好，有项目文档什么的跟着操作就行，b站教程也挺多的，我就只是玩玩</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="145" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol></li><li id="comment-146" class="comment parent"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="Mr.Lee" src="https://gravatar.loli.net/avatar/a469f189a26a149a4f2b9f2887985954?s=48&amp;d=mm" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><a class="fn comment-author-link" href="https://leenet.xyz" target="_blank" rel="external nofollow ugc noopener">Mr.Lee</a><span class="comment-friend-badge">好友</span></div><div class="comment-metadata"><a href="index.html#comment-146"><time datetime="2026-12-12T12:24:41+08:00">2026-12-12 12:24</time></a></div></footer><div class="comment-content">是会单片机的大佬</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="146" data-author="Mr.Lee" aria-label="回复 Mr.Lee">回复</button></div></article><ol class="comment-list comment-children"><li id="comment-147" class="comment comment-by-admin"><article class="comment-body"><footer class="comment-meta"><div class="comment-author vcard"><img alt="suyihang15" src="https://q1.qlogo.cn/g?b=qq&amp;nk=2748874586&amp;s=100" class="avatar avatar-48 photo" height="48" width="48" loading="lazy"><b class="fn">suyihang15</b><span class="comment-role-badge">博主</span></div><div class="comment-metadata"><span class="comment-reply-to">回复 <span class="comment-reply-name">@Mr.Lee</span></span><a href="index.html#comment-147"><time datetime="2026-12-12T12:33:07+08:00">2026-12-12 12:33</time></a></div></footer><div class="comment-content">其实最多就是会copy，哈哈</div><div class="reply"><button type="button" class="comment-reply-link" data-comment-id="147" data-author="suyihang15" aria-label="回复 suyihang15">回复</button></div></article></li></ol></li></ol>    
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
         <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
-        <input type="hidden" name="_csrf" value="26f4734cdbdf859270cc3bb448ca606382442ccd7444b41e5f8e23b6790e2b1b">        <input type="hidden" name="post_id" value="1674">
+        <input type="hidden" name="_csrf" value="1c0ba547e624f960a558c919518e1dbb23b12a8960dbb2393883affb13d93ca3">        <input type="hidden" name="post_id" value="1674">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -498,11 +529,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905101544">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">18</span> 分
-                <span class="site-uptime-num" data-unit="s">21</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126844061">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">54</span> 分
+                <span class="site-uptime-num" data-unit="s">04</span> 秒
             </span>
         </p>
         <p>
@@ -524,9 +555,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -809,6 +840,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":1674};</script>
-<script src="../assets/site.js?v=1795577113"></script>
+<script src="../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>

@@ -27,11 +27,41 @@
             <link rel="icon" href="../../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../../assets/site-icon.png">
             <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}}</script>
-        <link rel="stylesheet" href="../../assets/site-f2ae3a40.css">
-        <link rel="stylesheet" href="../../assets/site-redesign.css?v=1796299871.css">
+        <link rel="stylesheet" href="../../assets/site-b5e8a3a6.css">
+        <link rel="stylesheet" href="../../assets/site-redesign.css%3Fv=1797089364.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
-<body class="archive date">
+<body class="archive date memorial-mode">
+<div class="memorial-gray" aria-hidden="true"></div>
+<div class="memorial-modal" id="memorial-modal" hidden>
+    <div class="memorial-card" role="dialog" aria-modal="true" aria-labelledby="memorial-title">
+        <div class="memorial-flag"></div>
+        <h2 id="memorial-title">国家公祭日</h2>
+        <p>1937 年 12 月 13 日，南京沦陷，三十万同胞遇难。<br />
+铭记历史，缅怀逝者，珍爱和平。</p>
+        <button type="button" class="memorial-btn" id="memorial-close">铭记</button>
+    </div>
+</div>
+<script>
+(function(){
+  try {
+    if (sessionStorage.getItem('memorialSeen') === '1') return;
+  } catch (e) {}
+  var m = document.getElementById('memorial-modal');
+  if (!m) return;
+  // body 上有 filter，会让 position:fixed 以 body 为参照系，这里挪到 html 下
+  document.documentElement.appendChild(m);
+  m.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  function close(){
+    m.hidden = true;
+    document.documentElement.style.overflow = '';
+    try { sessionStorage.setItem('memorialSeen', '1'); } catch (e) {}
+  }
+  document.getElementById('memorial-close').addEventListener('click', close);
+  m.addEventListener('click', function(e){ if (e.target === m) close(); });
+})();
+</script>
 <a class="skip-link screen-reader-text" href="index.html#content">跳到主要内容</a>
 <div class="reading-progress-bar"></div>
 <div class="site-wrapper">
@@ -63,9 +93,9 @@
                     <div class="sidebar-stat"><dt>文章</dt><dd>179</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
-                    <div class="sidebar-stat"><dt>评论</dt><dd>94</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,503</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>266&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>评论</dt><dd>98</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,583</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>269&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -108,133 +138,133 @@
                             </header>
             <div id="post-list" class="post-list">
                                     <article id="post-953" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-30T19:34:38+08:00">2026年4月30日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/website/index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../wordpress制作主题开发（基础开发）/index.html">wordpress制作主题开发（基础开发）</a></h2>
-    <div class="entry-excerpt"><p>注：在学习之前，你要有一些php，html，css，js的基础，我的教程主要是本地写好了，再上传，主要是帮助你可视化去的调整你的模板。 1、准备条件 （1）WordPress的源码（这是一切的开始） （2）vs code…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-30T19:34:38+08:00">2026年4月30日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/website/index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../wordpress制作主题开发（基础开发）/index.html">wordpress制作主题开发（基础开发）</a></h2>
+        <div class="entry-excerpt"><p>注：在学习之前，你要有一些php，html，css，js的基础，我的教程主要是本地写好了，再上传，主要是帮助你可视化去的调整你的模板。 1、准备条件 （1）WordPress的源码（这是一切的开始） （2）vs code…</p></div>
     </div>
 </article>
 <article id="post-934" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-29T21:35:29+08:00">2026年4月29日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/website/index.html">网站建设</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../图床的搭建和使用/index.html">图床的搭建和使用</a></h2>
-    <div class="entry-excerpt"><p>注：我确实觉得这个很适合那些刚开始想网站小白要展示一些照片，但是又觉得存储不太方便的人。 1、什么是图床 按照我个人的理解，他就是一个可以帮我们存储图片的软件，当我们想要去使用时，只需要调用它的URL（就是他的一个专属地…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-29T21:35:29+08:00">2026年4月29日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/website/index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../图床的搭建和使用/index.html">图床的搭建和使用</a></h2>
+        <div class="entry-excerpt"><p>注：我确实觉得这个很适合那些刚开始想网站小白要展示一些照片，但是又觉得存储不太方便的人。 1、什么是图床 按照我个人的理解，他就是一个可以帮我们存储图片的软件，当我们想要去使用时，只需要调用它的URL（就是他的一个专属地…</p></div>
     </div>
 </article>
 <article id="post-929" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-28T21:14:14+08:00">2026年4月28日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/security/index.html">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../异地组网（tailscale）/index.html">异地组网（tailscale）</a></h2>
-    <div class="entry-excerpt"><p>注：因为本人之前尝试了frpc穿透家里的设备想要试试异地组网访问家里的设备，而且不要钱，就写了这个。 1、准备（个人是很推荐tailscale） 安装好tailscale软件就行其基本上支持市面上绝大多数设备。 2、为什…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-28T21:14:14+08:00">2026年4月28日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/security/index.html">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../异地组网（tailscale）/index.html">异地组网（tailscale）</a></h2>
+        <div class="entry-excerpt"><p>注：因为本人之前尝试了frpc穿透家里的设备想要试试异地组网访问家里的设备，而且不要钱，就写了这个。 1、准备（个人是很推荐tailscale） 安装好tailscale软件就行其基本上支持市面上绝大多数设备。 2、为什…</p></div>
     </div>
 </article>
 <article id="post-884" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-27T18:01:14+08:00">2026年4月27日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/ops/security/index.html">网络安全</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../cookie的作用与获取/index.html">cookie的作用与获取</a></h2>
-    <div class="entry-excerpt"><p>注：本文主要是介绍cookie，至于具体的使用方式不会过多介绍。 Cookie是网站用于记录你电脑/手机里的登录信息的东西，你可能看见过这个申请。 作用： 那么他是干什么的，我们知道，当我们访问有些网站时，他要登录，但是…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-27T18:01:14+08:00">2026年4月27日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/security/index.html">网络安全</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../cookie的作用与获取/index.html">cookie的作用与获取</a></h2>
+        <div class="entry-excerpt"><p>注：本文主要是介绍cookie，至于具体的使用方式不会过多介绍。 Cookie是网站用于记录你电脑/手机里的登录信息的东西，你可能看见过这个申请。 作用： 那么他是干什么的，我们知道，当我们访问有些网站时，他要登录，但是…</p></div>
     </div>
 </article>
 <article id="post-882" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-26T21:50:33+08:00">2026年4月26日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/digital/电脑知识/index.html">电脑知识</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../bt种子下载/index.html">BT种子下载</a></h2>
-    <div class="entry-excerpt"><p>注：由于现在的传输文件的方式越来越多了，有的人可能就不太知道BT种子是什么了，这里介绍一下。我个人觉得这是互联网分享精神的体现，真的就是好人一生平安啊。 BT下载是怎么来的 最开始互联网下载文件，文件基本上都放在网站的服…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-26T21:50:33+08:00">2026年4月26日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../bt种子下载/index.html">BT种子下载</a></h2>
+        <div class="entry-excerpt"><p>注：由于现在的传输文件的方式越来越多了，有的人可能就不太知道BT种子是什么了，这里介绍一下。我个人觉得这是互联网分享精神的体现，真的就是好人一生平安啊。 BT下载是怎么来的 最开始互联网下载文件，文件基本上都放在网站的服…</p></div>
+    </div>
+</article>
+<article id="post-554" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T22:10:37+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/dev/website/index.html">网站建设</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../rss订阅简单介绍/index.html">RSS订阅简单介绍</a></h2>
+        <div class="entry-excerpt"><p>注：本人因为别人的推荐最近使用了这个，发现确实好用，才写了这篇文章。主要介绍订阅文章和BT种子资源下载，实现无缝下载资源（这里下载链接自行寻找，本人不提供任何网址）和咨询，摆脱大数据的推送。 他是干什么的：RSS就是一个…</p></div>
+    </div>
+</article>
+<article id="post-477" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T21:52:15+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/ops/服务器知识/index.html">服务器知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../网络挂载硬盘（针对于linux）/index.html">网络挂载硬盘（针对于Linux）</a></h2>
+        <div class="entry-excerpt"><p>注：因为一般要通过网络挂载到本地的都是nas，绝大部分nas其本质的内核都是Linux魔改来的，所以都大部分都通用，而且一般专门的nas的系统都会直接有网络共享文件的功能所以我还会介绍各个协议与优缺点。而且本人试了一下启…</p></div>
     </div>
 </article>
 <article id="post-808" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T21:47:35+08:00">2026年4月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/日记/index.html">日记</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../关于阴影/index.html">关于阴影</a></h2>
-    <div class="entry-excerpt"><p>注：本篇内容仅为个人对阴影的简单研究及感悟 我们知道，一个组件单独放置在窗口中，会显得单调 但是如果给这个组件加上一点阴影，就会给人一种立体感，从而使这个组件在窗口中能够凸显出来 与没加上阴影之前，上图中仅仅是在组件边缘…</p></div>
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T21:47:35+08:00">2026年4月25日</time>
+                            </span>
+                        <span class="meta-categories">
+                <a href="../../category/日记/index.html">日记</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../关于阴影/index.html">关于阴影</a></h2>
+        <div class="entry-excerpt"><p>注：本篇内容仅为个人对阴影的简单研究及感悟 我们知道，一个组件单独放置在窗口中，会显得单调 但是如果给这个组件加上一点阴影，就会给人一种立体感，从而使这个组件在窗口中能够凸显出来 与没加上阴影之前，上图中仅仅是在组件边缘…</p></div>
     </div>
 </article>
-<article id="post-605" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T12:30:57+08:00">2026年4月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/python教程/index.html">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../python基础（会看报错）/index.html">python基础（会看报错）</a></h2>
-    <div class="entry-excerpt"><p>注：这里就只讲一些简单常见的报错问题及其情况，帮助人查看理解，具体的情况还要具体分析，因为报错的情况太多了。 基本的错误代码： IndentationError: expected an indented block 原…</p></div>
+<article id="post-514" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T21:44:35+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../软件汉化/index.html">软件汉化</a></h2>
+        <div class="entry-excerpt"><p>注：本教程只适用于已经脱壳或者没有壳的软件教程，如果没有脱壳请自行处理。而且不同的软件可能需要的不同，这里只介绍一些比较通用的办法以及思路。 1、准备工作 ResHacker（.exe、.dll） GARbro（.xp3…</p></div>
     </div>
 </article>
-<article id="post-600" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T11:49:21+08:00">2026年4月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/python教程/index.html">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../python基础（函数）/index.html">python基础（函数）</a></h2>
-    <div class="entry-excerpt"><p>注：函数就是把一段重复要用的代码，打包封装起来，你写好一次，后面想用，直接一句话调用就行，不用反反复复复制粘贴一模一样的代码，简直就是懒人的福音。 简化代码，不用重复写大段一模一样的代码，前面学的字符串、列表、所有操作，…</p></div>
-    </div>
-</article>
-<article id="post-598" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T11:27:37+08:00">2026年4月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/python教程/index.html">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../python的基础（列表字典）/index.html">python的基础（列表+字典）</a></h2>
-    <div class="entry-excerpt"><p>注：列表就是一个大盒子，可以一次性装一大堆东西，文字、数字、中文、字母，啥都能往里面放，想想你读书时被的书包，差不多就可以理解了，字典应该可以理解吧，就是我们用来查找东西的。 之前字符串只能存单独一段文字，列表可以一次性…</p></div>
-    </div>
-</article>
-<article id="post-596" class="post">
-        <div class="post-content">
-    <div class="post-list-head">
-        <span class="post-list-date">
-                        <time class="meta-date" datetime="2026-04-25T11:07:24+08:00">2026年4月25日</time>
-                    </span>
-                <span class="meta-categories">
-            <a href="../../category/dev/python教程/index.html">Python 教程</a>        </span>
-            </div>
-    <h2 class="entry-title"><a href="../../python教程（字符串）/index.html">python教程（字符串）</a></h2>
-    <div class="entry-excerpt"><p>注：字符串按我自己的理解就是程序里所有文字信息，全部都是字符串，只不过我们不叫文字，叫字符串，你可以理解为专有名词。 作用 我们几乎所有的代码都需要用到，毕竟你不可能不写任何文字信息吧，那些都叫做字符串。 1.字符串下标…</p></div>
+<article id="post-490" class="post">
+    <div class="post-content">
+        <div class="post-list-head">
+            <span class="post-list-date">
+                                <time class="meta-date" datetime="2026-04-25T21:35:24+08:00">2026年4月25日</time>
+                <span class="meta-updated-mark">更新</span>            </span>
+                        <span class="meta-categories">
+                <a href="../../category/digital/电脑知识/index.html">电脑知识</a>            </span>
+                    </div>
+        <h2 class="entry-title"><a href="../../软件安装包制作/index.html">软件安装包制作</a></h2>
+        <div class="entry-excerpt"><p>注:本安装包的制作主要用Win RAR压缩软件制作，上手快，但是可自定义程度低，主要方便一些新手。 1、准备条件 Win RAR 你要打包的exe及其dll等资源文件 2、打包 选好你要打包的全部的文件，右键，添加到压缩…</p></div>
     </div>
 </article>
                             </div>
@@ -441,11 +471,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1796905180904">
-                <span class="site-uptime-num" data-unit="d">266</span> 天
-                <span class="site-uptime-num" data-unit="h">20</span> 时
-                <span class="site-uptime-num" data-unit="m">19</span> 分
-                <span class="site-uptime-num" data-unit="s">40</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797126906042">
+                <span class="site-uptime-num" data-unit="d">269</span> 天
+                <span class="site-uptime-num" data-unit="h">09</span> 时
+                <span class="site-uptime-num" data-unit="m">55</span> 分
+                <span class="site-uptime-num" data-unit="s">06</span> 秒
             </span>
         </p>
         <p>
@@ -461,9 +491,9 @@
     </svg>
 </button>
 
-<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css?v=1796653173.css">
-<script src="../../assets/whale/whale-moe-core.js?v=1796653173"></script>
-<script src="../../assets/whale/dsh-whale-moe.js?v=1796653173" defer></script>
+<link rel="stylesheet" href="../../assets/whale/dsh-whale-moe.css%3Fv=1797089364.css">
+<script src="../../assets/whale/whale-moe-core.js%3Fv=1797089364"></script>
+<script src="../../assets/whale/dsh-whale-moe.js%3Fv=1797089364" defer></script>
 <script>
 // 点她一下 = 打开右下的 AI 助手，等于跟她说话；再点一次收起
 document.addEventListener('click', function (e) {
@@ -746,6 +776,6 @@ body.page-template-page-game #ai-panel { display: none !important; }
 })();
 </script>
 <script>window.syhStats = {"hitEndpoint":"/api/hit","statsEndpoint":"/api/stats","postId":0};</script>
-<script src="../../assets/site.js?v=1795577113"></script>
+<script src="../../assets/site.js%3Fv=1797089364"></script>
 </body>
 </html>
