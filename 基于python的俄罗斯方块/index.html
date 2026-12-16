@@ -27,7 +27,7 @@
             <link rel="icon" href="../assets/site-icon.png">
     <link rel="apple-touch-icon" href="../assets/site-icon.png">
             <script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"苏的小站","description":"互帮互助，万物互联","url":"https://suyihang15.com/","potentialAction":{"@type":"SearchAction","target":"https://suyihang15.com/?s={search_term_string}","query-input":"required name=search_term_string"}},{"@context":"https://schema.org","@type":"Article","headline":"基于python的俄罗斯方块","description":"注：这是本人基于pygame模块写的一个贪吃蛇，主要针对于新手练习。 项目地址：suyihang15/Tetris_game: 基于python的俄罗斯方块 下载地址：https://github.com/suyihang15/Tetris_game/releases/download/1.0.0/…","datePublished":"2026-05-30T12:06:07+08:00","dateModified":"2026-05-30T12:06:07+08:00","author":{"@type":"Person","name":"suyihang15"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://suyihang15.com/%E5%9F%BA%E4%BA%8Epython%E7%9A%84%E4%BF%84%E7%BD%97%E6%96%AF%E6%96%B9%E5%9D%97/"},"image":"/assets/site-icon.png"}]</script>
-    <link rel="stylesheet" href="../assets/site.css%3Fv=2fa3c1b95b9d.css">
+    <link rel="stylesheet" href="../assets/site.css%3Fv=775321ae1723.css">
         <link rel="stylesheet" href="../assets/site-redesign.css%3Fv=198711d75cc9.css">
         <style id="syh-theme-inline-css">:root{--bg-image:url("../wp-content/uploads/2026/05/Image_1777681067754_463.jpg");}:root{--primary:#b0442e;--primary-hover:rgb(156,48,26);--primary-light:rgba(176,68,46,0.08);--primary-glow:rgba(176,68,46,0.22);--bg:#fbfaf7;--text:#2b2723;}</style>
     </head>
@@ -60,12 +60,12 @@
 
             <div class="sidebar-stats" aria-label="站点统计">
                 <dl class="sidebar-stats-list">
-                    <div class="sidebar-stat"><dt>文章</dt><dd>180</dd></div>
+                    <div class="sidebar-stat"><dt>文章</dt><dd>181</dd></div>
                     <div class="sidebar-stat"><dt>分类</dt><dd>14</dd></div>
                     <div class="sidebar-stat"><dt>标签</dt><dd>0</dd></div>
                     <div class="sidebar-stat"><dt>评论</dt><dd>100</dd></div>
-                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,648</dd></div>
-                    <div class="sidebar-stat"><dt>运行</dt><dd>272&thinsp;天</dd></div>
+                    <div class="sidebar-stat"><dt>浏览</dt><dd>3,692</dd></div>
+                    <div class="sidebar-stat"><dt>运行</dt><dd>273&thinsp;天</dd></div>
                 </dl>
             </div>
 
@@ -116,7 +116,7 @@
                         <span class="meta-views">5 次浏览</span>
                                                                                             </div>
                     <div class="entry-meta-extra">
-                        <span>约 1890 字</span>
+                        <span>约 1874 字</span>
                         <span>·</span>
                         <span>预计阅读 7 分钟</span>
                                                 <span>·</span>
@@ -279,7 +279,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>项目为单文件实现，包含一个 `Tetris` 类，通过 Pygame 管理游戏循环、渲染和输入。</p>
+<p>项目为单文件实现，包含一个 <code>Tetris</code> 类，通过 Pygame 管理游戏循环、渲染和输入。</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -287,15 +287,15 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>棋盘 </strong><strong>`board`</strong><strong>**</strong>：20 行 × 10 列的二维数组，存储每个格子的占用状态</p>
+<p><strong>棋盘 </strong><strong><code>board</code></strong><strong>**</strong>：20 行 × 10 列的二维数组，存储每个格子的占用状态</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>方块形状 </strong><strong>`SHAPES`</strong><strong>**</strong>：字典结构，每个方块名对应 4 个旋转状态（每个状态为 4 个坐标的列表）</p>
+<p><strong>方块形状 </strong><strong><code>SHAPES</code></strong><strong>**</strong>：字典结构，每个方块名对应 4 个旋转状态（每个状态为 4 个坐标的列表）</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><strong>踢墙表 </strong><strong>`KICK_JLSTZ`</strong><strong> / </strong><strong>`KICK_I`</strong><strong>**</strong>：SRS 标准定义的旋转偏移量，按旋转方向索引</p>
+<p><strong>踢墙表 </strong><strong><code>KICK_JLSTZ</code></strong><strong> / </strong><strong><code>KICK_I</code></strong><strong>**</strong>：SRS 标准定义的旋转偏移量，按旋转方向索引</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -371,15 +371,15 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>1. `handle_events()` — 处理键盘事件</p>
+<p>1. <code>handle_events()</code> — 处理键盘事件</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>2. `update(dt)` — 更新按键重复、方块下落计时、锁定延迟</p>
+<p>2. <code>update(dt)</code> — 更新按键重复、方块下落计时、锁定延迟</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>3. `draw()` — 渲染棋盘、方块、Ghost Piece、UI 面板</p>
+<p>3. <code>draw()</code> — 渲染棋盘、方块、Ghost Piece、UI 面板</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -475,7 +475,7 @@
             <h3 id="reply-title" class="comment-reply-title">发表评论</h3>
     <p class="comment-notes">邮箱用于显示头像，不会公开。</p>
         <form action="http://suyihang15.com/comment/" method="post" class="comment-form" id="commentform" enctype="multipart/form-data">
-        <input type="hidden" name="_csrf" value="60071ab63ba52c20172b2db13653941811d4f53a97e58e80905e8c5c342488ba">        <input type="hidden" name="post_id" value="1133">
+        <input type="hidden" name="_csrf" value="3f7c59fa9316cf16f00250020173fadb1a1f16ddf922457b8ae0a5f3182983ec">        <input type="hidden" name="post_id" value="1133">
         <input type="hidden" name="parent_id" id="comment-parent-id" value="0">
         <p class="comment-reply-notice" id="comment-reply-notice" hidden>
             <span>正在回复 <strong id="comment-reply-target"></strong></span>
@@ -780,11 +780,11 @@
         <p class="site-uptime" title="自 2026 年 3 月 19 日 起">
             <span class="site-uptime-dot" aria-hidden="true"></span>
             已稳定运行
-            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797354202325">
-                <span class="site-uptime-num" data-unit="d">272</span> 天
-                <span class="site-uptime-num" data-unit="h">01</span> 时
-                <span class="site-uptime-num" data-unit="m">03</span> 分
-                <span class="site-uptime-num" data-unit="s">22</span> 秒
+            <span class="site-uptime-value" data-site-uptime data-start="1773849600000" data-now="1797463549634">
+                <span class="site-uptime-num" data-unit="d">273</span> 天
+                <span class="site-uptime-num" data-unit="h">07</span> 时
+                <span class="site-uptime-num" data-unit="m">25</span> 分
+                <span class="site-uptime-num" data-unit="s">49</span> 秒
             </span>
         </p>
         <p>
